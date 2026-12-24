@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free unofficial ACT Science Practice Test with timer, score estimate, and Missed Questions Coach.">
+<title>ACT Science Practice Test</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232457d6%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EACT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>(function(){try{var t=localStorage.getItem("actPractice.theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>
+:root{--bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--text:#172033;--muted:#5b667a;--faint:#8a94a6;--border:#d9dfeb;--border2:#b9c3d6;--accent:#2457d6;--accent2:#1b45ad;--accent-soft:#e6edff;--accent-ink:#ffffff;--ok:#16803c;--ok-soft:#e3f6ea;--bad:#c62828;--bad-soft:#fdeaea;--warn:#b26a00;--warn-soft:#fff3d6;--hl:#fff1a8;--shadow:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.06);--s1:#2457d6;--s2:#e07b1a;--s3:#16803c;--radius:14px;color-scheme:light}
+[data-theme=dark]{--bg:#0f1420;--panel:#171e2e;--panel2:#1f283b;--text:#e7ebf3;--muted:#a3adc0;--faint:#7d8799;--border:#2c3750;--border2:#3d4a68;--accent:#6d95ff;--accent2:#8aabff;--accent-soft:#1f2d52;--accent-ink:#0b1020;--ok:#4cc97a;--ok-soft:#14331f;--bad:#ff7b7b;--bad-soft:#3a1a1d;--warn:#f0b24a;--warn-soft:#3a2c10;--hl:#5a4b12;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);--s1:#6d95ff;--s2:#f0a04b;--s3:#4cc97a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border)}
+.topbar .inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 20px;max-width:1400px;margin:0 auto}
+.brand{font-weight:700;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border2);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;text-decoration:none;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--panel2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent2)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--muted)}
+.tag.accent{background:var(--accent-soft);color:var(--accent)}
+/* hub */
+.hero{padding:48px 0 20px}
+.hero h1{font-size:40px;letter-spacing:-.02em}
+.hero p{font-size:18px;color:var(--muted);max-width:720px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:20px 0 36px}
+.card{padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c,var(--accent))}
+.card h2{font-size:22px;margin:4px 0 0}
+.card .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.stat{background:var(--panel2);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--muted)}
+.score-pill{border:1px dashed var(--border2);border-radius:10px;padding:8px 10px;font-size:14px}
+.score-pill b{font-size:20px;color:var(--accent)}
+.card .btn{margin-top:auto}
+.section{padding:24px;margin-bottom:28px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:14px 0}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.field input{width:100%;padding:9px 10px;border:1px solid var(--border2);border-radius:10px;background:var(--bg);font-size:18px;font-weight:600}
+.field .src{font-size:12px;color:var(--muted);margin-top:3px;min-height:16px}
+.switch{display:flex;align-items:center;gap:10px;margin:6px 0 4px;font-weight:600}
+.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.big{padding:16px;border-radius:12px;background:var(--panel2);text-align:center}
+.big .v{font-size:38px;font-weight:800;line-height:1.1;color:var(--accent)}
+.big .l{font-size:13px;color:var(--muted);margin-top:4px}
+.big.hero-score{background:var(--accent);color:var(--accent-ink)}
+.big.hero-score .v,.big.hero-score .l{color:var(--accent-ink)}
+.big.dim{opacity:.55}
+footer{color:var(--muted);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--border);margin-top:20px}
+/* start */
+.start{max-width:820px;margin:0 auto;padding:36px 20px}
+.start h1{font-size:34px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.mode button{text-align:left;padding:14px;border-radius:12px;border:2px solid var(--border);background:var(--panel)}
+.mode button.on{border-color:var(--accent);background:var(--accent-soft)}
+.mode b{display:block;font-size:16px}
+.mode span{font-size:13px;color:var(--muted)}
+ul.clean{padding-left:20px;margin:6px 0;line-height:1.7}
+/* test layout */
+.testbar .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:64px;text-align:center;padding:4px 10px;border-radius:8px;background:var(--panel2)}
+.testbar .timer.low{background:var(--warn-soft);color:var(--warn)}
+.layout{display:grid;gap:16px;padding:16px 20px 90px;max-width:1500px;margin:0 auto}
+.layout.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.layout.tools{grid-template-columns:minmax(0,1fr) 280px}
+.layout.tools.notools{grid-template-columns:minmax(0,1fr)}
+.pane{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;min-width:0}
+.scrollpane{max-height:calc(100vh - 150px);overflow:auto}
+.passage{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.7}
+.passage h2{font-family:inherit;font-size:21px}
+.passage p{margin:0 0 12px}
+.seg{text-decoration:underline;text-underline-offset:3px;padding:0 2px;border-radius:3px;cursor:pointer}
+.seg sup{font-size:11px;color:var(--accent);margin-right:2px;text-decoration:none;font-family:-apple-system,sans-serif;font-weight:700}
+.seg.active{background:var(--accent-soft);font-weight:600;outline:2px solid var(--accent)}
+.seg.key{background:var(--ok-soft)}
+.pnum{font-family:-apple-system,sans-serif;font-size:11px;color:var(--faint);margin-right:6px;vertical-align:super}
+.para{padding:2px 4px;border-radius:6px}
+.para.hl{background:var(--hl)}
+.hlmode .para{cursor:pointer}
+.hlmode .para:hover{outline:1px dashed var(--border2)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:8px;background:var(--text);color:var(--bg);font-weight:800}
+.prompt{font-size:17px;margin:8px 0 14px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;align-items:stretch;gap:6px}
+.choice button.pick{flex:1;display:flex;align-items:flex-start;gap:10px;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--border);background:var(--panel);font-size:16px}
+.choice button.pick:hover{border-color:var(--border2);background:var(--panel2)}
+.choice.sel button.pick{border-color:var(--accent);background:var(--accent-soft)}
+.choice.out button.pick{opacity:.5}
+.choice.out .ctext{text-decoration:line-through}
+.letter{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);font-weight:700;font-size:14px}
+.choice.sel .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.elim{flex:none;width:40px;border-radius:10px;border:1px solid var(--border);background:var(--panel);font-weight:700;font-size:13px;color:var(--muted);text-decoration:line-through}
+.elim.on{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.choice.ok button.pick{border-color:var(--ok);background:var(--ok-soft)}
+.choice.bad button.pick{border-color:var(--bad);background:var(--bad-soft)}
+.navrow{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.navigator{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.navigator button{position:relative;height:38px;border-radius:8px;border:1px solid var(--border2);background:var(--panel);font-weight:600;font-size:14px}
+.navigator button.answered{background:var(--accent-soft);border-color:var(--accent)}
+.navigator button.cur{outline:3px solid var(--accent);outline-offset:1px}
+.navigator button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.navigator button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.navigator button .flag{position:absolute;top:-6px;right:-4px;font-size:12px}
+.navpanel{margin:0 20px 12px;padding:16px;max-width:1460px}
+@media(min-width:1500px){.navpanel{margin-left:auto;margin-right:auto}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border2);vertical-align:-2px;margin-right:4px}
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.overlay .panel{padding:30px;max-width:460px;text-align:center}
+.dialog-bg{position:fixed;inset:0;background:rgba(10,15,30,.5);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--panel);border-radius:var(--radius);padding:22px;max-width:480px;width:100%;box-shadow:var(--shadow)}
+.mobiletabs{display:none;gap:6px;padding:10px 20px 0}
+.tools-col{display:flex;flex-direction:column;gap:12px}
+.calc .disp{width:100%;padding:8px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);font-family:ui-monospace,Menlo,Consolas,monospace}
+.calc .out{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:24px;padding:4px 2px}
+.calc .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.calc .keys button{padding:7px 0;border-radius:7px;border:1px solid var(--border);background:var(--panel2);font-size:13px}
+.pad textarea{width:100%;border:1px solid var(--border2);border-radius:8px;background:var(--bg);padding:8px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace}
+table.data{border-collapse:collapse;margin:6px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px}
+table.data th,table.data td{border:1px solid var(--border2);padding:5px 12px;text-align:center}
+table.data th{background:var(--panel2)}
+.tblwrap{overflow-x:auto}
+.cap{font-weight:600;font-size:14px;margin:0 0 4px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.figbox{margin:8px 0}
+.viewpoint{border-left:3px solid var(--border2);padding-left:12px;margin-bottom:12px}
+.viewpoint b{display:block;margin-bottom:3px}
+/* results */
+.results{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:18px 0}
+.tabs button{border:none;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+.bar .track{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.explain{padding:18px}
+.ex-block{border-radius:10px;padding:12px 14px;margin-top:10px}
+.ex-block h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.ex-rule{background:var(--accent-soft)}
+.ex-why{background:var(--ok-soft)}
+.ex-trap{background:var(--warn-soft)}
+.ex-walk{background:var(--panel2)}
+.traps{list-style:none;padding:0;margin:6px 0 0}
+.traps li{padding:6px 8px;border-radius:8px;margin-bottom:4px;border:1px solid transparent}
+.traps li.yours{border-color:var(--bad);background:var(--bad-soft)}
+.traps li.right{border-color:var(--ok)}
+.ansline{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.ansline span{padding:4px 10px;border-radius:8px;font-size:14px;font-weight:600}
+.a-ok{background:var(--ok-soft);color:var(--ok)}
+.a-bad{background:var(--bad-soft);color:var(--bad)}
+details.ctx{margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+details.ctx summary{cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:900px){
+ .layout.split{grid-template-columns:minmax(0,1fr)}
+ .layout.tools{grid-template-columns:minmax(0,1fr)}
+ .scrollpane{max-height:none}
+ .mobiletabs{display:flex}
+ .hide-m{display:none!important}
+ .hero h1{font-size:32px}
+ .mode{grid-template-columns:1fr}
+}
+@media print{.topbar,.btn{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.ACT_CFG = {"subject":"science","title":"ACT Science Practice Test","short":"Science","minutes":40,"count":40,"scale":[[40,36],[39,35],[38,34],[37,33],[36,32],[35,31],[34,30],[33,29],[32,28],[31,27],[30,26],[29,25],[28,24],[27,23],[26,22],[25,21],[24,20],[23,20],[22,19],[21,18],[20,17],[19,16],[18,16],[17,15],[16,14],[15,13],[14,13],[13,12],[12,11],[11,10],[10,9],[9,8],[8,7],[7,6],[6,5],[5,4],[4,3],[3,2],[2,1],[1,1],[0,1]],"categories":["Interpretation of Data","Scientific Investigation","Evaluation of Models, Inferences, and Experimental Results"],"blurb":"40 questions across 6 passages in 40 minutes. Science is optional on the Enhanced ACT and is not part of the 3-subject composite.","about":["40 multiple-choice questions (A–D), 6 passages with data tables, charts, experiments, and conflicting viewpoints, 40 minutes.","Reporting categories: Interpretation of Data; Scientific Investigation; Evaluation of Models, Inferences, and Experimental Results.","Target pacing: about 60 seconds per question."],"tools":["Split screen: passage with tables and charts on the left, questions on the right.","Answer eliminator, flag for review, and question navigator.","Timer with pause, hide, and automatic submit when time runs out; or choose untimed mode.","Your progress is saved in this browser, so you can resume an unfinished attempt."]};
+window.ACT_DATA = {"passages":[{"id":1,"type":"Data Representation","title":"Passage 1 — Dissolved Oxygen and Temperature in Cedar Lake","blocks":[{"kind":"text","text":"Students measured water temperature and dissolved oxygen (DO) concentration at several depths in Cedar Lake once each month from May through September. Figure 1 shows temperature and DO at each depth in July. Table 1 lists DO measured at 1 m depth on the 15th of each month, along with the average daytime air temperature for that month."},{"kind":"chart","title":"Figure 1. Temperature and dissolved oxygen vs. depth (July)","chart":{"type":"line","xLabel":"Depth (m)","yLabel":"Value","x":[0,2,4,6,8,10,12],"series":[{"name":"Temperature (°C)","values":[24,23.5,21,14,9,7,6.5]},{"name":"DO (mg/L)","values":[8.6,8.4,7.9,6.2,4.5,3.4,3]}]}},{"kind":"table","title":"Table 1. DO at 1 m depth and average air temperature by month","columns":["Month","DO at 1 m (mg/L)","Avg. air temp (°C)"],"rows":[["May","10.2","15"],["June","9.1","21"],["July","8.5","26"],["August","8.0","27"],["September","8.9","20"]]}]},{"id":2,"type":"Research Summaries","title":"Passage 2 — Factors Affecting Enzyme Activity","blocks":[{"kind":"text","text":"Catalase is an enzyme that breaks hydrogen peroxide (H₂O₂) into water and oxygen gas. Students studied how temperature, pH, and substrate concentration affect catalase activity. Activity was measured as the volume of O₂ gas (mL) collected in 2 minutes."},{"kind":"text","heading":"Experiment 1","text":"Five test tubes, each containing 5 mL of 3% H₂O₂ and 1 mL of catalase solution at pH 7, were held at different temperatures for 2 minutes. Table 1 shows the results."},{"kind":"table","title":"Table 1","columns":["Temperature (°C)","O₂ collected (mL)"],"rows":[["10","4.1"],["20","7.8"],["30","11.5"],["40","12.9"],["50","6.2"]]},{"kind":"text","heading":"Experiment 2","text":"Experiment 1 was repeated at 40°C, except the pH of the catalase solution was varied. Table 2 shows the results."},{"kind":"table","title":"Table 2","columns":["pH","O₂ collected (mL)"],"rows":[["3","1.2"],["5","6.8"],["7","12.9"],["9","7.1"],["11","1.5"]]},{"kind":"text","heading":"Experiment 3","text":"Experiment 1 was repeated at 40°C and pH 7, except the concentration of H₂O₂ was varied. Figure 1 shows the results."},{"kind":"chart","title":"Figure 1. O₂ collected vs. H₂O₂ concentration (40°C, pH 7)","chart":{"type":"line","xLabel":"H₂O₂ concentration (%)","yLabel":"O₂ collected (mL)","x":[0,1,2,3,4,5,6],"series":[{"name":"O₂ collected (mL)","values":[0,5,9.4,12.9,15.3,16.1,16.3]}]}}]},{"id":3,"type":"Data Representation","title":"Passage 3 — Designing a Model Solar Water Heater","blocks":[{"kind":"text","text":"Engineering students designed a small solar water heater. Water flows through a black absorber panel that is tilted toward the Sun, then into an insulated storage tank. The students built 3 prototypes that differed only in the coating on the absorber panel: Prototype A had no coating, Prototype B had matte black paint, and Prototype C had a selective coating that absorbs sunlight well but emits little heat. Each prototype was filled with 10 L of water at 20°C and placed in direct sunlight. Table 1 shows the water temperature in each tank over 6 hours. Figure 1 shows the temperature rise of Prototype B after 6 hours when the panel was set at different tilt angles."},{"kind":"table","title":"Table 1. Tank water temperature (°C)","columns":["Time (hr)","Prototype A","Prototype B","Prototype C"],"rows":[["0","20","20","20"],["1","22","26","28"],["2","24","32","36"],["3","26","37","43"],["4","27","41","49"],["5","28","44","54"],["6","29","46","58"]]},{"kind":"chart","title":"Figure 1. Temperature rise of Prototype B after 6 hours vs. panel tilt angle","chart":{"type":"columns","xLabel":"Tilt angle (degrees)","yLabel":"Temperature rise (°C)","x":[0,15,30,45,60,75],"series":[{"name":"Prototype B","values":[14,21,26,24,18,10]}]}}]},{"id":4,"type":"Research Summaries","title":"Passage 4 — Seed Germination and Soil Conditions","blocks":[{"kind":"text","text":"Students investigated how soil moisture, soil temperature, and planting depth affect the germination of bean seeds. In each trial, 50 seeds were planted, and the number that had sprouted after 7 days was recorded. Germination rate = (number sprouted ÷ 50) × 100%."},{"kind":"text","heading":"Experiment 1","text":"Seeds were planted 2 cm deep in soil kept at 22°C. The soil moisture (percent water by mass) was varied. Table 1 shows the results."},{"kind":"table","title":"Table 1","columns":["Soil moisture (%)","Seeds sprouted","Germination rate (%)"],"rows":[["5","6","12"],["10","21","42"],["15","38","76"],["20","45","90"],["25","40","80"],["30","24","48"]]},{"kind":"text","heading":"Experiment 2","text":"Experiment 1 was repeated with soil moisture kept at 20%, except the soil temperature was varied. Table 2 shows the results."},{"kind":"table","title":"Table 2","columns":["Soil temperature (°C)","Seeds sprouted","Germination rate (%)"],"rows":[["10","9","18"],["16","29","58"],["22","45","90"],["28","43","86"],["34","27","54"]]},{"kind":"text","heading":"Experiment 3","text":"Experiment 1 was repeated with soil moisture at 20% and soil temperature at 22°C, except the planting depth was varied. Figure 1 shows the results."},{"kind":"chart","title":"Figure 1. Germination rate vs. planting depth","chart":{"type":"line","xLabel":"Planting depth (cm)","yLabel":"Germination rate (%)","x":[1,2,3,4,5,6],"series":[{"name":"Germination rate (%)","values":[72,90,86,70,48,26]}]}}]},{"id":5,"type":"Conflicting Viewpoints","title":"Passage 5 — How Did Fern Canyon Form?","blocks":[{"kind":"text","text":"Fern Canyon is a narrow, 12 km long canyon cut into a flat plateau of sandstone and shale. A small stream, Fern Creek, flows along the canyon floor today. Layers of rounded gravel containing rocks not found on the plateau lie on terraces along the canyon walls, 20–40 m above the present stream. Four students propose explanations for how the canyon formed."},{"kind":"viewpoint","name":"Student 1","text":"Fern Canyon was carved by Fern Creek over millions of years. As the plateau slowly rose, the stream cut downward into the rock. The gravel terraces are old streambeds left behind as the stream cut deeper. Because the stream is small, the cutting must have been slow and gradual, producing the canyon's narrow shape."},{"kind":"viewpoint","name":"Student 2","text":"Fern Canyon was carved quickly, within a few weeks, by a catastrophic flood released when a large glacial lake upstream burst through its ice dam about 15,000 years ago. The flood carried the foreign gravel from far to the north and deposited it on the terraces as the water level fell. Fern Creek is far too small to have eroded the canyon, and it merely flows through a canyon that already existed."},{"kind":"viewpoint","name":"Student 3","text":"Fern Canyon formed when groundwater dissolved limestone beneath the plateau, creating a long cave. The cave roof eventually collapsed, leaving an open canyon. The gravel terraces are sediment that accumulated inside the cave before it collapsed. Over time, Fern Creek began flowing through the collapsed valley."},{"kind":"viewpoint","name":"Student 4","text":"Fern Canyon was gouged out by a valley glacier during the last ice age, about 20,000 years ago. The glacier widened and deepened a preexisting stream valley, and when it melted, it left behind the gravel on the terraces. Fern Creek later reoccupied the glacially carved valley. The canyon's shape was produced mainly by ice, not by running water."}]},{"id":6,"type":"Research Summaries","title":"Passage 6 — Wind Turbine Blade Design","blocks":[{"kind":"text","text":"Students tested model wind turbines in a wind tunnel. Each turbine had 3 blades and was connected to a small generator. Power output was measured in watts (W). Table 1 shows the power output of a turbine with blades 20 cm long at several wind speeds and blade pitch angles (the angle at which the blade meets the wind). Figure 1 shows the power output at a wind speed of 10 m/s and a pitch angle of 10° for turbines with different blade lengths."},{"kind":"table","title":"Table 1. Power output (W) for 20 cm blades","columns":["Wind speed (m/s)","Pitch 5°","Pitch 10°","Pitch 15°"],"rows":[["4","0.3","0.5","0.4"],["6","1.1","1.7","1.3"],["8","2.6","4.0","3.1"],["10","5.1","7.8","6.0"],["12","8.8","13.5","10.4"]]},{"kind":"chart","title":"Figure 1. Power output vs. blade length (10 m/s, pitch 10°)","chart":{"type":"line","xLabel":"Blade length (cm)","yLabel":"Power output (W)","x":[10,15,20,25,30],"series":[{"name":"Power output (W)","values":[2,4.4,7.8,12.2,17.6]}]}}]}],"questions":[{"id":1,"passageId":1,"category":"Interpretation of Data","prompt":"According to Figure 1, the dissolved oxygen concentration at a depth of 8 m was closest to:","choices":["3.0 mg/L","3.4 mg/L","4.5 mg/L","6.2 mg/L"],"correct":2,"teach":{"rule":"Find the x-axis value named in the question, then read the correct series.","whyCorrect":"On the DO curve, the point at a depth of 8 m is 4.5 mg/L.","traps":["3.0 mg/L is the DO at 12 m, the deepest point.","3.4 mg/L is the DO at 10 m.","Correct answer","6.2 mg/L is the DO at 6 m."],"walkthrough":"Locate 8 m on the depth axis. Follow it up to the DO line (not the temperature line). Read across to the value: 4.5 mg/L."}},{"id":2,"passageId":1,"category":"Interpretation of Data","prompt":"Based on Figure 1, as depth increased from 4 m to 6 m, the water temperature:","choices":["decreased by 7°C.","increased by 7°C.","decreased by 2.5°C.","remained constant at 21°C."],"correct":0,"teach":{"rule":"For change questions, subtract the starting value from the ending value and note the direction.","whyCorrect":"Temperature fell from 21°C at 4 m to 14°C at 6 m, a decrease of 7°C.","traps":["Correct answer","The size of the change is right, but the temperature dropped, not rose.","2.5°C is the drop from 0 m to 4 m (24 to 21), not from 4 m to 6 m.","21°C is only the temperature at 4 m; the value changes with depth."],"walkthrough":"Read the temperature curve at 4 m (21°C) and at 6 m (14°C). 21 − 14 = 7, and the line slopes downward, so it decreased by 7°C. This steep drop marks the thermocline."}},{"id":3,"passageId":1,"category":"Interpretation of Data","prompt":"According to Table 1, the dissolved oxygen concentration at 1 m depth was lowest in which month?","choices":["May","June","July","August"],"correct":3,"teach":{"rule":"Scan the whole column named in the question before choosing a minimum or maximum.","whyCorrect":"The DO values are 10.2, 9.1, 8.5, 8.0, and 8.9; the smallest is 8.0 in August.","traps":["May has the highest DO (10.2), the opposite of what is asked.","June (9.1) is lower than May but not the lowest.","July (8.5) is lower than June but still above August.","Correct answer"],"walkthrough":"Compare every DO entry in Table 1: 10.2 > 9.1 > 8.9 > 8.5 > 8.0. The minimum is 8.0 mg/L in August, which is also the month with the highest average air temperature."}},{"id":4,"passageId":1,"category":"Interpretation of Data","prompt":"Based on Table 1, from May through August, as the average air temperature increased, the DO at 1 m depth:","choices":["increased only.","decreased only.","increased, then decreased.","decreased, then increased."],"correct":1,"teach":{"rule":"Track both variables month by month in the order given.","whyCorrect":"Air temperature rose from 15°C to 27°C while DO fell from 10.2 to 8.0 mg/L each month.","traps":["This reverses the DO trend; DO went down, not up.","Correct answer","DO never increased between May and August; the rise comes only in September.","DO decreased every month from May to August; the increase happens after August."],"walkthrough":"List the months May to August: air temp 15, 21, 26, 27 (rising); DO 10.2, 9.1, 8.5, 8.0 (falling every step). So DO decreased only."}},{"id":5,"passageId":1,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Suppose the students had measured DO at a depth of 14 m in July. Based on Figure 1, the DO concentration would most likely have been:","choices":["greater than 8.6 mg/L.","between 4.5 mg/L and 6.2 mg/L.","between 3.0 mg/L and 3.4 mg/L.","less than 3.0 mg/L."],"correct":3,"teach":{"rule":"To extrapolate, extend the trend beyond the last data point.","whyCorrect":"DO falls steadily with depth and is 3.0 mg/L at 12 m, so at 14 m it would most likely be below 3.0 mg/L.","traps":["8.6 mg/L is the surface value, the highest on the graph.","These values occur around 6–8 m, where DO is still much higher.","These are the values at 10–12 m; 14 m is deeper, so DO should be lower still.","Correct answer"],"walkthrough":"From 8 m to 12 m, DO drops 4.5 → 3.4 → 3.0. The curve is still decreasing, so continuing to 14 m gives a value below 3.0 mg/L."}},{"id":6,"passageId":1,"category":"Scientific Investigation","prompt":"Which of the following was a controlled variable within the set of July depth measurements shown in Figure 1?","choices":["The depth of the water sample","The month in which the measurements were taken","The water temperature","The dissolved oxygen concentration"],"correct":1,"teach":{"rule":"A controlled variable is held constant; the independent variable is deliberately changed.","whyCorrect":"All Figure 1 measurements were taken in July, so the month was kept the same while depth changed.","traps":["Depth was deliberately varied, so it is the independent variable.","Correct answer","Temperature changed with depth, so it was a responding (dependent-type) variable.","DO changed with depth, so it was measured as an outcome, not held constant."],"walkthrough":"Ask: what did the students change, and what did they keep the same? They changed depth. They measured in a single month, July, so the month was controlled."}},{"id":7,"passageId":2,"category":"Interpretation of Data","prompt":"According to Table 1, the greatest volume of O₂ was collected at which temperature?","choices":["20°C","30°C","40°C","50°C"],"correct":2,"teach":{"rule":"Find the largest value in the results column, then read the condition in that row.","whyCorrect":"The largest volume in Table 1 is 12.9 mL, recorded at 40°C.","traps":["At 20°C only 7.8 mL was collected.","At 30°C, 11.5 mL was collected, less than at 40°C.","Correct answer","At 50°C the volume dropped to 6.2 mL because the enzyme began to denature."],"walkthrough":"Scan the O₂ column: 4.1, 7.8, 11.5, 12.9, 6.2. The maximum is 12.9 mL, in the 40°C row. The highest temperature is not the highest activity."}},{"id":8,"passageId":2,"category":"Interpretation of Data","prompt":"Based on Table 2, the volume of O₂ collected at pH 9 was:","choices":["less than the volume collected at pH 5.","greater than the volume collected at pH 5.","equal to the volume collected at pH 7.","greater than the volume collected at pH 7."],"correct":1,"teach":{"rule":"Compare the exact table values named in each choice.","whyCorrect":"At pH 9, 7.1 mL was collected; at pH 5, 6.8 mL was collected, so pH 9 gave more.","traps":["This reverses the comparison: 7.1 is greater than 6.8, not less.","Correct answer","At pH 7 the volume was 12.9 mL, much higher than 7.1 mL.","7.1 mL is less than 12.9 mL, not greater."],"walkthrough":"Read Table 2: pH 5 → 6.8 mL, pH 7 → 12.9 mL, pH 9 → 7.1 mL. Since 7.1 > 6.8, the pH 9 volume is greater than the pH 5 volume."}},{"id":9,"passageId":2,"category":"Interpretation of Data","prompt":"According to Figure 1, as the H₂O₂ concentration increased from 0% to 6%, the volume of O₂ collected:","choices":["increased at a constant rate.","decreased only.","increased, then decreased.","increased, then leveled off."],"correct":3,"teach":{"rule":"Describe the overall shape of the curve, including whether it keeps rising or flattens.","whyCorrect":"O₂ rose from 0 to about 16.1 mL by 5%, then barely changed (16.3 mL) at 6%.","traps":["The increases get smaller at each step, so the rate is not constant.","The curve rises; it never decreases.","The curve never turns downward; it flattens.","Correct answer"],"walkthrough":"Follow the points: 0, 5.0, 9.4, 12.9, 15.3, 16.1, 16.3. The curve climbs, then flattens near 16 mL as the enzyme becomes saturated."}},{"id":10,"passageId":2,"category":"Scientific Investigation","prompt":"In Experiment 2, which of the following was the independent variable?","choices":["The pH of the catalase solution","The temperature of the reaction","The volume of O₂ collected","The volume of H₂O₂ used"],"correct":0,"teach":{"rule":"The independent variable is the one the experimenters deliberately change.","whyCorrect":"Experiment 2 varied pH while keeping temperature at 40°C and other conditions the same.","traps":["Correct answer","Temperature was held constant at 40°C in Experiment 2.","O₂ volume was the measured result, the dependent variable.","The H₂O₂ volume was the same in every trial."],"walkthrough":"Read the Experiment 2 description: temperature stayed at 40°C, but 'the pH of the catalase solution was varied.' The varied factor, pH, is the independent variable."}},{"id":11,"passageId":2,"category":"Scientific Investigation","prompt":"Based on the results of Experiments 1 and 2, the conditions under which catalase activity was greatest were:","choices":["10°C and pH 3.","30°C and pH 7.","40°C and pH 7.","50°C and pH 11."],"correct":2,"teach":{"rule":"Combine the optimum from each experiment.","whyCorrect":"Activity peaked at 40°C in Experiment 1 and at pH 7 in Experiment 2.","traps":["Both conditions are at the low end, where activity was very low.","30°C gave 11.5 mL, less than 40°C gave.","Correct answer","Both 50°C and pH 11 reduced activity sharply."],"walkthrough":"Table 1 maximum: 12.9 mL at 40°C. Table 2 maximum: 12.9 mL at pH 7. Together, the best conditions are 40°C and pH 7."}},{"id":12,"passageId":2,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Suppose Experiment 3 had included a trial with 7% H₂O₂. Based on Figure 1, the volume of O₂ collected would most likely have been closest to:","choices":["0 mL.","12.9 mL.","16.3 mL.","22.0 mL."],"correct":2,"teach":{"rule":"When a curve has leveled off, predict that it stays near the plateau.","whyCorrect":"From 5% to 6% the volume rose only from 16.1 to 16.3 mL, so at 7% it would stay near 16.3 mL.","traps":["0 mL would mean no reaction, which contradicts the plateau.","12.9 mL is the value at 3%, well below the plateau.","Correct answer","22.0 mL assumes the curve keeps climbing, but it has flattened."],"walkthrough":"The last two points are 16.1 and 16.3 mL. The enzyme is saturated, so adding more substrate at 7% should give about 16.3 mL."}},{"id":13,"passageId":2,"category":"Scientific Investigation","prompt":"Which of the following was a difference between the designs of Experiment 1 and Experiment 2?","choices":["Only Experiment 1 measured the volume of O₂ collected.","Only Experiment 2 was conducted at 40°C.","Only Experiment 1 used catalase.","The factor that was varied differed between the two experiments."],"correct":3,"teach":{"rule":"Compare what was changed and what was measured in each experiment.","whyCorrect":"Experiment 1 varied temperature, while Experiment 2 varied pH.","traps":["All three experiments measured O₂ collected in 2 minutes.","Experiment 1 included 40°C as one of its temperatures, and Experiment 2 was held at 40°C.","Catalase was used in every experiment.","Correct answer"],"walkthrough":"Experiment 1: temperatures 10–50°C varied, pH 7. Experiment 2: pH 3–11 varied, temperature 40°C. The difference is which factor was varied."}},{"id":14,"passageId":3,"category":"Interpretation of Data","prompt":"According to Table 1, the water temperature in Prototype C after 3 hours was:","choices":["26°C.","37°C.","43°C.","49°C."],"correct":2,"teach":{"rule":"Match the row (time) and the column (prototype) named in the question.","whyCorrect":"The 3 hr row under Prototype C reads 43°C.","traps":["26°C is Prototype A at 3 hr.","37°C is Prototype B at 3 hr.","Correct answer","49°C is Prototype C at 4 hr, one row too far."],"walkthrough":"Find the row labeled 3 in the Time column. Move across to the Prototype C column. The cell reads 43°C."}},{"id":15,"passageId":3,"category":"Interpretation of Data","prompt":"Based on Table 1, the temperature rise of Prototype B from 0 hr to 6 hr was:","choices":["9°C.","20°C.","26°C.","38°C."],"correct":2,"teach":{"rule":"A rise equals the final value minus the starting value.","whyCorrect":"Prototype B went from 20°C to 46°C, a rise of 26°C.","traps":["9°C is the rise for Prototype A (29 − 20).","20°C is the starting temperature, not a rise.","Correct answer","38°C is the rise for Prototype C (58 − 20)."],"walkthrough":"Read Prototype B at 0 hr (20°C) and at 6 hr (46°C). 46 − 20 = 26°C."}},{"id":16,"passageId":3,"category":"Interpretation of Data","prompt":"According to Figure 1, the temperature rise of Prototype B was greatest at a tilt angle of:","choices":["0°.","15°.","30°.","45°."],"correct":2,"teach":{"rule":"Find the tallest column, then read its x-axis label.","whyCorrect":"The tallest column is 26°C, at a tilt of 30°.","traps":["At 0° the rise was only 14°C.","At 15° the rise was 21°C.","Correct answer","At 45° the rise was 24°C, slightly below the peak."],"walkthrough":"Compare the column heights: 14, 21, 26, 24, 18, 10. The maximum, 26°C, sits above the 30° label."}},{"id":17,"passageId":3,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Based on Table 1, which prototype would be the best design choice for heating water fastest?","choices":["Prototype A, because it had the lowest final temperature.","Prototype B, because it performed best at a 30° tilt.","Prototype C, because its temperature increased the most over 6 hours.","Prototype C, because it started at a higher temperature than the others."],"correct":2,"teach":{"rule":"A design choice must be supported by the data and by sound reasoning.","whyCorrect":"Prototype C reached 58°C, a 38°C rise, more than A (9°C) or B (26°C).","traps":["The lowest final temperature means the slowest heating, the opposite of the goal.","B's tilt result does not make it faster than C, which heated more.","Correct answer","All three prototypes started at 20°C, so this reason is false."],"walkthrough":"Compute each rise: A 29 − 20 = 9; B 46 − 20 = 26; C 58 − 20 = 38. C gained the most heat, and the correct choice must also give a true reason."}},{"id":18,"passageId":3,"category":"Scientific Investigation","prompt":"Which of the following was a controlled variable in the comparison shown in Table 1?","choices":["The coating on the absorber panel","The volume of water in each prototype","The water temperature at 6 hr","The prototype tested"],"correct":1,"teach":{"rule":"Controlled variables are kept identical so that differences come only from the factor being tested.","whyCorrect":"Each prototype was filled with 10 L of water, so the volume was held constant.","traps":["The coating was deliberately different for each prototype; it is the independent variable.","Correct answer","The 6 hr temperature was a measured outcome.","The prototype is defined by its coating, the factor being tested."],"walkthrough":"The passage says the prototypes 'differed only in the coating' and each was 'filled with 10 L of water at 20°C.' The volume was the same, so it was controlled."}},{"id":19,"passageId":3,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Suppose Prototype B were tested at a tilt angle of 90°. Based on Figure 1, the temperature rise after 6 hours would most likely be:","choices":["greater than 26°C.","between 18°C and 26°C.","between 10°C and 14°C.","less than 10°C."],"correct":3,"teach":{"rule":"Extrapolate by continuing the trend past the last plotted point.","whyCorrect":"The rise falls from 18°C at 60° to 10°C at 75°, so at 90° it would most likely be below 10°C.","traps":["26°C is the peak value at 30°; the rise is decreasing at large angles.","These values occur between about 15° and 60°.","The rise is already 10°C at 75°, so at 90° it should be lower.","Correct answer"],"walkthrough":"After 30°, the rise drops: 24, 18, 10. Continuing the downward trend to 90° gives a value under 10°C."}},{"id":20,"passageId":4,"category":"Interpretation of Data","prompt":"According to Table 1, how many seeds sprouted at a soil moisture of 15%?","choices":["21","38","45","76"],"correct":1,"teach":{"rule":"Check which column the question asks for: a count or a percent.","whyCorrect":"In the 15% moisture row, the 'Seeds sprouted' column reads 38.","traps":["21 sprouted at 10% moisture.","Correct answer","45 sprouted at 20% moisture.","76 is the germination rate (%) at 15%, not the number of seeds."],"walkthrough":"Find the row for 15% moisture. Read the 'Seeds sprouted' column, not the 'Germination rate' column: 38 seeds."}},{"id":21,"passageId":4,"category":"Interpretation of Data","prompt":"Based on Table 1, as soil moisture increased from 5% to 30%, the germination rate:","choices":["increased only.","decreased only.","increased, then decreased.","decreased, then increased."],"correct":2,"teach":{"rule":"Follow the results column from the first row to the last and note any turning point.","whyCorrect":"The rate rose from 12% to 90% at 20% moisture, then fell to 48% at 30%.","traps":["The rate does not keep increasing; it drops after 20%.","The rate rises over the first part of the range.","Correct answer","The rate starts low and rises, so this reverses the pattern."],"walkthrough":"Read down the germination rate column: 12, 42, 76, 90, 80, 48. It climbs to a peak at 20% moisture and then declines."}},{"id":22,"passageId":4,"category":"Interpretation of Data","prompt":"According to Figure 1, the germination rate at a planting depth of 5 cm was closest to:","choices":["26%.","48%.","70%.","86%."],"correct":1,"teach":{"rule":"Locate the x-value, then read the point on the curve.","whyCorrect":"At 5 cm depth, the germination rate is 48%.","traps":["26% is the rate at 6 cm.","Correct answer","70% is the rate at 4 cm.","86% is the rate at 3 cm."],"walkthrough":"Find 5 cm on the depth axis, go up to the line, and read across: 48%."}},{"id":23,"passageId":4,"category":"Scientific Investigation","prompt":"In Experiment 2, which of the following conditions was held constant?","choices":["Soil temperature","Soil moisture","Number of seeds sprouted","Germination rate"],"correct":1,"teach":{"rule":"Read the experiment description for the phrase 'kept at'.","whyCorrect":"Experiment 2 kept soil moisture at 20% while varying soil temperature.","traps":["Soil temperature was the variable changed in Experiment 2.","Correct answer","Seeds sprouted was the measured outcome.","Germination rate was calculated from the outcome."],"walkthrough":"The description says Experiment 1 was repeated 'with soil moisture kept at 20%.' So soil moisture was constant."}},{"id":24,"passageId":4,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Based on the results of all 3 experiments, which combination of conditions would most likely produce the highest germination rate?","choices":["20% moisture, 22°C, and 2 cm depth","30% moisture, 10°C, and 6 cm depth","5% moisture, 34°C, and 1 cm depth","25% moisture, 16°C, and 5 cm depth"],"correct":0,"teach":{"rule":"Pick the best value from each experiment and combine them.","whyCorrect":"The best results were at 20% moisture (90%), 22°C (90%), and 2 cm depth (90%).","traps":["Correct answer","Each of these values gave one of the lowest rates.","5% moisture gave only 12%, and 34°C gave 54%.","Each of these gave a moderate rate, below the optimum."],"walkthrough":"Table 1 peak: 20% moisture. Table 2 peak: 22°C. Figure 1 peak: 2 cm. The combination is 20%, 22°C, 2 cm."}},{"id":25,"passageId":4,"category":"Scientific Investigation","prompt":"Why did the students plant 50 seeds in every trial?","choices":["To make sure every seed sprouted","To keep the number of seeds the same so germination rates could be compared fairly","To vary the planting depth","To change the soil temperature"],"correct":1,"teach":{"rule":"A constant sample size lets results be compared across trials.","whyCorrect":"Using 50 seeds each time means differences in sprouting reflect the conditions tested, not the number planted.","traps":["Not every seed sprouted; rates ranged from 12% to 90%.","Correct answer","Depth was varied only in Experiment 3, by design.","Temperature was varied only in Experiment 2."],"walkthrough":"Ask what would happen if trials used different numbers of seeds: counts could not be compared directly. Keeping 50 seeds makes each trial's rate comparable."}},{"id":26,"passageId":4,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"A student claims that germination rate always increases as soil moisture increases. Do the results of Experiment 1 support this claim?","choices":["Yes, because the rate rose from 5% to 20% moisture.","Yes, because the rate at 30% moisture was higher than at 5%.","No, because the rate decreased as moisture increased from 20% to 30%.","No, because the rate was the same at every moisture level."],"correct":2,"teach":{"rule":"A claim that says 'always' is disproved by any counterexample in the data.","whyCorrect":"The rate fell from 90% to 80% to 48% as moisture rose from 20% to 30%, so it does not always increase.","traps":["This covers only part of the range and ignores the decline after 20%.","A higher endpoint does not mean the rate always increased along the way.","Correct answer","The rate changed a lot across moisture levels."],"walkthrough":"Check the claim against every step: 12 → 42 → 76 → 90 → 80 → 48. The last two steps decrease, so the claim is not supported."}},{"id":27,"passageId":5,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Which students would agree that Fern Canyon was formed in a geologically short period of time?","choices":["Student 1 only","Students 2 and 4 only","Students 1 and 3 only","Students 2, 3, and 4 only"],"correct":1,"teach":{"rule":"Match each viewpoint to the specific claim in the question before checking choices.","whyCorrect":"Student 2 says the canyon was carved 'within a few weeks,' and Student 4 ties it to a single ice age glaciation; Student 1 explicitly says millions of years.","traps":["Student 1 argues for slow cutting over millions of years.","Correct answer","Student 1 supports slow formation, and Student 3 gives no short time frame.","Student 3 does not state that formation was rapid, so this group is not supported."],"walkthrough":"Student 1: 'slow and gradual,' millions of years. Student 2: 'quickly, within a few weeks.' Student 4: carved during the last ice age. Only Students 2 and 4 clearly describe a short period."}},{"id":28,"passageId":5,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Student 2's explanation of the gravel terraces differs from Student 1's in that only Student 2 claims the gravel:","choices":["was deposited by the present-day Fern Creek.","came from a source far from the plateau.","was formed after the canyon was completely carved.","consists of sandstone from the plateau walls."],"correct":1,"teach":{"rule":"Compare what each viewpoint says about the same feature.","whyCorrect":"Student 2 says the flood 'carried the foreign gravel from far to the north,' while Student 1 treats the terraces as old streambeds of Fern Creek.","traps":["Neither student says the present small creek deposited the terraces.","Correct answer","Student 2 says the gravel was deposited as the floodwaters fell, during canyon formation.","Both note the gravel contains rocks not found on the plateau."],"walkthrough":"Student 1: terraces are 'old streambeds left behind.' Student 2: gravel carried 'from far to the north.' The difference is the distant source."}},{"id":29,"passageId":5,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"The statement \"Fern Creek is far too small to have eroded the canyon\" would most likely be supported by:","choices":["Student 1 only.","Students 1 and 3 only.","Student 2 only.","Students 2 and 4 only."],"correct":3,"teach":{"rule":"Ask which viewpoints require an agent other than the present stream.","whyCorrect":"Student 2 attributes the canyon to a flood and Student 4 to a glacier; both say the canyon was carved by something other than Fern Creek.","traps":["Student 1 says Fern Creek carved the canyon over millions of years.","Student 1 contradicts the statement, and Student 3 relies on cave collapse, not on the stream's size.","Student 4 also says the shape was 'produced mainly by ice, not by running water.'","Correct answer"],"walkthrough":"Student 2: the flood carved it; the creek 'merely flows through.' Student 4: 'produced mainly by ice, not by running water.' Both agree the creek did not erode the canyon."}},{"id":30,"passageId":5,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Which of the following discoveries would most weaken Student 3's hypothesis?","choices":["The canyon walls are made of sandstone and shale, with no limestone present beneath the plateau.","The gravel on the terraces contains rocks from far to the north.","Fern Creek is much smaller than the canyon is wide.","The terraces are 20–40 m above the stream."],"correct":0,"teach":{"rule":"A hypothesis is weakened by evidence that removes something it requires.","whyCorrect":"Student 3's cave collapse requires limestone that groundwater can dissolve, so finding no limestone undercuts the hypothesis.","traps":["Correct answer","This bears on where the gravel came from, not on whether a cave collapsed.","A small stream is consistent with a canyon formed by collapse.","Terrace height is given in the passage and does not address cave collapse."],"walkthrough":"Student 3 requires groundwater dissolving limestone to form a cave. If no limestone exists, no cave could have formed, so the hypothesis fails."}},{"id":31,"passageId":5,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Suppose glacial scratches and grooves are found on the bedrock of the canyon floor and walls. This finding would best support the hypothesis of:","choices":["Student 1.","Student 2.","Student 3.","Student 4."],"correct":3,"teach":{"rule":"Match new evidence to the process each viewpoint proposes.","whyCorrect":"Scratches and grooves on bedrock are typical marks left by a moving glacier, which is Student 4's agent.","traps":["Slow stream erosion does not typically gouge grooves into bedrock walls.","A flood would deposit sediment but not carve glacial grooves.","A cave collapse would leave broken rock, not glacial grooves.","Correct answer"],"walkthrough":"Glacial scratches (striations) form when ice drags rock across bedrock. Only Student 4 proposes a valley glacier."}},{"id":32,"passageId":5,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"According to Student 1, the gravel terraces are located above the present stream because:","choices":["floodwaters deposited gravel as the water level fell.","the stream cut deeper over time, leaving its old streambeds behind.","sediment built up inside a cave before its roof collapsed.","a melting glacier dropped gravel along the valley sides."],"correct":1,"teach":{"rule":"Answer from the named viewpoint only, not from the others.","whyCorrect":"Student 1 states that the terraces 'are old streambeds left behind as the stream cut deeper.'","traps":["This is Student 2's explanation.","Correct answer","This is Student 3's explanation.","This is Student 4's explanation."],"walkthrough":"Reread Student 1's paragraph. Each wrong choice repeats a different student's idea, a common Conflicting Viewpoints trap."}},{"id":33,"passageId":5,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Students 2 and 4 are similar in that both propose that the gravel on the terraces was:","choices":["deposited by Fern Creek over millions of years.","left by an ice-age event.","deposited inside a cave.","formed from sandstone eroded from the canyon walls."],"correct":1,"teach":{"rule":"Find the shared element between the two named viewpoints.","whyCorrect":"Student 2's flood came from a glacial lake about 15,000 years ago, and Student 4's glacier melted about 20,000 years ago; both are ice-age events.","traps":["This resembles Student 1's view, not Students 2 or 4.","Correct answer","Deposition inside a cave is Student 3's idea.","The passage says the gravel contains rocks not found on the plateau."],"walkthrough":"Student 2: glacial lake burst about 15,000 years ago. Student 4: glacier melted about 20,000 years ago. Both link the gravel to the ice age."}},{"id":34,"passageId":6,"category":"Interpretation of Data","prompt":"According to Table 1, the power output at a wind speed of 8 m/s and a pitch angle of 10° was:","choices":["2.6 W.","3.1 W.","4.0 W.","7.8 W."],"correct":2,"teach":{"rule":"Match the row and column; check the pitch angle in the column header.","whyCorrect":"The 8 m/s row under Pitch 10° reads 4.0 W.","traps":["2.6 W is the 8 m/s value at Pitch 5°.","3.1 W is the 8 m/s value at Pitch 15°.","Correct answer","7.8 W is the 10 m/s value at Pitch 10°."],"walkthrough":"Find the 8 m/s row, then move to the Pitch 10° column: 4.0 W."}},{"id":35,"passageId":6,"category":"Interpretation of Data","prompt":"Based on Table 1, at every wind speed tested, the power output was greatest at a pitch angle of:","choices":["5°.","10°.","15°.","20°."],"correct":1,"teach":{"rule":"Compare across columns within each row.","whyCorrect":"In every row, the Pitch 10° value is larger than the Pitch 5° and Pitch 15° values.","traps":["Pitch 5° gives the lowest output in every row.","Correct answer","Pitch 15° is higher than 5° but always lower than 10°.","A pitch of 20° was not tested."],"walkthrough":"Row by row: 0.5 > 0.4 > 0.3; 1.7 > 1.3 > 1.1; 4.0 > 3.1 > 2.6; and so on. The middle pitch, 10°, is always highest."}},{"id":36,"passageId":6,"category":"Interpretation of Data","prompt":"According to Figure 1, the power output for blades 25 cm long was closest to:","choices":["4.4 W.","7.8 W.","12.2 W.","17.6 W."],"correct":2,"teach":{"rule":"Read the point directly above the named x-value.","whyCorrect":"At a blade length of 25 cm, the power output is 12.2 W.","traps":["4.4 W is the output for 15 cm blades.","7.8 W is the output for 20 cm blades.","Correct answer","17.6 W is the output for 30 cm blades."],"walkthrough":"Locate 25 cm on the blade length axis, go up to the line, and read the value: 12.2 W."}},{"id":37,"passageId":6,"category":"Interpretation of Data","prompt":"Based on Figure 1, as blade length increased, the power output:","choices":["decreased only.","increased only.","increased, then decreased.","remained constant."],"correct":1,"teach":{"rule":"Trace the line from left to right.","whyCorrect":"Power rose at every step: 2.0, 4.4, 7.8, 12.2, 17.6 W.","traps":["The line rises, so it does not decrease.","Correct answer","There is no peak followed by a decline.","The values change substantially."],"walkthrough":"Follow the points from 10 cm to 30 cm. Each point is higher than the one before, so output increased only."}},{"id":38,"passageId":6,"category":"Scientific Investigation","prompt":"Which of the following variables was deliberately changed in the tests summarized in Table 1?","choices":["Blade length","Number of blades","Wind speed","Power output"],"correct":2,"teach":{"rule":"The independent variable is listed in the first column or shown changing by design.","whyCorrect":"Table 1 tests wind speeds from 4 to 12 m/s and pitch angles of 5°, 10°, and 15°; blade length stayed at 20 cm.","traps":["Blade length was held at 20 cm for Table 1; it was varied for Figure 1.","Every turbine had 3 blades.","Correct answer","Power output is the measured dependent variable."],"walkthrough":"The table title says '20 cm blades,' so length is fixed. The rows change wind speed and the columns change pitch, so wind speed was deliberately changed."}},{"id":39,"passageId":6,"category":"Evaluation of Models, Inferences, and Experimental Results","prompt":"Suppose a turbine with 35 cm blades were tested at 10 m/s and a pitch of 10°. Based on Figure 1, the power output would most likely be:","choices":["less than 12.2 W.","between 12.2 W and 17.6 W.","equal to 17.6 W.","greater than 17.6 W."],"correct":3,"teach":{"rule":"Extend an increasing trend beyond the last data point.","whyCorrect":"Output rises with blade length and is 17.6 W at 30 cm, so at 35 cm it would most likely be higher than 17.6 W.","traps":["12.2 W is the value at 25 cm, shorter blades.","These values fall between 25 and 30 cm.","Output is still increasing, so it would not stay at 17.6 W.","Correct answer"],"walkthrough":"The increases grow larger with each step: +2.4, +3.4, +4.4, +5.4 W. Continuing to 35 cm gives roughly 23 W, above 17.6 W."}},{"id":40,"passageId":6,"category":"Scientific Investigation","prompt":"The students want to determine how the number of blades affects power output. Which of the following procedures would best accomplish this?","choices":["Test turbines with 2, 3, and 4 blades, keeping blade length, pitch, and wind speed the same.","Test a 3-blade turbine at wind speeds of 4, 6, 8, 10, and 12 m/s.","Test turbines with 20 cm and 30 cm blades at a pitch of 10°.","Test one turbine with 3 blades at pitch angles of 5°, 10°, and 15°."],"correct":0,"teach":{"rule":"To test one factor, vary only that factor and hold all others constant.","whyCorrect":"Only this procedure changes the number of blades while keeping the other conditions fixed.","traps":["Correct answer","This varies wind speed, not the number of blades.","This varies blade length, not the number of blades.","This varies pitch angle, not the number of blades."],"walkthrough":"Identify the factor of interest: number of blades. The correct design changes it (2, 3, 4 blades) and controls length, pitch, and wind speed."}}]};</script>
+<script>
+(function(){
+"use strict";
+var CFG = window.ACT_CFG, DATA = window.ACT_DATA;
+var PASSAGES = DATA.passages || [], QUESTIONS = DATA.questions;
+var N = QUESTIONS.length, SUBJECT = CFG.subject, LIMIT = CFG.minutes * 60;
+var L = ["A","B","C","D"];
+var SCORE_KEY = "actPractice.score." + SUBJECT;
+var PROGRESS_KEY = "actPractice.progress." + SUBJECT;
+var LEARNED_KEY = "actPractice.learned." + SUBJECT;
+var app = document.getElementById("app");
+
+/* ---------- storage ---------- */
+function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+/* ---------- theme ---------- */
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); var b = document.getElementById("themeBtn"); if (b) b.textContent = t === "dark" ? "☀ Light" : "☾ Dark"; }
+function initTheme(){ var t = null; try { t = localStorage.getItem("actPractice.theme"); } catch(e){} if (t !== "dark" && t !== "light") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; applyTheme(t); }
+function toggleTheme(){ var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; try { localStorage.setItem("actPractice.theme", t); } catch(e){} applyTheme(t); }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return ""; } }
+function scale(raw){ var S = CFG.scale; if (Array.isArray(S) && typeof S[0] === "number") return S[raw]; var best = 1; for (var i=0;i<S.length;i++) if (raw >= S[i][0]) { best = S[i][1]; break; } return best; }
+function qIndexById(id){ for (var i=0;i<N;i++) if (QUESTIONS[i].id === id) return i; return -1; }
+function passageOf(pid){ for (var i=0;i<PASSAGES.length;i++) if (PASSAGES[i].id === pid) return PASSAGES[i]; return null; }
+function passageLabel(p){ return CFG.passagePrefix ? "Passage " + p.id : ""; }
+var toastTimer = null;
+function toast(msg){ var t = document.getElementById("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); } t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1800); }
+
+/* ---------- state ---------- */
+function freshState(){
+  return { phase:"start", timed:true, cur:0, ans:Array(N).fill(null), elim:QUESTIONS.map(function(){return [false,false,false,false];}), flags:Array(N).fill(false),
+    left:LIMIT, elapsed:0, paused:false, hideTimer:false, nav:false, confirm:false, showCalc:false, showPad:false, pad:"",
+    pane:"passage", hlMode:false, highlights:{}, tab:"summary", coachIdx:0, reviewIdx:0, learned:Array(N).fill(false),
+    drillIdx:0, drillAns:{}, result:null, resumeOffer:null, autoSubmitted:false };
+}
+var S = freshState();
+var tick = null;
+
+function saveProgress(){
+  if (S.phase !== "test") return;
+  lsSet(PROGRESS_KEY, { v:1, timed:S.timed, cur:S.cur, ans:S.ans, elim:S.elim, flags:S.flags, left:S.left, elapsed:S.elapsed, pad:S.pad, highlights:S.highlights, savedAt:new Date().toISOString() });
+}
+function validProgress(p){ return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.elim) && p.elim.length === N && Array.isArray(p.flags) && p.flags.length === N; }
+
+/* ---------- timer ---------- */
+function startTick(){ stopTick(); tick = setInterval(function(){
+  if (S.phase !== "test" || S.paused) return;
+  S.elapsed++;
+  if (S.timed) { S.left--; if (S.left <= 0) { S.left = 0; S.autoSubmitted = true; submit(true); return; } }
+  updateTimerDom();
+  if (S.elapsed % 5 === 0) saveProgress();
+}, 1000); }
+function stopTick(){ if (tick) { clearInterval(tick); tick = null; } }
+function timerText(){ if (S.hideTimer) return "––:––"; return S.timed ? fmt(S.left) : fmt(S.elapsed); }
+function updateTimerDom(){ var el = document.getElementById("timer"); if (!el) return; el.textContent = timerText(); el.classList.toggle("low", S.timed && !S.hideTimer && S.left <= 300); el.title = S.timed ? "Time remaining" : "Time elapsed (untimed)"; }
+
+/* ---------- rendering: passages & figures ---------- */
+function renderEnglishPassage(p, activeId, showKey){
+  var h = '<div class="passage"><div class="tiny">Passage ' + p.id + ' of ' + PASSAGES.length + '</div><h2>' + esc(p.title) + '</h2>';
+  p.paragraphs.forEach(function(par){
+    var re = /\{\{(\d+):(.*?)\}\}/g, last = 0, m, out = "";
+    while ((m = re.exec(par)) !== null) {
+      out += esc(par.slice(last, m.index));
+      var id = parseInt(m[1], 10), qi = qIndexById(id), qq = qi >= 0 ? QUESTIONS[qi] : null;
+      var text = m[2];
+      if (showKey && qq) text = qq.choices[qq.correct] === "NO CHANGE" ? m[2] : qq.choices[qq.correct];
+      out += '<span class="seg' + (id === activeId ? " active" : "") + (showKey ? " key" : "") + '" data-seg="' + id + '" title="Question ' + id + '"><sup>' + id + '</sup>' + esc(text) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += esc(par.slice(last));
+    h += '<p>' + out + '</p>';
+  });
+  if (showKey) h += '<div class="tiny" style="font-family:sans-serif">The passage shows the correct choice in each underlined part.</div>';
+  return h + '</div>';
+}
+function renderReadingPassage(p, interactive){
+  var hl = S.highlights[p.id] || [];
+  var h = '<div class="passage' + (interactive && S.hlMode ? " hlmode" : "") + '"><div class="tiny" style="font-family:sans-serif">Passage ' + p.id + ' of ' + PASSAGES.length + ' · ' + esc(p.type) + '</div><h2>' + esc(p.title) + '</h2>';
+  p.paragraphs.forEach(function(par, pi){
+    h += '<p class="para' + (hl[pi] ? " hl" : "") + '"' + (interactive ? ' data-para="' + pi + '" data-pid="' + p.id + '"' : "") + '><sup class="pnum">' + (pi + 1) + '</sup>' + esc(par) + '</p>';
+  });
+  return h + '</div>';
+}
+function niceMax(rawMax){ var step = Math.pow(10, Math.floor(Math.log10(rawMax))); return Math.ceil(rawMax / step * 1.05 / 0.5) * 0.5 * step || 1; }
+function renderChart(chart){
+  var W = 480, H = 270, Lp = 50, R = 14, T = 14, B = 46;
+  var all = []; chart.series.forEach(function(s){ all = all.concat(s.values); });
+  var yMax = niceMax(Math.max.apply(null, all.concat([1])));
+  var pw = W - Lp - R, ph = H - T - B, n = chart.x.length, ticks = 5;
+  var cols = ["var(--s1)","var(--s2)","var(--s3)"];
+  var yOf = function(v){ return T + ph - (v / yMax) * ph; };
+  var isCol = chart.type === "columns";
+  var xOf = function(i){ return isCol ? Lp + (pw / n) * i + pw / n / 2 : Lp + (n === 1 ? pw / 2 : (pw * i) / (n - 1) * 0.94 + pw * 0.03); };
+  var g = "";
+  for (var i = 0; i <= ticks; i++) { var v = (yMax / ticks) * i; g += '<line x1="' + Lp + '" x2="' + (W - R) + '" y1="' + yOf(v) + '" y2="' + yOf(v) + '" stroke="var(--border)"/>' + '<text x="' + (Lp - 6) + '" y="' + (yOf(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + Number(v.toFixed(2)) + '</text>'; }
+  g += '<line x1="' + Lp + '" x2="' + Lp + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="var(--border2)"/><line x1="' + Lp + '" x2="' + (W - R) + '" y1="' + T + ph + '" y2="' + (T + ph) + '" stroke="var(--border2)"/>';
+  chart.x.forEach(function(xv, i){ g += '<text x="' + xOf(i) + '" y="' + (T + ph + 16) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(xv) + '</text>'; });
+  g += '<text x="' + (Lp + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="var(--text)">' + esc(chart.xLabel) + '</text>';
+  g += '<text transform="translate(14,' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text)">' + esc(chart.yLabel) + '</text>';
+  if (isCol) {
+    var gw = pw / n, k = chart.series.length, bw = Math.min(40, (gw * 0.7) / k);
+    chart.series.forEach(function(s, si){ s.values.forEach(function(v, i){ var cx = Lp + gw * i + gw / 2 + (si - (k - 1) / 2) * bw; g += '<rect x="' + (cx - bw / 2) + '" y="' + yOf(v) + '" width="' + (bw - 2) + '" height="' + (T + ph - yOf(v)) + '" fill="' + cols[si % 3] + '" rx="2"/>'; }); });
+  } else {
+    chart.series.forEach(function(s, si){
+      g += '<polyline fill="none" stroke="' + cols[si % 3] + '" stroke-width="2.5" points="' + s.values.map(function(v, i){ return xOf(i) + "," + yOf(v); }).join(" ") + '"/>';
+      s.values.forEach(function(v, i){ g += '<circle cx="' + xOf(i) + '" cy="' + yOf(v) + '" r="4" fill="' + cols[si % 3] + '" stroke="var(--panel)" stroke-width="1.5"/>'; });
+    });
+  }
+  var legend = "";
+  if (chart.series.length > 1) { legend = '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px" class="muted">' + chart.series.map(function(s, si){ return '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:' + cols[si % 3] + ';display:inline-block"></span>' + esc(s.name) + '</span>'; }).join("") + '</div>'; }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:520px;height:auto;display:block" role="img" aria-label="' + esc(chart.yLabel + " vs " + chart.xLabel) + '" font-family="-apple-system,Segoe UI,Roboto,sans-serif">' + g + '</svg>' + legend;
+}
+function renderDataTable(cols, rows){
+  return '<div class="tblwrap"><table class="data"><thead><tr>' + cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+}
+function renderSciencePassage(p){
+  var h = '<div class="passage" style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:15px"><div class="tiny">Passage ' + p.id + ' of ' + PASSAGES.length + ' · ' + esc(p.type) + '</div><h2 style="font-size:20px">' + esc(p.title) + '</h2>';
+  p.blocks.forEach(function(b){
+    if (b.kind === "text") h += '<div style="margin-bottom:12px">' + (b.heading ? '<div style="font-weight:600;font-style:italic;margin-bottom:4px">' + esc(b.heading) + '</div>' : "") + '<p style="line-height:1.6">' + esc(b.text) + '</p></div>';
+    else if (b.kind === "viewpoint") h += '<div class="viewpoint"><b>' + esc(b.name) + '</b><p style="line-height:1.6">' + esc(b.text) + '</p></div>';
+    else if (b.kind === "table") h += '<div style="margin-bottom:12px"><div class="cap">' + esc(b.title) + '</div>' + renderDataTable(b.columns, b.rows) + '</div>';
+    else if (b.kind === "chart") h += '<div style="margin-bottom:12px"><div class="cap">' + esc(b.title) + '</div>' + renderChart(b.chart) + '</div>';
+  });
+  return h + '</div>';
+}
+function renderFigure(f){
+  var st = 'stroke="var(--text)"', tx = 'fill="var(--text)" font-size="13" font-family="-apple-system,Segoe UI,Roboto,sans-serif"';
+  var body = "";
+  if (f.kind === "rightTriangle") body = '<g><polygon points="40,150 200,150 40,40" fill="none" ' + st + ' stroke-width="2"/><polyline points="40,135 55,135 55,150" fill="none" ' + st + '/><text x="14" y="100" ' + tx + '>' + esc(f.legs && f.legs[0]) + '</text><text x="112" y="170" ' + tx + '>' + esc(f.legs && f.legs[1]) + '</text><text x="128" y="88" ' + tx + '>' + esc(f.hyp) + '</text></g>';
+  else if (f.kind === "circle") body = '<g><circle cx="120" cy="95" r="70" fill="none" ' + st + ' stroke-width="2"/><line x1="120" y1="95" x2="190" y2="95" ' + st + '/><circle cx="120" cy="95" r="3" fill="var(--text)"/><text x="140" y="88" ' + tx + '>' + esc(f.label) + '</text></g>';
+  else if (f.kind === "triangleAngles") body = '<g><polygon points="30,160 220,160 120,30" fill="none" ' + st + ' stroke-width="2"/><text x="44" y="152" ' + tx + '>' + esc(f.angles && f.angles[0]) + '</text><text x="176" y="152" ' + tx + '>' + esc(f.angles && f.angles[1]) + '</text><text x="114" y="58" ' + tx + '>' + esc(f.angles && f.angles[2]) + '</text></g>';
+  else if (f.kind === "similar") body = '<g><polygon points="20,150 90,150 20,100" fill="none" ' + st + ' stroke-width="2"/><text x="48" y="168" ' + tx + '>' + esc(f.small && f.small[0]) + '</text><text x="2" y="130" ' + tx + '>' + esc(f.small && f.small[1]) + '</text><polygon points="120,160 240,160 120,40" fill="none" ' + st + ' stroke-width="2"/><text x="172" y="178" ' + tx + '>' + esc(f.large && f.large[0]) + '</text><text x="100" y="105" ' + tx + '>' + esc(f.large && f.large[1]) + '</text></g>';
+  else if (f.kind === "sector") body = '<g><circle cx="120" cy="100" r="75" fill="none" ' + st + ' stroke-width="2"/><line x1="120" y1="100" x2="195" y2="100" ' + st + '/><line x1="120" y1="100" x2="157" y2="35" ' + st + '/><text x="132" y="80" ' + tx + '>' + esc(f.angle) + '</text><text x="150" y="116" ' + tx + '>r = ' + esc(f.r) + '</text></g>';
+  else if (f.kind === "coord") {
+    var pts = f.points || [], X = function(x){ return 30 + x * 28; }, Y = function(y){ return 200 - y * 24; }, i;
+    for (i = 0; i <= 7; i++) { body += '<line x1="' + X(i) + '" y1="' + Y(0) + '" x2="' + X(i) + '" y2="' + Y(7) + '" stroke="var(--text)" stroke-opacity="0.2"/>'; body += '<line x1="' + X(0) + '" y1="' + Y(i) + '" x2="' + X(7) + '" y2="' + Y(i) + '" stroke="var(--text)" stroke-opacity="0.2"/>'; }
+    body += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(7.3) + '" y2="' + Y(0) + '" ' + st + '/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(7.3) + '" ' + st + '/>';
+    if (pts.length >= 2) body += '<line x1="' + X(pts[0][0]) + '" y1="' + Y(pts[0][1]) + '" x2="' + X(pts[1][0]) + '" y2="' + Y(pts[1][1]) + '" ' + st + ' stroke-dasharray="4 3"/>';
+    pts.forEach(function(p){ body += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4" fill="var(--text)"/><text x="' + (X(p[0]) + 7) + '" y="' + (Y(p[1]) - 6) + '" ' + tx + '>(' + p[0] + ', ' + p[1] + ')</text>'; });
+  }
+  return '<div class="figbox"><svg viewBox="0 0 250 200" width="250" height="200" role="img" aria-label="Diagram" style="max-width:100%">' + body + '</svg></div>';
+}
+function renderQuestionExtras(q){
+  var h = "";
+  if (q.table) h += renderDataTable(q.table.headers, q.table.rows);
+  if (q.figure) h += renderFigure(q.figure);
+  return h;
+}
+function renderContext(q, showKey, open){
+  if (!PASSAGES.length) return "";
+  var p = passageOf(q.passageId); if (!p) return "";
+  var inner = SUBJECT === "english" ? renderEnglishPassage(p, q.id, showKey) : SUBJECT === "reading" ? renderReadingPassage(p, false) : renderSciencePassage(p);
+  return '<details class="ctx"' + (open ? " open" : "") + '><summary>Show passage: ' + esc(p.title) + '</summary><div style="margin-top:10px">' + inner + '</div></details>';
+}
+function passageForCurrent(){ var q = QUESTIONS[S.cur]; return passageOf(q.passageId); }
+
+/* ---------- choices ---------- */
+function choicesHtml(qi, opts){
+  // opts: {selected, elim, reveal, drillPick}
+  var q = QUESTIONS[qi], h = '<div class="choices">';
+  q.choices.forEach(function(c, j){
+    var cls = "choice";
+    if (opts.reveal) { if (j === q.correct) cls += " ok"; else if (j === opts.selected) cls += " bad"; }
+    else { if (j === opts.selected) cls += " sel"; if (opts.elim && opts.elim[j]) cls += " out"; }
+    h += '<div class="' + cls + '"><button type="button" class="pick" data-act="' + (opts.drill ? "drillpick" : "pick") + '" data-j="' + j + '"' + (opts.reveal ? " disabled" : "") + ' aria-pressed="' + (j === opts.selected) + '"><span class="letter">' + L[j] + '</span><span class="ctext">' + esc(c) + '</span></button>';
+    if (!opts.reveal && !opts.drill) h += '<button type="button" class="elim' + (opts.elim && opts.elim[j] ? " on" : "") + '" data-act="elim" data-j="' + j + '" title="Cross out choice ' + L[j] + '" aria-label="Cross out choice ' + L[j] + '">' + L[j] + '</button>';
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+
+/* ---------- top bars ---------- */
+function themeBtnHtml(){ return '<button type="button" class="btn small" id="themeBtn" data-act="theme">☾ Dark</button>'; }
+function hubLink(cls){ return '<a class="btn small ' + (cls || "") + '" href="./index.html">← Back to Test Hub</a>'; }
+
+/* ---------- start screen ---------- */
+function renderStart(){
+  var last = lsGet(SCORE_KEY);
+  var prog = S.resumeOffer;
+  var h = '<div class="topbar"><div class="inner">' + hubLink() + '<div class="spacer"></div>' + themeBtnHtml() + '</div></div>';
+  h += '<div class="start"><div class="tiny" style="text-transform:uppercase;letter-spacing:.08em">Enhanced ACT · Practice Test</div><h1>' + esc(CFG.title) + '</h1>';
+  h += '<p class="muted">' + esc(CFG.blurb) + '</p>';
+  if (prog) {
+    var answered = prog.ans.filter(function(a){ return a !== null; }).length;
+    h += '<div class="panel" style="padding:16px;margin:14px 0;border-color:var(--accent)"><b>You have an unfinished attempt</b><div class="small muted">' + answered + ' of ' + N + ' answered · ' + (prog.timed ? fmt(prog.left) + " remaining" : "untimed, " + fmt(prog.elapsed) + " elapsed") + ' · saved ' + esc(fmtDate(prog.savedAt)) + '</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" data-act="resume">Resume test</button><button class="btn" data-act="discard">Discard saved attempt</button></div></div>';
+  }
+  h += '<div class="panel" style="padding:18px;margin:14px 0"><div style="font-weight:600">What\'s on this test</div><ul class="clean small">' + CFG.about.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+  h += '<div class="panel" style="padding:18px;margin:14px 0"><div style="font-weight:600">Test tools</div><ul class="clean small">' + CFG.tools.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '<li>After you submit: estimated 1–36 score, reporting-category breakdown, the <b>Missed Questions Coach</b>, a <b>Retry Missed Questions</b> drill, and a review of all ' + N + ' questions.</li></ul></div>';
+  h += '<div style="font-weight:600;margin-top:18px">Choose a mode</div><div class="mode"><button type="button" data-act="mode" data-v="timed" class="' + (S.timed ? "on" : "") + '"><b>⏱ Timed</b><span>' + CFG.minutes + ' minutes, like the real ACT. The test submits automatically when time runs out.</span></button><button type="button" data-act="mode" data-v="untimed" class="' + (!S.timed ? "on" : "") + '"><b>∞ Untimed</b><span>No time limit. A stopwatch tracks how long you take.</span></button></div>';
+  h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn primary" data-act="begin" style="padding:11px 22px;font-size:16px">Start ' + (S.timed ? "Timed" : "Untimed") + ' Test</button>' + hubLink() + '</div>';
+  if (last) h += '<div class="panel" style="padding:14px 18px;margin-top:18px"><span class="muted small">Your latest saved score:</span> <b style="font-size:20px;color:var(--accent)">' + last.scale + '</b> <span class="small muted">(' + last.raw + '/' + last.total + ' correct · ' + (last.timed ? "timed" : "untimed") + ' · ' + esc(fmtDate(last.finishedAt)) + ')</span></div>';
+  h += '<p class="tiny" style="margin-top:24px">Unofficial practice material. Not affiliated with or endorsed by ACT, Inc.</p></div>';
+  return h;
+}
+
+/* ---------- test screen ---------- */
+function navigatorHtml(mode){
+  var h = '<div class="navigator">';
+  QUESTIONS.forEach(function(q, i){
+    var cls = "";
+    if (mode === "test") { if (S.ans[i] !== null) cls += " answered"; if (i === S.cur) cls += " cur"; }
+    h += '<button type="button" class="' + cls + '" data-act="goto" data-i="' + i + '" aria-label="Go to question ' + q.id + '">' + q.id + (S.flags[i] ? '<span class="flag">🚩</span>' : "") + '</button>';
+  });
+  return h + '</div>';
+}
+function renderTest(){
+  var q = QUESTIONS[S.cur];
+  var answered = S.ans.filter(function(a){ return a !== null; }).length;
+  var split = PASSAGES.length > 0;
+  var h = '<div class="topbar testbar"><div class="inner">' + hubLink() + '<div class="brand"><span class="logo">ACT</span><span class="hide-m">' + esc(CFG.short) + ' · ' + (S.timed ? "Timed" : "Untimed") + '</span></div><div class="spacer"></div>';
+  h += '<div class="timer' + (S.timed && !S.hideTimer && S.left <= 300 ? " low" : "") + '" id="timer" aria-live="off">' + timerText() + '</div>';
+  h += '<button class="btn small" data-act="hideTimer">' + (S.hideTimer ? "Show timer" : "Hide timer") + '</button><button class="btn small" data-act="pause">Pause</button>';
+  if (CFG.calculator) h += '<button class="btn small' + (S.showCalc ? " on" : "") + '" data-act="calc">Calculator</button><button class="btn small' + (S.showPad ? " on" : "") + '" data-act="pad">Scratchpad</button>';
+  h += '<button class="btn small' + (S.nav ? " on" : "") + '" data-act="nav">Navigator</button>' + themeBtnHtml() + '<button class="btn small primary" data-act="askSubmit">Submit</button></div></div>';
+  if (S.nav) {
+    h += '<div class="panel navpanel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Question Navigator</b><span class="small muted">' + answered + ' of ' + N + ' answered</span></div>' + navigatorHtml("test") + '<div class="legend"><span><i style="background:var(--accent-soft);border-color:var(--accent)"></i>Answered</span><span><i></i>Unanswered</span><span>🚩 Flagged for review</span></div></div>';
+  }
+  if (split) h += '<div class="mobiletabs"><button class="btn small' + (S.pane === "passage" ? " on" : "") + '" data-act="pane" data-v="passage">Passage</button><button class="btn small' + (S.pane === "question" ? " on" : "") + '" data-act="pane" data-v="question">Question ' + q.id + '</button></div>';
+  var tools = CFG.calculator && (S.showCalc || S.showPad);
+  h += '<div class="layout ' + (split ? "split" : "tools" + (tools ? "" : " notools")) + '">';
+  if (split) {
+    var p = passageForCurrent();
+    var ph = "";
+    if (SUBJECT === "english") ph = renderEnglishPassage(p, q.id, false);
+    else if (SUBJECT === "reading") {
+      ph = '<div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="btn small' + (S.hlMode ? " on" : "") + '" data-act="hlmode">🖍 Highlight mode: ' + (S.hlMode ? "On" : "Off") + '</button></div>' + (S.hlMode ? '<div class="tiny" style="margin-bottom:6px">Click a paragraph to highlight or un-highlight it.</div>' : "") + renderReadingPassage(p, true);
+    } else ph = renderSciencePassage(p);
+    h += '<section class="pane scrollpane' + (S.pane === "question" ? " hide-m" : "") + '" id="passagePane" aria-label="Passage">' + ph + '</section>';
+  }
+  // question pane
+  h += '<section class="pane' + (split && S.pane === "passage" ? " hide-m" : "") + '" aria-label="Question">';
+  h += '<div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">of ' + N + (q.passageId ? ' · Passage ' + q.passageId : "") + ' · ' + esc(q.category) + '</span></div><button class="btn small' + (S.flags[S.cur] ? " on" : "") + '" data-act="flag">' + (S.flags[S.cur] ? "🚩 Flagged" : "⚐ Flag for review") + '</button></div>';
+  if (SUBJECT === "english") h += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h += choicesHtml(S.cur, { selected: S.ans[S.cur], elim: S.elim[S.cur] });
+  h += '<div class="tiny" style="margin-top:8px">Click a selected answer again to clear it. Use the crossed-out letter buttons to eliminate choices. Keyboard: A–D or 1–4 to answer, ← → to move.</div>';
+  h += '<div class="navrow"><button class="btn" data-act="prev"' + (S.cur === 0 ? " disabled" : "") + '>← Previous</button><div style="display:flex;gap:8px">' + (S.cur < N - 1 ? '<button class="btn primary" data-act="next">Next →</button>' : '<button class="btn primary" data-act="askSubmit">Submit Test</button>') + '</div></div>';
+  h += '</section>';
+  if (tools) {
+    h += '<aside class="tools-col">';
+    if (S.showCalc) h += calculatorHtml();
+    if (S.showPad) h += '<div class="panel pad" style="padding:12px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>Scratchpad</b><button class="btn small" data-act="padclear">Clear</button></div><textarea id="padArea" rows="10" aria-label="Scratchpad" placeholder="Work out problems here...">' + esc(S.pad) + '</textarea></div>';
+    h += '</aside>';
+  }
+  h += '</div>';
+  if (S.confirm) {
+    var un = N - answered, fl = S.flags.filter(Boolean).length;
+    h += '<div class="dialog-bg" data-act="cancelSubmit"><div class="dialog" role="dialog" aria-modal="true"><h2 style="font-size:20px">Submit your test?</h2><p>You have answered <b>' + answered + ' of ' + N + '</b> questions.' + (un ? ' <b>' + un + '</b> unanswered question' + (un > 1 ? "s" : "") + ' will be scored as incorrect.' : "") + (fl ? ' ' + fl + ' flagged for review.' : "") + '</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-act="cancelSubmit">Keep working</button><button class="btn primary" data-act="submit">Submit Test</button></div></div></div>';
+  }
+  if (S.paused) h += '<div class="overlay"><div class="panel"><h2>Test paused</h2><p class="muted">The timer is stopped and your questions are hidden.</p><button class="btn primary" data-act="pause">Resume test</button></div></div>';
+  return h;
+}
+
+/* ---------- calculator ---------- */
+var calcExpr = "", calcOut = "", calcDeg = true;
+function calculatorHtml(){
+  var keys = ["7","8","9","/","sin(","4","5","6","*","cos(","1","2","3","-","tan(","0",".","(",")","sqrt(","+","^","pi","e","log(","ln("];
+  var h = '<div class="panel calc" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Calculator</b><button class="btn small" data-act="calcdeg" id="calcDeg">' + (calcDeg ? "DEG" : "RAD") + '</button></div>';
+  h += '<input class="disp" id="calcExpr" value="' + esc(calcExpr) + '" aria-label="Calculator expression" placeholder="e.g. 3+4*2 or sqrt(2)" autocomplete="off">';
+  h += '<div class="out" id="calcOut">' + (calcOut === "" ? "&nbsp;" : "= " + esc(calcOut)) + '</div><div class="keys">';
+  keys.forEach(function(k){ h += '<button type="button" data-act="calckey" data-k="' + esc(k) + '">' + esc(k) + '</button>'; });
+  h += '<button type="button" data-act="calcclear">C</button><button type="button" data-act="calcback">⌫</button><button type="button" data-act="calceq" style="grid-column:span 3;background:var(--accent);color:var(--accent-ink)">=</button></div></div>';
+  return h;
+}
+function calcEvaluate(){
+  try {
+    var s = calcExpr.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/\^/g, "**").replace(/π/g, "(Math.PI)").replace(/pi/g, "(Math.PI)").replace(/(^|[^a-z])e(?![a-z])/g, "$1(Math.E)");
+    var k = calcDeg ? "(Math.PI/180)*" : "";
+    s = s.replace(/sin\(/g, "Math.sin(" + k).replace(/cos\(/g, "Math.cos(" + k).replace(/tan\(/g, "Math.tan(" + k).replace(/sqrt\(/g, "Math.sqrt(").replace(/log\(/g, "Math.log10(").replace(/ln\(/g, "Math.log(");
+    if (!/^[0-9+\-*\/().,\sA-Za-z]*$/.test(s) || !s.trim()) throw new Error("bad");
+    var v = Function('"use strict"; return (' + s + ");")();
+    calcOut = typeof v === "number" && isFinite(v) ? String(Math.round(v * 1e10) / 1e10) : "Error";
+  } catch (e) { calcOut = "Error"; }
+  var o = document.getElementById("calcOut"); if (o) o.textContent = "= " + calcOut;
+}
+function calcSync(){ var i = document.getElementById("calcExpr"); if (i) i.value = calcExpr; }
+
+/* ---------- results ---------- */
+function missedIdx(){ var m = []; for (var i = 0; i < N; i++) if (S.ans[i] !== QUESTIONS[i].correct) m.push(i); return m; }
+function submit(auto){
+  stopTick();
+  var raw = 0; for (var i = 0; i < N; i++) if (S.ans[i] === QUESTIONS[i].correct) raw++;
+  S.result = { raw: raw, scale: scale(raw), skipped: S.ans.filter(function(a){ return a === null; }).length, used: S.timed ? LIMIT - S.left : S.elapsed, timed: S.timed, auto: !!auto };
+  S.phase = "results"; S.confirm = false; S.paused = false; S.nav = false; S.tab = "summary"; S.coachIdx = 0; S.reviewIdx = 0; S.drillIdx = 0; S.drillAns = {};
+  var learned = lsGet(LEARNED_KEY); S.learned = Array.isArray(learned) && learned.length === N ? learned : Array(N).fill(false);
+  lsSet(SCORE_KEY, { subject: SUBJECT, scale: S.result.scale, raw: raw, total: N, timed: S.timed, usedSeconds: S.result.used, finishedAt: new Date().toISOString() });
+  lsDel(PROGRESS_KEY);
+  render(); window.scrollTo(0, 0);
+}
+function resultsHeader(){
+  return '<div class="topbar"><div class="inner">' + hubLink() + '<div class="brand"><span class="logo">ACT</span><span>' + esc(CFG.short) + ' · Results</span></div><div class="spacer"></div>' + themeBtnHtml() + '</div></div>';
+}
+function renderSummary(){
+  var r = S.result, missed = missedIdx();
+  var h = '<div class="panel" style="padding:20px"><h1 style="font-size:28px">' + esc(CFG.short) + ' Results</h1>';
+  if (r.auto) h += '<div class="ex-block ex-trap"><b>Time expired.</b> Your test was submitted automatically.</div>';
+  h += '<p>You answered <b>' + r.raw + ' of ' + N + '</b> correctly (' + Math.round(r.raw / N * 100) + '%). Your estimated ' + esc(CFG.short) + ' scale score is <b>' + r.scale + '</b> out of 36.</p>';
+  h += '<div class="results-grid"><div class="big hero-score"><div class="v">' + r.scale + '</div><div class="l">Estimated scale score (1–36)</div></div><div class="big"><div class="v">' + r.raw + '/' + N + '</div><div class="l">Raw score</div></div><div class="big"><div class="v">' + Math.round(r.raw / N * 100) + '%</div><div class="l">Accuracy</div></div><div class="big"><div class="v">' + fmt(r.used) + '</div><div class="l">' + (r.timed ? "Time used of " + fmt(LIMIT) : "Time used (untimed)") + '</div></div><div class="big"><div class="v">' + r.skipped + '</div><div class="l">Skipped</div></div></div>';
+  h += '<h2 style="font-size:18px;margin-top:22px">By reporting category</h2><div class="bars">';
+  CFG.categories.forEach(function(c){
+    var idx = []; for (var i = 0; i < N; i++) if (QUESTIONS[i].category === c) idx.push(i);
+    var ok = idx.filter(function(i){ return S.ans[i] === QUESTIONS[i].correct; }).length;
+    var pct = idx.length ? Math.round(ok / idx.length * 100) : 0;
+    h += '<div class="bar"><div class="lab"><span>' + esc(c) + '</span><span><b>' + ok + '/' + idx.length + '</b> · ' + pct + '%</span></div><div class="track"><div class="fill" style="width:' + pct + '%"></div></div></div>';
+  });
+  h += '</div><p class="tiny" style="margin-top:16px">The scale score is an estimate from an approximate conversion and is not an official ACT score. It has been saved and will appear on the Test Hub.</p>';
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">';
+  if (missed.length) h += '<button class="btn primary" data-act="tab" data-v="coach">Open Missed Questions Coach (' + missed.length + ')</button><button class="btn" data-act="tab" data-v="drill">Retry Missed Questions</button>';
+  else h += '<p style="color:var(--ok);font-weight:600">Perfect score — nothing missed! You can still review all ' + N + ' questions.</p>';
+  h += '<button class="btn" data-act="tab" data-v="all">Review All ' + N + '</button><a class="btn" href="./index.html">View composite score on Test Hub →</a></div></div>';
+  return h;
+}
+function choiceLabel(q, j){ return j === null || j === undefined ? "Skipped" : L[j] + ". " + q.choices[j]; }
+function explainHtml(i, opts){
+  var q = QUESTIONS[i], a = S.ans[i], ok = a === q.correct;
+  var h = '<div class="panel explain"><div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">' + (q.passageId ? 'Passage ' + q.passageId + ' · ' : "") + esc(q.category) + '</span></div>' + (ok ? '<span class="tag" style="background:var(--ok-soft);color:var(--ok)">✓ Correct</span>' : '<span class="tag" style="background:var(--bad-soft);color:var(--bad)">' + (a === null ? "Skipped" : "✗ Incorrect") + '</span>') + '</div>';
+  if (SUBJECT === "english") h += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h += choicesHtml(i, { selected: a, reveal: true });
+  h += '<div class="ansline"><span class="' + (ok ? "a-ok" : "a-bad") + '">Your answer: ' + esc(choiceLabel(q, a)) + '</span><span class="a-ok">Correct answer: ' + esc(choiceLabel(q, q.correct)) + '</span></div>';
+  h += renderContext(q, SUBJECT === "english", !ok);
+  var t = q.teach;
+  h += '<div class="ex-block ex-rule"><h4>' + (SUBJECT === "math" ? "Key formula / concept" : "Core rule") + '</h4>' + esc(t.rule || t.formula) + '</div>';
+  h += '<div class="ex-block ex-why"><h4>Why ' + L[q.correct] + ' is correct</h4>' + esc(t.whyCorrect) + '</div>';
+  if (!ok) {
+    var trap = a === null ? "This question was left blank. Work through it below, then try it again in the retry drill." : t.traps[a];
+    h += '<div class="ex-block ex-trap"><h4>' + (a === null ? "Why it was missed" : "Why " + L[a] + " was a trap") + '</h4>' + esc(trap) + '</div>';
+  }
+  h += '<div class="ex-block ex-walk"><h4>Step-by-step walkthrough</h4>' + esc(t.walkthrough) + '</div>';
+  h += '<details class="ctx"><summary>See why each choice is right or wrong</summary><ul class="traps">';
+  q.choices.forEach(function(c, j){
+    var cls = j === q.correct ? "right" : (j === a ? "yours" : "");
+    h += '<li class="' + cls + '"><b>' + L[j] + '.</b> ' + esc(c) + ' — ' + esc(j === q.correct ? "Correct answer. " + t.whyCorrect : t.traps[j]) + (j === a && j !== q.correct ? ' <b>(your answer)</b>' : "") + '</li>';
+  });
+  h += '</ul></details></div>';
+  return h;
+}
+function renderCoach(){
+  var missed = missedIdx();
+  if (!missed.length) return '<div class="panel explain"><p style="color:var(--ok);font-weight:600">You didn\'t miss any questions. Great work!</p><button class="btn" data-act="tab" data-v="all">Review All ' + N + '</button></div>';
+  if (S.coachIdx >= missed.length) S.coachIdx = missed.length - 1;
+  var i = missed[S.coachIdx], learnedCount = missed.filter(function(k){ return S.learned[k]; }).length;
+  var h = '<div class="panel" style="padding:16px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><div><b>Missed Questions Coach</b><div class="small muted">Missed question ' + (S.coachIdx + 1) + ' of ' + missed.length + ' · ' + learnedCount + ' marked as learned</div></div><button class="btn small" data-act="tab" data-v="drill">Retry Missed Questions →</button></div>';
+  h += '<div class="navigator" style="margin-top:10px">' + missed.map(function(k, n){ return '<button type="button" class="' + (n === S.coachIdx ? "cur " : "") + (S.learned[k] ? "ok" : "bad") + '" data-act="coachgo" data-i="' + n + '">' + (S.learned[k] ? "✓ " : "") + QUESTIONS[k].id + '</button>'; }).join("") + '</div></div>';
+  h += explainHtml(i);
+  h += '<div class="navrow"><button class="btn" data-act="coachprev"' + (S.coachIdx === 0 ? " disabled" : "") + '>← Previous</button><button class="btn ' + (S.learned[i] ? "ok" : "") + '" data-act="learned">' + (S.learned[i] ? "✓ Learned" : "Mark as Learned") + '</button><button class="btn primary" data-act="coachnext"' + (S.coachIdx === missed.length - 1 ? " disabled" : "") + '>Next →</button></div>';
+  return h;
+}
+function renderDrill(){
+  var missed = missedIdx();
+  if (!missed.length) return '<div class="panel explain"><p style="color:var(--ok);font-weight:600">Nothing to retry — you got every question right!</p></div>';
+  var attempted = missed.filter(function(k){ return S.drillAns[k] !== undefined; }).length;
+  var right = missed.filter(function(k){ return S.drillAns[k] === QUESTIONS[k].correct; }).length;
+  if (S.drillIdx >= missed.length) {
+    var still = missed.filter(function(k){ return S.drillAns[k] !== QUESTIONS[k].correct; });
+    var h = '<div class="panel explain" style="text-align:center"><h2>Retry drill complete</h2><div class="results-grid"><div class="big hero-score"><div class="v">' + right + '/' + missed.length + '</div><div class="l">Correct on retry</div></div><div class="big"><div class="v">' + still.length + '</div><div class="l">Still need practice</div></div></div>';
+    h += '<div class="navigator" style="margin-top:16px">' + missed.map(function(k, n){ return '<button type="button" class="' + (S.drillAns[k] === QUESTIONS[k].correct ? "ok" : "bad") + '" data-act="drillgo" data-i="' + n + '">' + QUESTIONS[k].id + '</button>'; }).join("") + '</div>';
+    h += '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px"><button class="btn primary" data-act="drillrestart">Retry again</button><button class="btn" data-act="tab" data-v="coach">Back to Missed Questions Coach</button><a class="btn" href="./index.html">← Back to Test Hub</a></div></div>';
+    return h;
+  }
+  var i = missed[S.drillIdx], q = QUESTIONS[i], pick = S.drillAns[i], done = pick !== undefined;
+  var h2 = '<div class="panel" style="padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b>Retry Missed Questions</b><div class="small muted">Question ' + (S.drillIdx + 1) + ' of ' + missed.length + '</div></div><div class="small muted">Drill score: ' + right + ' correct of ' + attempted + ' attempted</div></div>';
+  h2 += '<div class="panel explain"><div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">' + (q.passageId ? 'Passage ' + q.passageId + ' · ' : "") + esc(q.category) + '</span></div></div>';
+  if (SUBJECT === "english") h2 += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h2 += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h2 += choicesHtml(i, { selected: done ? pick : null, reveal: done, drill: true });
+  h2 += renderContext(q, false, true);
+  if (done) {
+    var ok = pick === q.correct;
+    h2 += '<div class="ex-block ' + (ok ? "ex-why" : "ex-trap") + '"><h4>' + (ok ? "Correct!" : "Not quite — you chose " + L[pick]) + '</h4>' + esc(ok ? q.teach.whyCorrect : q.teach.traps[pick]) + '</div>';
+    if (!ok) h2 += '<div class="ex-block ex-why"><h4>Correct answer: ' + L[q.correct] + '</h4>' + esc(q.teach.whyCorrect) + '</div><div class="ex-block ex-walk"><h4>Step-by-step walkthrough</h4>' + esc(q.teach.walkthrough) + '</div>';
+  }
+  h2 += '</div><div class="navrow"><button class="btn" data-act="drillprev"' + (S.drillIdx === 0 ? " disabled" : "") + '>← Previous</button>' + (done ? '<button class="btn" data-act="drillretryone">Try this one again</button>' : "") + '<button class="btn primary" data-act="drillnext"' + (!done ? " disabled" : "") + '>' + (S.drillIdx === missed.length - 1 ? "See drill results" : "Next →") + '</button></div>';
+  return h2;
+}
+function renderAll(){
+  var i = S.reviewIdx, h = '<div class="panel" style="padding:16px;margin-bottom:14px"><b>Review All ' + N + ' Questions</b><div class="navigator" style="margin-top:10px">';
+  QUESTIONS.forEach(function(q, k){ h += '<button type="button" class="' + (k === i ? "cur " : "") + (S.ans[k] === q.correct ? "ok" : "bad") + '" data-act="reviewgo" data-i="' + k + '">' + q.id + '</button>'; });
+  h += '</div><div class="legend"><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>Incorrect or skipped</span></div></div>';
+  h += explainHtml(i);
+  h += '<div class="navrow"><button class="btn" data-act="reviewprev"' + (i === 0 ? " disabled" : "") + '>← Previous</button><button class="btn primary" data-act="reviewnext"' + (i === N - 1 ? " disabled" : "") + '>Next →</button></div>';
+  return h;
+}
+function renderResults(){
+  var missed = missedIdx();
+  var h = resultsHeader() + '<div class="results"><div class="tabs">';
+  [["summary","Score Summary"],["coach","Missed Questions Coach" + (missed.length ? " (" + missed.length + ")" : "")],["drill","Retry Missed Questions"],["all","Review All " + N]].forEach(function(t){ h += '<button type="button" data-act="tab" data-v="' + t[0] + '" class="' + (S.tab === t[0] ? "on" : "") + '">' + t[1] + '</button>'; });
+  h += '</div>';
+  if (S.tab === "summary") h += renderSummary();
+  else if (S.tab === "coach") h += renderCoach();
+  else if (S.tab === "drill") h += renderDrill();
+  else h += renderAll();
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-act="retake">Retake this test</button>' + hubLink() + '</div><p class="tiny" style="margin-top:20px">Unofficial practice material. Not affiliated with or endorsed by ACT, Inc.</p></div>';
+  return h;
+}
+
+/* ---------- render ---------- */
+function render(){
+  var y = window.scrollY;
+  var pp = document.getElementById("passagePane"); var ppScroll = pp ? pp.scrollTop : null;
+  var prevPassage = app.getAttribute("data-passage");
+  app.innerHTML = S.phase === "start" ? renderStart() : S.phase === "test" ? renderTest() : renderResults();
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+  var q = QUESTIONS[S.cur];
+  app.setAttribute("data-passage", String(q.passageId || ""));
+  pp = document.getElementById("passagePane");
+  if (pp && S.phase === "test") {
+    if (ppScroll !== null && prevPassage === String(q.passageId || "")) pp.scrollTop = ppScroll;
+    if (SUBJECT === "english") { var seg = pp.querySelector('.seg.active'); if (seg && seg.scrollIntoView) { try { seg.scrollIntoView({ block: "center", behavior: "auto" }); } catch(e){} } }
+  }
+  if (S.phase === "test") window.scrollTo(0, y);
+}
+
+/* ---------- actions ---------- */
+function begin(timed){ var t = S.timed; S = freshState(); S.timed = timed === undefined ? t : timed; S.phase = "test"; startTick(); saveProgress(); render(); window.scrollTo(0,0); }
+function resume(){ var p = S.resumeOffer; if (!validProgress(p)) return; var keep = S.timed; S = freshState(); S.timed = !!p.timed; S.cur = Math.min(Math.max(0, p.cur | 0), N - 1); S.ans = p.ans.map(function(a){ return a === null ? null : a; }); S.elim = p.elim; S.flags = p.flags.map(Boolean); S.left = typeof p.left === "number" ? p.left : LIMIT; S.elapsed = p.elapsed | 0; S.pad = p.pad || ""; S.highlights = p.highlights || {}; S.phase = "test"; if (S.timed && S.left <= 0) { submit(true); return; } startTick(); render(); }
+function goto(i){ S.cur = Math.min(Math.max(0, i), N - 1); S.nav = false; if (window.innerWidth <= 900 && PASSAGES.length) S.pane = "question"; saveProgress(); render(); }
+
+app.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  var seg = e.target.closest("[data-seg]");
+  if (seg && S.phase === "test") { var qi = qIndexById(parseInt(seg.getAttribute("data-seg"), 10)); if (qi >= 0) { S.pane = "question"; goto(qi); } return; }
+  var para = e.target.closest("[data-para]");
+  if (para && S.phase === "test" && S.hlMode) { var pid = para.getAttribute("data-pid"), pi = parseInt(para.getAttribute("data-para"), 10); var arr = S.highlights[pid] || []; arr[pi] = !arr[pi]; S.highlights[pid] = arr; saveProgress(); render(); return; }
+  if (!el) return;
+  var act = el.getAttribute("data-act"), j = parseInt(el.getAttribute("data-j"), 10), i = parseInt(el.getAttribute("data-i"), 10);
+  if (act === "cancelSubmit" && e.target !== el && el.classList.contains("dialog-bg")) { /* clicking backdrop */ }
+  switch (act) {
+    case "theme": toggleTheme(); return;
+    case "mode": S.timed = el.getAttribute("data-v") === "timed"; render(); return;
+    case "begin": begin(S.timed); return;
+    case "resume": resume(); return;
+    case "discard": lsDel(PROGRESS_KEY); S.resumeOffer = null; render(); return;
+    case "pick": if (S.elim[S.cur][j]) { S.elim[S.cur][j] = false; } S.ans[S.cur] = S.ans[S.cur] === j ? null : j; saveProgress(); render(); return;
+    case "elim": S.elim[S.cur][j] = !S.elim[S.cur][j]; if (S.elim[S.cur][j] && S.ans[S.cur] === j) S.ans[S.cur] = null; saveProgress(); render(); return;
+    case "flag": S.flags[S.cur] = !S.flags[S.cur]; saveProgress(); render(); return;
+    case "prev": goto(S.cur - 1); return;
+    case "next": goto(S.cur + 1); return;
+    case "goto": goto(i); return;
+    case "nav": S.nav = !S.nav; render(); return;
+    case "hideTimer": S.hideTimer = !S.hideTimer; render(); return;
+    case "pause": S.paused = !S.paused; saveProgress(); render(); return;
+    case "pane": S.pane = el.getAttribute("data-v"); render(); return;
+    case "hlmode": S.hlMode = !S.hlMode; render(); return;
+    case "calc": S.showCalc = !S.showCalc; render(); return;
+    case "pad": S.showPad = !S.showPad; render(); return;
+    case "padclear": S.pad = ""; saveProgress(); render(); return;
+    case "calckey": calcExpr += el.getAttribute("data-k"); calcSync(); return;
+    case "calcclear": calcExpr = ""; calcOut = ""; calcSync(); { var o = document.getElementById("calcOut"); if (o) o.innerHTML = "&nbsp;"; } return;
+    case "calcback": calcExpr = calcExpr.slice(0, -1); calcSync(); return;
+    case "calceq": calcEvaluate(); return;
+    case "calcdeg": calcDeg = !calcDeg; el.textContent = calcDeg ? "DEG" : "RAD"; return;
+    case "askSubmit": S.confirm = true; render(); return;
+    case "cancelSubmit": if (el.classList.contains("dialog-bg") && e.target !== el) return; S.confirm = false; render(); return;
+    case "submit": submit(false); return;
+    case "tab": S.tab = el.getAttribute("data-v"); render(); window.scrollTo(0, 0); return;
+    case "coachgo": S.coachIdx = i; render(); return;
+    case "coachprev": S.coachIdx = Math.max(0, S.coachIdx - 1); render(); window.scrollTo(0,0); return;
+    case "coachnext": S.coachIdx = Math.min(missedIdx().length - 1, S.coachIdx + 1); render(); window.scrollTo(0,0); return;
+    case "learned": { var mi = missedIdx()[S.coachIdx]; S.learned[mi] = !S.learned[mi]; lsSet(LEARNED_KEY, S.learned); render(); toast(S.learned[mi] ? "Marked as learned" : "Unmarked"); return; }
+    case "drillpick": { var m = missedIdx(), di = m[S.drillIdx]; if (di === undefined || S.drillAns[di] !== undefined) return; S.drillAns[di] = j; render(); return; }
+    case "drillgo": S.drillIdx = i; render(); return;
+    case "drillprev": S.drillIdx = Math.max(0, S.drillIdx - 1); render(); window.scrollTo(0,0); return;
+    case "drillnext": S.drillIdx = Math.min(missedIdx().length, S.drillIdx + 1); render(); window.scrollTo(0,0); return;
+    case "drillretryone": { var m2 = missedIdx(); delete S.drillAns[m2[S.drillIdx]]; render(); return; }
+    case "drillrestart": S.drillAns = {}; S.drillIdx = 0; render(); window.scrollTo(0,0); return;
+    case "reviewgo": S.reviewIdx = i; render(); return;
+    case "reviewprev": S.reviewIdx = Math.max(0, S.reviewIdx - 1); render(); window.scrollTo(0,0); return;
+    case "reviewnext": S.reviewIdx = Math.min(N - 1, S.reviewIdx + 1); render(); window.scrollTo(0,0); return;
+    case "retake": stopTick(); lsDel(PROGRESS_KEY); S = freshState(); render(); window.scrollTo(0,0); return;
+  }
+});
+app.addEventListener("input", function(e){
+  if (e.target.id === "calcExpr") calcExpr = e.target.value;
+  if (e.target.id === "padArea") { S.pad = e.target.value; saveProgress(); }
+});
+app.addEventListener("keydown", function(e){
+  if (e.target.id === "calcExpr" && e.key === "Enter") { e.preventDefault(); calcEvaluate(); }
+});
+document.addEventListener("keydown", function(e){
+  if (S.phase !== "test" || S.paused || S.confirm) return;
+  var tag = (e.target && e.target.tagName) || ""; if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var k = e.key.toUpperCase(), idx = -1;
+  if (["A","B","C","D"].indexOf(k) >= 0) idx = ["A","B","C","D"].indexOf(k);
+  else if (["1","2","3","4"].indexOf(k) >= 0) idx = parseInt(k, 10) - 1;
+  if (idx >= 0) { if (!S.elim[S.cur][idx]) { S.ans[S.cur] = S.ans[S.cur] === idx ? null : idx; saveProgress(); render(); } return; }
+  if (e.key === "ArrowRight" && S.cur < N - 1) goto(S.cur + 1);
+  if (e.key === "ArrowLeft" && S.cur > 0) goto(S.cur - 1);
+});
+window.addEventListener("beforeunload", function(){ saveProgress(); });
+document.addEventListener("visibilitychange", function(){ if (document.hidden) saveProgress(); });
+
+initTheme();
+var saved = lsGet(PROGRESS_KEY);
+if (validProgress(saved)) S.resumeOffer = saved;
+render();
+window.__ACT_TEST__ = { state: function(){ return S; }, submit: submit, count: N };
+})();
+</script>
+</body>
+</html>
