@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free unofficial ACT Reading Practice Test 2 on Doc Adams’ ACT Test Support with timer, score estimate, and Missed Questions Coach.">
+<title>ACT Reading Practice Test 2 — Doc Adams’ ACT Test Support</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232457d6%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EACT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>(function(){try{var t=localStorage.getItem("actPractice.theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>
+:root{--bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--text:#172033;--muted:#5b667a;--faint:#8a94a6;--border:#d9dfeb;--border2:#b9c3d6;--accent:#2457d6;--accent2:#1b45ad;--accent-soft:#e6edff;--accent-ink:#ffffff;--ok:#16803c;--ok-soft:#e3f6ea;--bad:#c62828;--bad-soft:#fdeaea;--warn:#b26a00;--warn-soft:#fff3d6;--hl:#fff1a8;--shadow:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.06);--s1:#2457d6;--s2:#e07b1a;--s3:#16803c;--radius:14px;color-scheme:light}
+[data-theme=dark]{--bg:#0f1420;--panel:#171e2e;--panel2:#1f283b;--text:#e7ebf3;--muted:#a3adc0;--faint:#7d8799;--border:#2c3750;--border2:#3d4a68;--accent:#6d95ff;--accent2:#8aabff;--accent-soft:#1f2d52;--accent-ink:#0b1020;--ok:#4cc97a;--ok-soft:#14331f;--bad:#ff7b7b;--bad-soft:#3a1a1d;--warn:#f0b24a;--warn-soft:#3a2c10;--hl:#5a4b12;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);--s1:#6d95ff;--s2:#f0a04b;--s3:#4cc97a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border)}
+.topbar .inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 20px;max-width:1400px;margin:0 auto}
+.brand{font-weight:700;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border2);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;text-decoration:none;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--panel2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent2)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--muted)}
+.tag.accent{background:var(--accent-soft);color:var(--accent)}
+/* hub */
+.hero{padding:48px 0 20px}
+.hero h1{font-size:40px;letter-spacing:-.02em}
+.hero p{font-size:18px;color:var(--muted);max-width:720px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:20px 0 36px}
+.card{padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c,var(--accent))}
+.card h2{font-size:22px;margin:4px 0 0}
+.card .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.stat{background:var(--panel2);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--muted)}
+.score-pill{border:1px dashed var(--border2);border-radius:10px;padding:8px 10px;font-size:14px}
+.score-pill b{font-size:20px;color:var(--accent)}
+.card .btn{margin-top:auto}
+.section{padding:24px;margin-bottom:28px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:14px 0}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.field input{width:100%;padding:9px 10px;border:1px solid var(--border2);border-radius:10px;background:var(--bg);font-size:18px;font-weight:600}
+.field .src{font-size:12px;color:var(--muted);margin-top:3px;min-height:16px}
+.switch{display:flex;align-items:center;gap:10px;margin:6px 0 4px;font-weight:600}
+.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.big{padding:16px;border-radius:12px;background:var(--panel2);text-align:center}
+.big .v{font-size:38px;font-weight:800;line-height:1.1;color:var(--accent)}
+.big .l{font-size:13px;color:var(--muted);margin-top:4px}
+.big.hero-score{background:var(--accent);color:var(--accent-ink)}
+.big.hero-score .v,.big.hero-score .l{color:var(--accent-ink)}
+.big.dim{opacity:.55}
+footer{color:var(--muted);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--border);margin-top:20px}
+/* start */
+.start{max-width:820px;margin:0 auto;padding:36px 20px}
+.start h1{font-size:34px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.mode button{text-align:left;padding:14px;border-radius:12px;border:2px solid var(--border);background:var(--panel)}
+.mode button.on{border-color:var(--accent);background:var(--accent-soft)}
+.mode b{display:block;font-size:16px}
+.mode span{font-size:13px;color:var(--muted)}
+ul.clean{padding-left:20px;margin:6px 0;line-height:1.7}
+/* test layout */
+.testbar .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:64px;text-align:center;padding:4px 10px;border-radius:8px;background:var(--panel2)}
+.testbar .timer.low{background:var(--warn-soft);color:var(--warn)}
+.layout{display:grid;gap:16px;padding:16px 20px 90px;max-width:1500px;margin:0 auto}
+.layout.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.layout.tools{grid-template-columns:minmax(0,1fr) 280px}
+.layout.tools.notools{grid-template-columns:minmax(0,1fr)}
+.pane{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;min-width:0}
+.scrollpane{max-height:calc(100vh - 150px);overflow:auto}
+.passage{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.7}
+.passage h2{font-family:inherit;font-size:21px}
+.passage p{margin:0 0 12px}
+.seg{text-decoration:underline;text-underline-offset:3px;padding:0 2px;border-radius:3px;cursor:pointer}
+.seg sup{font-size:11px;color:var(--accent);margin-right:2px;text-decoration:none;font-family:-apple-system,sans-serif;font-weight:700}
+.seg.active{background:var(--accent-soft);font-weight:600;outline:2px solid var(--accent)}
+.seg.key{background:var(--ok-soft)}
+.pnum{font-family:-apple-system,sans-serif;font-size:11px;color:var(--faint);margin-right:6px;vertical-align:super}
+.para{padding:2px 4px;border-radius:6px}
+.para.hl{background:var(--hl)}
+.hlmode .para{cursor:pointer}
+.hlmode .para:hover{outline:1px dashed var(--border2)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:8px;background:var(--text);color:var(--bg);font-weight:800}
+.prompt{font-size:17px;margin:8px 0 14px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;align-items:stretch;gap:6px}
+.choice button.pick{flex:1;display:flex;align-items:flex-start;gap:10px;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--border);background:var(--panel);font-size:16px}
+.choice button.pick:hover{border-color:var(--border2);background:var(--panel2)}
+.choice.sel button.pick{border-color:var(--accent);background:var(--accent-soft)}
+.choice.out button.pick{opacity:.5}
+.choice.out .ctext{text-decoration:line-through}
+.letter{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);font-weight:700;font-size:14px}
+.choice.sel .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.elim{flex:none;width:40px;border-radius:10px;border:1px solid var(--border);background:var(--panel);font-weight:700;font-size:13px;color:var(--muted);text-decoration:line-through}
+.elim.on{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.choice.ok button.pick{border-color:var(--ok);background:var(--ok-soft)}
+.choice.bad button.pick{border-color:var(--bad);background:var(--bad-soft)}
+.navrow{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.navigator{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.navigator button{position:relative;height:38px;border-radius:8px;border:1px solid var(--border2);background:var(--panel);font-weight:600;font-size:14px}
+.navigator button.answered{background:var(--accent-soft);border-color:var(--accent)}
+.navigator button.cur{outline:3px solid var(--accent);outline-offset:1px}
+.navigator button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.navigator button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.navigator button .flag{position:absolute;top:-6px;right:-4px;font-size:12px}
+.navpanel{margin:0 20px 12px;padding:16px;max-width:1460px}
+@media(min-width:1500px){.navpanel{margin-left:auto;margin-right:auto}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border2);vertical-align:-2px;margin-right:4px}
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.overlay .panel{padding:30px;max-width:460px;text-align:center}
+.dialog-bg{position:fixed;inset:0;background:rgba(10,15,30,.5);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--panel);border-radius:var(--radius);padding:22px;max-width:480px;width:100%;box-shadow:var(--shadow)}
+.mobiletabs{display:none;gap:6px;padding:10px 20px 0}
+.tools-col{display:flex;flex-direction:column;gap:12px}
+.calc .disp{width:100%;padding:8px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);font-family:ui-monospace,Menlo,Consolas,monospace}
+.calc .out{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:24px;padding:4px 2px}
+.calc .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.calc .keys button{padding:7px 0;border-radius:7px;border:1px solid var(--border);background:var(--panel2);font-size:13px}
+.pad textarea{width:100%;border:1px solid var(--border2);border-radius:8px;background:var(--bg);padding:8px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace}
+table.data{border-collapse:collapse;margin:6px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px}
+table.data th,table.data td{border:1px solid var(--border2);padding:5px 12px;text-align:center}
+table.data th{background:var(--panel2)}
+.tblwrap{overflow-x:auto}
+.cap{font-weight:600;font-size:14px;margin:0 0 4px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.figbox{margin:8px 0}
+.viewpoint{border-left:3px solid var(--border2);padding-left:12px;margin-bottom:12px}
+.viewpoint b{display:block;margin-bottom:3px}
+/* results */
+.results{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:18px 0}
+.tabs button{border:none;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+.bar .track{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.explain{padding:18px}
+.ex-block{border-radius:10px;padding:12px 14px;margin-top:10px}
+.ex-block h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.ex-rule{background:var(--accent-soft)}
+.ex-why{background:var(--ok-soft)}
+.ex-trap{background:var(--warn-soft)}
+.ex-walk{background:var(--panel2)}
+.traps{list-style:none;padding:0;margin:6px 0 0}
+.traps li{padding:6px 8px;border-radius:8px;margin-bottom:4px;border:1px solid transparent}
+.traps li.yours{border-color:var(--bad);background:var(--bad-soft)}
+.traps li.right{border-color:var(--ok)}
+.ansline{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.ansline span{padding:4px 10px;border-radius:8px;font-size:14px;font-weight:600}
+.a-ok{background:var(--ok-soft);color:var(--ok)}
+.a-bad{background:var(--bad-soft);color:var(--bad)}
+details.ctx{margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+details.ctx summary{cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:900px){
+ .layout.split{grid-template-columns:minmax(0,1fr)}
+ .layout.tools{grid-template-columns:minmax(0,1fr)}
+ .scrollpane{max-height:none}
+ .mobiletabs{display:flex}
+ .hide-m{display:none!important}
+ .hero h1{font-size:32px}
+ .mode{grid-template-columns:1fr}
+}
+@media print{.topbar,.btn{display:none}}
+
+
+/* Doc Adams ACT Test Support — 8-test hub & paired-passage additions */
+.set-section{margin-top:28px}
+.set-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.set-head h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.set-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.set-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.set-badge.hard{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.comp-bar{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.comp-scores{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
+.comp-main{display:inline-flex;align-items:baseline;gap:8px}
+.comp-main .cv{font-size:22px;font-weight:700;color:var(--accent);line-height:1}
+.comp-main .cl{font-size:12px;color:var(--muted);font-weight:600}
+.comp-mini{color:var(--muted);font-size:12px}
+.comp-mini b{color:var(--text)}
+.subhead{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:18px 0 6px;padding-top:10px;border-top:1px solid var(--border)}
+.subhead:first-of-type{margin-top:6px;padding-top:0;border-top:none}
+.hub-foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.ACT_CFG = {"subject":"reading","storageKey":"reading2","setLabel":"Practice Test 2 · Full ACT Difficulty","title":"ACT Reading Practice Test 2","short":"Reading · Test 2","minutes":40,"count":36,"scale":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,15,16,17,18,19,20,21,22,23,24,25,26,27,28,30,31,32,33,34,35,35,36],"categories":["Key Ideas & Details","Craft & Structure","Integration of Knowledge & Ideas"],"blurb":"36 full-difficulty ACT Reading questions across 4 college-prep passages in 40 minutes: Literary Narrative, Social Science, Humanities (Paired Passage A & B), and Natural Science.","about":["36 multiple-choice questions (A–D), 4 passages with 9 questions each, 40 minutes.","Includes a Humanities Paired Passage (Passage A & Passage B) with cross-passage synthesis questions.","Calibrated to official ACT rigor · Target pacing: ~67 seconds per question."],"tools":["Split screen: passage on the left with numbered paragraphs, questions on the right.","Highlight mode: click paragraphs to highlight them.","Answer eliminator, flag for review, and question navigator.","Progress is saved in this browser separately from Practice Test 1."]};
+window.ACT_DATA = {"passages":[{"id":1,"type":"Literary Narrative","title":"The Piano Tuner's Ledger","paragraphs":["Every Tuesday afternoon for thirty-one years, my grandfather carried a scuffed leather valise up the back steps of churches, civic auditoriums, and narrow brick row houses across eastern Ohio, leaving behind tuned strings and taking away nothing more than a check and two lines of pencil script in a linen-bound ledger. After his retirement, the ledger sat untouched on the top shelf of his study until the autumn I turned seventeen and he asked me to help him pack the room for his move to a smaller apartment.","I had expected the book to contain invoices and addresses, the dry arithmetic of a vanished trade. Instead, opening it felt like eavesdropping on a half-century of domestic weather. Beside \"412 Maple Ave., Steinway Model M, October 14, 1983,\" he had written: *Treble C# flat by a quarter-tone; radiator too close to soundboard. Mrs. Halvorsen's daughter left for conservatory in September—lid stayed shut all month.* Another entry, dated the week of the 1994 blizzard, noted simply: *Basement upright, three broken hammers, owner insists on keeping it because her late husband bought it on layaway in 1961. Patched felt; charged half.*","\"You kept track of their lives,\" I said, sitting cross-legged on the floorboards with the heavy book balanced across my knees. Grandfather did not look up from the cardboard box he was taping shut. \"A piano doesn't go out of tune in a vacuum,\" he replied, pressing the tape flat with the heel of his thumb. \"Humidity swells the spruce, dry winters shrink it, and grief leaves a room unheated for six weeks. If you don't pay attention to the house, you're just twisting pins in the dark.\"","For years I had thought of his work as mechanical—a matter of felt wedges, a tuning hammer, and an ear trained to count the faint acoustic beats between two vibrating wires until they slowed to stillness. Watching him as a boy, I had been impatient with his habit of lingering in kitchens over lukewarm coffee before he even lifted a fallboard. Now, turning the dog-eared pages, I realized those conversations were not polite delays; they were diagnostic instruments. He was listening for the draft under the parlor door, the newly installed woodstove, the son who practiced Chopin scales for two hours every morning until the bass strings stretched.","Near the back of the ledger, the handwriting grew tighter, the pencil strokes fainter where arthritis had begun to stiffen his knuckles. One entry from 2012 stopped me cold. It was our own address—my parents' house—dated three days after my mother's funeral. I had no memory of him tuning our Baldwin upright that week; the house had been crowded with casseroles and relatives speaking in lowered voices. Yet there it was in his steady, slanted print: *All unisons settled cleanly. Middle octaves bright. Left the key on the music desk in case Owen wants to play when the house empties.*","I had not touched the Baldwin for two years after that week, convinced that opening the lid would somehow disturb the silence my father and I had carefully constructed around our loss. Reading the entry now, I felt a sudden, sharp embarrassment—not for my silence, which had been the only armor I knew how to wear, but for how little I had noticed of the quiet care moving around me while I wore it. Grandfather had never once asked why I stopped taking lessons, never lectured me on wasting the hours I had spent learning Debussy preludes. He had merely tuned the strings, left the key where I could see it, and waited.","\"Do you want me to pack this with the tax records?\" I asked, holding the ledger up. He paused, his hands resting on the flaps of the box, and looked at the book for a long moment as though weighing its contents against the smallness of the new apartment. \"Keep it on your desk for a while,\" he said softly. \"Most people think a tuner's job is to make an instrument sound new again. It isn't. You can't erase the winters a piece of wood has lived through. You just bring it back into agreement with itself so it can carry the next song.\"","That evening, after we finished loading his dresser into my father's pickup, I drove home with the ledger on the passenger seat. The house was dark except for the porch lamp. Without turning on the living-room ceiling light, I walked to the Baldwin, lifted the fallboard, and pressed middle C. The note rang out—slightly flat from five neglected seasons, yet warm and unmistakably alive, waiting for a hand to answer it."]},{"id":2,"type":"Social Science","title":"The Paradox of Induced Demand: Why Wider Highways Rarely Cure Congestion","paragraphs":["When metropolitan traffic slows to a crawl, the most intuitive remedy appears to be engineering: add another lane to the freeway. For nearly a century, highway departments across North America have treated urban road space like plumbing—if a pipe backs up, install a wider pipe. Yet transportation economists have documented a stubborn empirical regularity that confounds this intuition. Within five to ten years of widening a congested urban expressway, peak-hour travel times almost always return to their pre-expansion levels, even in regions where overall population growth is modest.","Economists call this phenomenon *induced demand*, and it follows directly from basic price theory. On an unpriced highway, the \"price\" a driver pays for a trip is not a dollar toll but time spent in traffic. When a city expands a four-lane corridor to six lanes, the immediate drop in congestion lowers the time-cost of driving along that route. Rational commuters respond to the lower cost in several ways: drivers who previously took arterial side streets shift onto the freeway; travelers who left home at 6:15 a.m. to beat the rush move their departures closer to 8:00 a.m.; and some transit riders switch back to private cars. This short-run redistribution—often termed *triple convergence*—can fill much of the new capacity within months.","Over a longer horizon, wider roads reshape the physical geography of a metropolitan area. Real estate developers build lower-density subdivisions and office parks further from the urban core, betting that the expanded highway makes thirty-mile commutes viable. Households trade smaller, transit-accessible apartments for larger suburban homes. Once those land-use decisions are locked into concrete and mortgages, the region generates millions of new vehicle-miles traveled (VMT) that did not exist before the widening. In a landmark 2011 econometric study of U.S. metropolitan areas between 1983 and 2003, Gilles Duranton and Matthew Turner estimated that a 10 percent increase in interstate lane-miles produced, on average, a 10 percent increase in VMT—a one-to-one ratio they dubbed the \"fundamental law of road congestion.\"","Critics of the induced-demand thesis rightly point out that new vehicle-miles are not pure waste. If a widened highway allows a nurse to accept a better-paying hospital job across town or lets a small distributor make two extra deliveries a day, those additional trips represent genuine economic value, even if the rush-hour speed eventually settles back to thirty miles per hour. In other words, the road is moving more people and goods than before. Where highway expansion fails, economists argue, is not in increasing throughput, but in promising *free-flowing rush-hour speeds* as its justification to taxpayers.","Notably, the mirror image of induced demand—often called *traffic evaporation*—has been observed when cities remove or narrow urban roadways. After San Francisco demolished the earthquake-damaged Embarcadero Freeway in 1991, and after Seoul dismantled the elevated Cheonggyecheon expressway in 2003 to restore a buried stream, engineers braced for regional gridlock. In both cases, catastrophic backups never materialized. A meta-analysis of more than sixty road-capacity reductions worldwide found that roughly 20 to 25 percent of the displaced traffic simply vanished, as commuters consolidated errands, shifted departure times, chose closer destinations, or moved to rail and bus networks.","If concrete alone cannot buy uncongested peak travel, what can? Most transportation economists point to dynamic congestion pricing—charging variable tolls that rise during peak hours and fall off-peak—paired with reliable public transit. When Stockholm introduced a modest cordon charge around its city center in 2006, traffic volumes dropped by roughly 20 percent almost immediately, cutting travel-time delays by a third to a half. Crucially, unlike a new lane, a price signal prevents triple convergence from eroding the gains: as soon as traffic thins, the toll keeps the time-cost balanced against the monetary cost, preserving reliable speeds for buses, emergency vehicles, and drivers willing to pay for urgency.","Still, congestion pricing faces steep political hurdles that highway widening rarely encounters. Voters readily perceive a new toll as an immediate out-of-pocket loss, whereas the billions spent on highway expansion are diffused across fuel taxes and general budgets—and the resulting return of congestion arrives years later, easily blamed on population growth rather than the road itself. Until public debate distinguishes between increasing total travel capacity and eliminating rush-hour delay, metropolitan regions will likely keep pouring asphalt into a paradox that engineering alone cannot solve."]},{"id":3,"type":"Humanities (Paired Passages)","title":"Who Owns the Past? Cultural Heritage in the Digital Age","paragraphs":["PASSAGE A — For more than two centuries, the world's great encyclopedic museums have faced an inescapable physical paradox: the objects they safeguard are fragile and singular, yet the human curiosity they inspire is global. A marble relief in London, a bronze vessel in New York, or a painted fresco in Florence can occupy only one gallery at a time, leaving billions of students, scholars, and artisans separated from shared human heritage by oceans, visas, and ticket prices. High-resolution photogrammetry and laser scanning now offer a historic escape from this bottleneck.","When museums release sub-millimeter 3D models into the public domain under open licenses, an artifact ceases to be a scarce trophy and becomes a democratic resource. An archaeologist in Nairobi can inspect tool marks on a Mesopotamian cylinder seal without securing a research grant to fly to Paris; a blind student in Toledo can run her fingertips across a 3D-printed replica of a Cycladic figurine that no visitor would ever be permitted to touch in a glass case. Equally urgent is preservation. Armed conflict, earthquakes, and rising humidity have already erased irreplaceable monuments from Palmyra to coastal West Africa. Openly distributed digital twins ensure that even if stone shatters, its geometry and inscriptions endure across thousands of servers worldwide.","Skeptics worry that open-access digitization dilutes a museum's authority or invites commercial trivialization. Yet history suggests the opposite: when major institutions such as the Rijksmuseum and the Smithsonian made hundreds of thousands of high-resolution scans freely downloadable, physical attendance did not collapse—curiosity deepened, new scholarship flourished, and teachers integrated primary artifacts into classrooms that had never owned an art-history textbook. Hoarding scans behind paywalls or restrictive institutional agreements merely reproduces the old barriers of the velvet rope in software. If cultural heritage truly belongs to humanity, its digital likeness should circulate as freely as a classic novel in a public library.","PASSAGE B — Proponents of universal open-access digitization speak in the lofty vocabulary of the public commons, yet their enthusiasm often glosses over how many museum collections were assembled in the first place. Countless ceremonial masks, ancestral carvings, and sacred textiles entered European and North American archives during periods of colonial extraction, war, or coercive trade. To scan those objects and upload them unconditionally to the internet—allowing anyone anywhere to 3D-print, remix, or sell them—does not democratize heritage; it extends the original dispossession into the digital realm.","For many Indigenous and source communities, cultural objects are not inert aesthetic specimens whose meaning is exhausted by surface geometry. A carved cedar pole, a funerary vessel, or a ritual drum carries living protocols governing who may view it, when it may be displayed, and how it may be reproduced. Treating a sacred object like an open-source software file ignores those community norms in favor of a Western legal framework that recognizes only two categories: private copyright or unrestricted public domain. When a museum asserts the right to release a scan under a Creative Commons Zero waiver, it is quietly claiming ownership over a decision that was never exclusively its to make.","None of this requires abandoning digital technology. On the contrary, 3D scanning can become a powerful instrument of restitution and stewardship—provided that source communities control the terms of access. Initiatives such as Local Contexts' Traditional Knowledge (TK) Labels allow tribes and descendant communities to attach clear cultural permissions directly to digital records, specifying which images may be used in classrooms, which require consultation, and which should remain restricted to community archives. True democratization of the past does not mean granting anonymous strangers unlimited rights to every artifact on Earth; it means restoring voice and authority to the peoples whose histories those artifacts embody."]},{"id":4,"type":"Natural Science","title":"Mycorrhizal Networks and the Carbon Economy of Boreal Forests","paragraphs":["Walk through a northern spruce-fir forest in late autumn, and the trees appear to be solitary competitors locked in a vertical race for sunlight. Beneath the needle litter, however, their roots are braided together by miles of microscopic fungal threads known as *hyphae*. Roughly ninety percent of land plants form symbiotic partnerships with these mycorrhizal fungi: the tree supplies photosynthesized sugars—fixed carbon—to the fungus, and in return the fungus forages through tiny soil pores for phosphorus, nitrogen, and water that blunt plant roots cannot reach alone. Because a single fungal individual can colonize the roots of dozens of neighboring trees simultaneously, ecologists refer to the resulting web as a common mycorrhizal network (CMN).","In 1997, forest ecologist Suzanne Simard conducted a landmark field experiment in British Columbia using stable and radioactive carbon isotopes (¹³C and ¹⁴C) to test whether carbon actually moves from one tree to another through these underground links. Wrapping paper birch and Douglas fir saplings in sealed plastic bags injected with labeled carbon dioxide, her team tracked the isotopes as the trees photosynthesized. Not only did labeled carbon travel from shaded birches to firs and back again depending on the season, but the net flow consistently favored whichever species was more shaded—suggesting that fungal links could buffer vulnerable seedlings during light-limited periods.","Over the past decade, popular science writing has enthusiastically dubbed these webs the \"Wood Wide Web,\" sometimes portraying forests as altruistic superorganisms in which \"mother trees\" deliberately nurture their offspring. Yet a growing number of mycologists and evolutionary ecologists caution that this metaphor outruns the empirical data. In a 2023 critical review published in *Nature Ecology & Evolution*, Justine Karst, Melanie Jones, and Jason Hoeksema examined decades of field studies and found that while carbon transfer between trees is well documented, its magnitude is often tiny—frequently less than one percent of a receiving seedling's total carbon budget—and its net effect on seedling survival is highly inconsistent across sites.","Even more fundamental is the question of *who is driving the exchange*. From an evolutionary standpoint, mycorrhizal fungi are not passive copper wires delivering charity on behalf of generous trees; they are independent organisms maximizing their own fitness. Laboratory microcosm experiments led by Toby Kiers demonstrate that fungi actively regulate nutrient trade like shrewd commodities brokers. When researchers created localized phosphorus shortages in one compartment of a root chamber, the fungi hoarded phosphorus in regions of scarcity and demanded higher carbon \"prices\" from host roots before releasing it. Thus, when carbon moves from a sunlit canopy tree to a shaded sapling via a fungus, the fungus may simply be investing in an alternative host to hedge against the risk that its primary tree dies or sheds its leaves.","Soil chemistry and tree species identity further complicate the picture. Boreal conifers rely primarily on *ectomycorrhizal* fungi, which form dense sheaths around root tips and can break down complex organic nitrogen locked in acidic, cold soils. Many temperate maples and tropical hardwoods, by contrast, partner with *arbuscular mycorrhizal* fungi, which penetrate inside root cells and excel at scavenging inorganic phosphorus. Because these two fungal guilds rarely connect the same host trees, a mixed forest is not one seamless internet but a patchwork of overlapping, chemically distinct neighborhoods—some linked, others isolated, and many competing fiercely for the same patches of mineral soil.","Recognizing the biological reality of mycorrhizal networks does not diminish their ecological importance; rather, it sharpens it. Boreal forests store roughly a third of the planet's terrestrial soil carbon, and a substantial fraction of that carbon enters the ground not through fallen leaves but through fungal hyphae that bind soil particles into decay-resistant aggregates. Understanding whether fungal trade stabilizes carbon storage under warming winters requires replacing sentimental metaphors with rigorous field measurements—tracing not just whether molecules cross between roots, but how fungal self-interest, soil acidity, and climate interact to shape the forest floor."]}],"questions":[{"id":1,"passageId":1,"category":"Key Ideas & Details","prompt":"Based on the passage, the narrator's attitude toward his grandfather's profession shifts from viewing it as:","choices":["a purely mechanical craft to viewing it as an attentive, human-centered practice.","a lucrative family business to viewing it as an outdated hobby.","an emotionally exhausting burden to viewing it as a source of artistic fame.","an improvised pastime to viewing it as a strict mathematical discipline."],"correct":0,"teach":{"rule":"Track 'before and after' markers ('For years I had thought...' vs. 'Now, turning the dog-eared pages, I realized...') to capture character growth.","whyCorrect":"In Paragraph 4, the narrator says he once saw his grandfather's work as 'mechanical' and was impatient with his kitchen conversations, before realizing those conversations were 'diagnostic instruments' rooted in human attentiveness.","traps":["Correct answer","Nothing suggests the narrator saw it as lucrative or a hobby.","Artistic fame is never mentioned.","The shift is from mechanical to human/attentive, not from improvised to mathematical."],"walkthrough":"Compare Paragraph 4's opening ('thought of his work as mechanical') with his realization about the kitchen talks and the 2012 entry."}},{"id":2,"passageId":1,"category":"Craft & Structure","prompt":"In Paragraph 2, the narrator compares opening the ledger to 'eavesdropping on a half-century of domestic weather' primarily to emphasize that the entries:","choices":["focused mainly on seasonal storms that damaged local churches.","were written in a private code that only piano technicians could decipher.","recorded intimate shifts in the emotional and physical climates of customers' homes.","revealed gossip that the grandfather should not have written down."],"correct":2,"teach":{"rule":"Interpret figurative phrases ('domestic weather') by checking the concrete examples immediately following them.","whyCorrect":"The entries blend physical climate (radiator heat, the 1994 blizzard) with emotional climate (a daughter leaving for conservatory, a widow keeping her late husband's piano).","traps":["Too literal—'domestic weather' includes household grief and departures, not just outdoor storms.","The entries are plain English, not a code.","Correct answer","The tone is compassionate, not gossipy."],"walkthrough":"Look at the two examples in Paragraph 2 and Grandfather's remark in Paragraph 3 ('Humidity... dry winters... and grief'). Both physical and emotional climates are 'domestic weather'."}},{"id":3,"passageId":1,"category":"Key Ideas & Details","prompt":"According to Paragraph 3, Grandfather explains that he recorded details about customers' households because:","choices":["he planned to publish a memoir about eastern Ohio families after retiring.","he wanted to remember which customers owed him unpaid balances.","the piano manufacturers required annual maintenance logs for warranty claims.","environmental and personal conditions inside a home directly affect how a piano behaves."],"correct":3,"teach":{"rule":"For 'According to Paragraph X' questions, anchor directly to the character's explicit explanation in that paragraph.","whyCorrect":"Grandfather states that 'A piano doesn't go out of tune in a vacuum'—humidity, dry winters, and unheated rooms during grief all affect the wood and tuning.","traps":["No memoir is mentioned.","He actually charged half out of kindness, not to chase unpaid debts.","Warranties are never mentioned.","Correct answer"],"walkthrough":"Reread Paragraph 3: 'If you don't pay attention to the house, you're just twisting pins in the dark.'"}},{"id":4,"passageId":1,"category":"Craft & Structure","prompt":"In Paragraph 4, the narrator refers to his grandfather's kitchen conversations over lukewarm coffee as 'diagnostic instruments' in order to highlight that:","choices":["Grandfather used casual conversation to gather practical clues about conditions affecting each piano.","Grandfather preferred drinking coffee to using his tuning hammer and felt wedges.","customers often complained to Grandfather about their heating bills.","Grandfather tested room acoustics by listening to the echoes of voices in the kitchen."],"correct":0,"teach":{"rule":"Match a metaphor ('diagnostic instruments') to the specific details that unpack it in the very next sentence.","whyCorrect":"The next sentence explains he was 'listening for the draft under the parlor door, the newly installed woodstove, the son who practiced Chopin scales'—clues that diagnose why the piano drifted out of tune.","traps":["Correct answer","He still used his tuning tools; the conversations supplemented them.","Heating bills are not mentioned.","He listened for information about the house, not kitchen echoes."],"walkthrough":"Read the sentence right after 'diagnostic instruments': it lists the draft, woodstove, and Chopin practice."}},{"id":5,"passageId":1,"category":"Key Ideas & Details","prompt":"Why does the 2012 ledger entry cause the narrator to feel 'a sudden, sharp embarrassment' (Paragraph 6)?","choices":["He regrets having been oblivious to his grandfather's quiet, patient care during his grief.","He realizes he forgot to thank his grandfather for fixing a broken hammer on the Baldwin.","He is ashamed that he stopped practicing Debussy preludes in front of visiting relatives.","He discovers that his grandfather had charged his parents for tuning the piano after the funeral."],"correct":0,"teach":{"rule":"When a question quotes a specific emotion, read the exact 'not for X, but for Y' contrast in the same sentence.","whyCorrect":"Paragraph 6 explicitly states: 'not for my silence... but for how little I had noticed of the quiet care moving around me while I wore it.'","traps":["Correct answer","The broken hammers were in the 1994 blizzard entry, not the 2012 Baldwin entry.","He explicitly says his embarrassment was NOT for his silence.","No charge is mentioned for the family piano."],"walkthrough":"Locate 'not for my silence... but for how little I had noticed of the quiet care' in Paragraph 6."}},{"id":6,"passageId":1,"category":"Craft & Structure","prompt":"In Paragraph 6, the word 'armor' is used metaphorically to refer to:","choices":["the closed wooden lid of the Baldwin upright piano.","Grandfather's reluctance to discuss his arthritis with the family.","the narrator's protective withdrawal into silence after his mother's death.","the crowded relatives who shielded the narrator during the funeral."],"correct":2,"teach":{"rule":"Check the pronoun antecedent immediately preceding the metaphor ('my silence, which had been the only armor I knew how to wear').","whyCorrect":"'which' refers directly to 'my silence'—the emotional defense the narrator used to cope with his mother's death.","traps":["The lid is mentioned earlier, but 'which' directly modifies 'my silence'.","Grandfather's arthritis is in Paragraph 5, unrelated to 'armor'.","Correct answer","Relatives are not described as armor."],"walkthrough":"Read the exact clause: 'not for my silence, which had been the only armor I knew how to wear.'"}},{"id":7,"passageId":1,"category":"Integration of Knowledge & Ideas","prompt":"Grandfather's remark in Paragraph 7—'You can't erase the winters a piece of wood has lived through. You just bring it back into agreement with itself so it can carry the next song'—functions thematically to suggest that:","choices":["older pianos should eventually be replaced rather than repeatedly repaired.","the narrator should inherit his grandfather's piano-tuning business.","professional musicians prefer instruments that have been exposed to cold Ohio winters.","healing after loss means integrating past sorrow so life can continue, rather than pretending the past never happened."],"correct":3,"teach":{"rule":"Connect a closing philosophical statement to the central emotional arc of the narrative (grief over the mother's death and returning to the piano).","whyCorrect":"Just as wood cannot erase its winters, a grieving family cannot erase loss; the goal is to come 'back into agreement with itself' and move forward into 'the next song.'","traps":["Grandfather values older pianos rather than advocating replacement.","Nothing suggests the narrator will become a piano tuner.","Cold winters harm pianos; the remark is thematic, not a musician preference.","Correct answer"],"walkthrough":"Link Grandfather's metaphor ('winters' = grief/hardship, 'next song' = moving forward) to Paragraph 8, where Owen finally presses middle C."}},{"id":8,"passageId":1,"category":"Key Ideas & Details","prompt":"Which detail from the passage best supports the conclusion that Grandfather respected the narrator's autonomy in grieving?","choices":["Grandfather asked the narrator to help pack his study for the apartment move.","Grandfather never questioned why the narrator quit lessons, instead tuning the piano and quietly leaving the key on the music desk.","Grandfather taped the cardboard box shut without looking up while explaining humidity.","Grandfather charged half price to a widow during the 1994 blizzard."],"correct":1,"teach":{"rule":"Match the trait named in the question ('respected the narrator's autonomy in grieving') to the exact action showing non-intrusive support.","whyCorrect":"Paragraph 6 notes Grandfather 'never once asked why I stopped taking lessons, never lectured me... He had merely tuned the strings, left the key where I could see it, and waited.'","traps":["Packing the study is about moving, not grieving autonomy.","Correct answer","Taping the box shows habit/focus, not respect for grieving autonomy.","That detail shows kindness to a client, not specifically to the narrator."],"walkthrough":"Look for Grandfather's behavior toward Owen after the funeral: no lectures, no pressure—just leaving the key visible and waiting."}},{"id":9,"passageId":1,"category":"Craft & Structure","prompt":"In the final paragraph, the narrator's decision to press middle C on the Baldwin without turning on the ceiling light most strongly conveys:","choices":["his frustration that the piano has gone flat after five years of neglect.","a quiet, tentative step back toward music and engagement with life after grief.","his intention to tune the entire instrument himself using the ledger.","his fear of waking his father in the darkened house."],"correct":1,"teach":{"rule":"Read the closing image's adjectives ('warm and unmistakably alive, waiting for a hand to answer it') to identify the emotional resolution.","whyCorrect":"After years of avoiding the lid, pressing a single note in the dim light—and hearing it as 'warm and unmistakably alive'—marks a gentle reopening toward music and healing.","traps":["He notes the flatness gently, not with frustration; the tone is warm.","Correct answer","He has no tuning tools and does not plan to tune it himself.","No fear of waking his father is mentioned."],"walkthrough":"Notice the arc: P6 'not touched the Baldwin for two years' -> P7 'carry the next song' -> P8 presses middle C, 'warm and unmistakably alive'."}},{"id":10,"passageId":2,"category":"Key Ideas & Details","prompt":"Which statement best captures the main thesis of the passage?","choices":["Expanding highway capacity rarely produces lasting reductions in peak-hour congestion because lower time-costs generate additional driving, whereas pricing and transit better manage demand.","Widening urban highways is the most cost-effective way to eliminate rush-hour delays permanently.","Demolishing urban freeways always eliminates metropolitan traffic entirely.","Transportation economists agree that suburban development has no effect on highway congestion."],"correct":0,"teach":{"rule":"A strong main-idea answer captures both the problem (why widening fails due to induced demand) and the solution/nuance (pricing + transit).","whyCorrect":"The passage explains induced demand (triple convergence + land-use changes), notes traffic evaporation, and argues that dynamic congestion pricing paired with transit preserves free-flowing speeds.","traps":["Correct answer","Directly contradicts the passage.","Overstates Paragraph 5—about 20–25% of traffic vanished, not all of it.","Paragraph 3 directly says suburban development drives millions of new VMT."],"walkthrough":"Check the opening (P1), core evidence (P2–3), and conclusion (P6–7): widening induces demand; pricing manages it."}},{"id":11,"passageId":2,"category":"Key Ideas & Details","prompt":"According to Paragraph 2, which of the following is NOT one of the components of 'triple convergence'?","choices":["Drivers switching from surface side streets onto the newly widened freeway","Commuters shifting their departure times closer to the peak rush hour","Public transit riders returning to private automobiles","Real estate developers constructing lower-density subdivisions farther from the city center"],"correct":3,"teach":{"rule":"Distinguish between short-run 'triple convergence' (Paragraph 2) and long-run land-use changes (Paragraph 3).","whyCorrect":"Paragraph 2 lists route shifts (side streets), time shifts (6:15 a.m. to 8:00 a.m.), and mode shifts (transit to cars) as triple convergence. Suburban real estate development is the separate, longer-horizon effect in Paragraph 3.","traps":["Listed in Paragraph 2.","Listed in Paragraph 2.","Listed in Paragraph 2.","Correct answer"],"walkthrough":"Scan Paragraph 2 for the three items separated by semicolons; suburban development appears in Paragraph 3 as a longer-term response."}},{"id":12,"passageId":2,"category":"Craft & Structure","prompt":"The author uses the analogy of 'plumbing' in Paragraph 1 primarily to:","choices":["prove that fluid dynamics equations accurately model automobile traffic.","criticize municipal water departments for delaying highway construction projects.","illustrate the intuitive—but flawed—assumption that widening roads simply relieves congestion like widening a pipe.","show that highway engineers and plumbers receive identical training."],"correct":2,"teach":{"rule":"When an author introduces a metaphor right before a 'Yet...' pivot, the metaphor represents the conventional view being challenged.","whyCorrect":"The plumbing analogy captures the intuitive assumption ('if a pipe backs up, install a wider pipe') that the next sentence ('Yet transportation economists...') overturns.","traps":["The passage argues traffic does NOT behave like passive water in a pipe because drivers respond to time-cost.","Water departments are never mentioned.","Correct answer","Training is not discussed."],"walkthrough":"Read the 'Yet' right after the plumbing sentence: the analogy sets up the naive assumption that induced demand disproves."}},{"id":13,"passageId":2,"category":"Integration of Knowledge & Ideas","prompt":"In Paragraph 3, the Duranton and Turner (2011) finding of a 'one-to-one ratio' implies that if a U.S. metropolitan area increased its interstate lane-miles by 20 percent, vehicle-miles traveled would be expected to:","choices":["decrease by 20 percent over the next decade.","remain unchanged because population did not grow.","increase by roughly 20 percent on average.","increase by 10 percent while rush-hour speeds double."],"correct":2,"teach":{"rule":"Apply an empirical ratio stated in the text (10% lane-miles -> 10% VMT, 1:1) proportionally to a new number (20%).","whyCorrect":"A one-to-one ratio means a 20% increase in interstate lane-miles corresponds on average to a 20% increase in VMT.","traps":["Reverses the direction of the effect.","Contradicts the 1:1 law.","Correct answer","Uses a 2:1 ratio instead of 1:1."],"walkthrough":"10% lane-miles -> 10% VMT (1:1). Therefore 20% lane-miles -> ~20% VMT."}},{"id":14,"passageId":2,"category":"Craft & Structure","prompt":"What is the primary rhetorical function of Paragraph 4 within the passage as a whole?","choices":["To acknowledge a legitimate counterargument—that additional trips create economic value—while clarifying why widening still fails its stated goal of eliminating rush-hour delay","To refute the Duranton and Turner study as methodologically flawed","To argue that nurses and small distributors should be exempt from congestion tolls","To prove that rush-hour speeds of thirty miles per hour are ideal for urban safety"],"correct":0,"teach":{"rule":"Identify classic 'concession and qualification' paragraphs ('Critics... rightly point out... Where highway expansion fails...').","whyCorrect":"Paragraph 4 concedes that extra VMT represents real economic throughput, then sharpens the thesis: widening fails specifically at delivering free-flowing rush-hour speeds.","traps":["Correct answer","It does not refute Duranton and Turner.","Nurses and distributors are illustrative examples, not toll-exemption proposals.","Safety at 30 mph is not discussed."],"walkthrough":"Spot the structure: 'Critics... rightly point out...' (concession) -> 'Where highway expansion fails...' (qualification)."}},{"id":15,"passageId":2,"category":"Key Ideas & Details","prompt":"According to Paragraph 5, what happened after San Francisco and Seoul removed major urban expressways?","choices":["Severe regional gridlock forced both cities to rebuild the highways within five years.","Public transit ridership fell by 20 to 25 percent.","All displaced drivers immediately purchased homes within walking distance of their jobs.","Predicted catastrophic backups did not occur, illustrating how a substantial share of displaced traffic can disappear through behavioral adjustments."],"correct":3,"teach":{"rule":"Check the exact empirical result reported for the named case studies.","whyCorrect":"Paragraph 5 states 'catastrophic backups never materialized' and cites a meta-analysis showing 20–25% of displaced traffic vanished via consolidated errands, time shifts, closer destinations, or transit.","traps":["Directly contradicts 'never materialized'.","Transit ridership rose as drivers moved TO rail and bus networks.","Extreme/unsupported ('All... immediately purchased homes').","Correct answer"],"walkthrough":"Reread Paragraph 5's sentences on Embarcadero and Cheonggyecheon and the 20–25% evaporation finding."}},{"id":16,"passageId":2,"category":"Key Ideas & Details","prompt":"Why does the author argue in Paragraph 6 that dynamic congestion pricing succeeds where highway widening fails?","choices":["Toll revenue automatically pays to widen every arterial street in the city.","Dynamic tolls completely ban private cars from entering city centers during weekdays.","A variable price signal prevents triple convergence from refilling the cleared road space.","Stockholm's cordon charge doubled the total number of interstate lane-miles."],"correct":2,"teach":{"rule":"Look for the explicit 'unlike a new lane' comparison in Paragraph 6.","whyCorrect":"Paragraph 6 states: 'unlike a new lane, a price signal prevents triple convergence from eroding the gains: as soon as traffic thins, the toll keeps the time-cost balanced against the monetary cost.'","traps":["Toll revenue is not said to widen arterial streets.","Private cars can still enter if drivers pay the toll.","Correct answer","Stockholm did not double lane-miles."],"walkthrough":"Find 'Crucially, unlike a new lane' in Paragraph 6—it directly answers why pricing holds its gains."}},{"id":17,"passageId":2,"category":"Craft & Structure","prompt":"As it is used in Paragraph 7, the word 'diffused' most nearly means:","choices":["spread out and made less immediately visible.","canceled by state legislatures.","concentrated onto a single group of commuters.","borrowed from international banks."],"correct":0,"teach":{"rule":"Use the contrast word 'whereas' in the sentence: 'an immediate out-of-pocket loss, whereas the billions... are diffused across fuel taxes and general budgets.'","whyCorrect":"'Diffused across fuel taxes and general budgets' contrasts with an 'immediate out-of-pocket loss', meaning the cost is spread widely and less directly felt.","traps":["Correct answer","Highway budgets are spent, not canceled.","Opposite of diffused ('concentrated').","International banks are not mentioned."],"walkthrough":"Contrast 'immediate out-of-pocket loss' with 'diffused across fuel taxes and general budgets' -> spread out / less visible."}},{"id":18,"passageId":2,"category":"Integration of Knowledge & Ideas","prompt":"Based on Paragraph 7, which factor best explains why voters often support highway widening over congestion pricing?","choices":["Voters are unaware that fuel taxes exist in North America.","Highway widening always takes less time to implement than installing toll cameras.","Congestion pricing has never reduced traffic delays in any European city.","The financial cost of a toll is immediate and obvious, while the costs of widening are indirect and the return of congestion is delayed."],"correct":3,"teach":{"rule":"Synthesize both halves of the political-psychology explanation in Paragraph 7.","whyCorrect":"Paragraph 7 explains that tolls feel like an immediate out-of-pocket loss, whereas highway funding is diffused across taxes and the return of congestion arrives years later and is blamed on population growth.","traps":["Overstated—the text says costs are diffused, not that voters don't know fuel taxes exist.","Implementation speed is never compared.","Stockholm's 20% drop and 1/3–1/2 delay reduction directly refute this.","Correct answer"],"walkthrough":"Match 'immediate out-of-pocket loss' (tolls) vs. 'diffused... and arrives years later' (widening)."}},{"id":19,"passageId":3,"category":"Key Ideas & Details","prompt":"In Passage A, the author cites the examples of an archaeologist in Nairobi and a blind student in Toledo primarily to illustrate that:","choices":["open-access 3D models expand scholarly and sensory access to artifacts for people previously excluded by geography or fragility.","traditional museums should permanently close their physical galleries.","3D-printed replicas are more historically valuable than original marble reliefs.","European museums have refused to lend artifacts to African universities."],"correct":0,"teach":{"rule":"Identify the claim right before the examples ('an artifact ceases to be a scarce trophy and becomes a democratic resource').","whyCorrect":"The Nairobi archaeologist overcomes geographic/financial barriers, and the blind student overcomes the fragility barrier ('no visitor would ever be permitted to touch'), demonstrating broader access.","traps":["Correct answer","Passage A notes physical attendance did not collapse—it does not advocate closing galleries.","Replicas expand access, not surpass the original's historical value.","Loan refusals are not discussed."],"walkthrough":"Check Paragraph 2 of Passage A: both examples directly show how open 3D scans turn scarce objects into accessible resources."}},{"id":20,"passageId":3,"category":"Craft & Structure","prompt":"In Passage A (Paragraph 3), the author mentions the Rijksmuseum and the Smithsonian in order to:","choices":["rebut the concern that free digital downloads harm museum attendance or institutional relevance.","criticize both museums for charging high paywall fees for their 3D scans.","prove that digital replicas can survive earthquakes better than stone monuments.","argue that art-history textbooks should be replaced by public libraries."],"correct":0,"teach":{"rule":"Look for the 'Skeptics worry... Yet history suggests the opposite' rebuttal structure.","whyCorrect":"Both institutions released hundreds of thousands of free high-resolution scans and saw physical attendance hold steady while scholarship and classroom use grew—rebutting skeptics' fears.","traps":["Correct answer","They made scans FREELY downloadable, not behind paywalls.","Earthquake preservation was discussed in Paragraph 2, not with these two museums.","The public library is an analogy for free circulation, not a proposal to replace textbooks."],"walkthrough":"Read the opening of Paragraph 3: 'Skeptics worry... Yet history suggests the opposite: when major institutions such as the Rijksmuseum and the Smithsonian...'"}},{"id":21,"passageId":3,"category":"Key Ideas & Details","prompt":"According to Passage A, what is an additional urgent benefit of openly distributing 3D digital twins beyond public access?","choices":["Generating licensing revenue for cash-strapped museums","Verifying which museum originally purchased an artifact legally","Preserving the geometry and inscriptions of monuments threatened by war, disasters, and environmental decay","Allowing commercial companies to mass-produce souvenir figurines"],"correct":2,"teach":{"rule":"Locate the exact signal phrase 'Equally urgent is preservation' in Paragraph 2 of Passage A.","whyCorrect":"Passage A explains that armed conflict, earthquakes, and humidity have destroyed monuments from Palmyra to West Africa, so distributed digital twins preserve their geometry and inscriptions.","traps":["Passage A opposes paywalls and licensing barriers.","Provenance verification is not mentioned in Passage A.","Correct answer","Passage A does not promote commercial souvenirs."],"walkthrough":"Scan Paragraph 2 of Passage A for 'Equally urgent is preservation.'"}},{"id":22,"passageId":3,"category":"Key Ideas & Details","prompt":"According to Passage B, why is releasing scans of certain museum artifacts under an unrestricted public-domain waiver problematic?","choices":["Public-domain 3D files are usually too low in resolution for scholars to study.","Source communities refuse to allow any digital technology to be used in archives.","International copyright law forbids museums from photographing objects older than two hundred years.","It overrides living cultural protocols and assumes museums have exclusive moral authority over objects often acquired through colonial extraction."],"correct":3,"teach":{"rule":"Synthesize Paragraphs 4 and 5 of Passage B: colonial acquisition history + living community protocols + Western binary legal framework.","whyCorrect":"Passage B argues that unconditional open release extends colonial dispossession, violates living protocols about viewing/reproduction, and presumes a museum's exclusive right to decide.","traps":["Resolution quality is never criticized.","Paragraph 6 explicitly says source communities DO use 3D scanning under their own terms (e.g., TK Labels).","No such copyright prohibition is mentioned.","Correct answer"],"walkthrough":"Check Paragraphs 4–5: 'extends the original dispossession', 'living protocols', 'quietly claiming ownership over a decision that was never exclusively its to make.'"}},{"id":23,"passageId":3,"category":"Craft & Structure","prompt":"In Passage B (Paragraph 5), the author contrasts 'living protocols' with 'a Western legal framework' primarily to show that:","choices":["Western copyright laws are too lenient toward commercial 3D-printing companies.","the binary choice between private copyright and unrestricted public domain fails to accommodate community-based rules for sacred heritage.","Indigenous communities prefer to place all cultural artifacts under strict corporate patents.","surface geometry is impossible to measure on carved cedar poles and woven textiles."],"correct":1,"teach":{"rule":"Read the exact explanation after the colon in Paragraph 5: 'recognizes only two categories: private copyright or unrestricted public domain.'","whyCorrect":"Passage B shows that forcing sacred objects into a Western copyright-vs.-public-domain binary erases nuanced community protocols governing who may view or reproduce an object.","traps":["The critique is about the binary framework erasing community norms, not leniency on printers.","Correct answer","Passage B proposes community permissions (TK Labels), not corporate patents.","Technical scanning difficulty is not mentioned."],"walkthrough":"Locate 'recognizes only two categories: private copyright or unrestricted public domain' in Paragraph 5."}},{"id":24,"passageId":3,"category":"Key Ideas & Details","prompt":"In Paragraph 6 of Passage B, the author cites Local Contexts' Traditional Knowledge (TK) Labels as evidence that:","choices":["digital scanning can be paired with community-defined access permissions rather than abandoned altogether.","museums should delete all existing 3D scans from their servers immediately.","anonymous internet users should vote on which artifacts belong in classrooms.","3D models cannot be shared with schools under any circumstances."],"correct":0,"teach":{"rule":"Check the topic sentence of Paragraph 6 ('None of this requires abandoning digital technology') and the TK Labels example.","whyCorrect":"TK Labels let descendant communities attach clear permissions—specifying what may be used in classrooms, what needs consultation, and what stays restricted—showing technology and sovereignty can work together.","traps":["Correct answer","Passage B explicitly rejects abandoning digital technology.","Passage B argues source communities—not anonymous strangers—should set terms.","TK Labels explicitly allow specifying 'which images may be used in classrooms'."],"walkthrough":"Read Paragraph 6: '3D scanning can become a powerful instrument of restitution and stewardship—provided that source communities control the terms of access.'"}},{"id":25,"passageId":3,"category":"Integration of Knowledge & Ideas","prompt":"Which statement best describes the primary point of disagreement between the authors of Passage A and Passage B?","choices":["Whether photogrammetry and laser scanning can accurately capture fine surface details","Whether cultural artifacts should be unconditionally released into the open public domain or governed by source-community access protocols","Whether armed conflict and humidity pose real threats to physical monuments","Whether museums should charge admission fees to visitors who enter physical galleries"],"correct":1,"teach":{"rule":"On paired-passage disagreement questions, isolate the exact issue where Author A says 'yes' and Author B says 'no / not unconditionally'.","whyCorrect":"Author A advocates releasing 3D models freely into the public domain without barriers; Author B opposes unconditional public-domain release and insists source communities must control access terms.","traps":["Neither author doubts the technical accuracy of 3D scanning.","Correct answer","Author B does not dispute physical threats to monuments.","Physical ticket prices are mentioned briefly in A, not debated by B."],"walkthrough":"Compare the final sentences of both passages: A wants likenesses to 'circulate as freely as a classic novel'; B rejects 'granting anonymous strangers unlimited rights' and calls for community authority."}},{"id":26,"passageId":3,"category":"Integration of Knowledge & Ideas","prompt":"How would the author of Passage B most likely respond to Passage A's concluding comparison of a digitized artifact to 'a classic novel in a public library'?","choices":["By agreeing that sacred objects and printed novels share the exact same legal status","By noting that public libraries charge higher fees than museums","By arguing that the analogy ignores how sacred and colonially acquired objects carry living community obligations that printed novels do not","By praising the analogy as proof that museums should digitize books instead of sculptures"],"correct":2,"teach":{"rule":"Apply Passage B's core premise (sacred/colonially acquired objects have living protocols, unlike ordinary public-domain works) directly to Passage A's closing analogy.","whyCorrect":"Passage B argues that treating sacred or colonially extracted artifacts like unrestricted open-source files or public-domain books erases living protocols and historical dispossession.","traps":["Directly contradicts Passage B.","Library fees are irrelevant.","Correct answer","Off-topic."],"walkthrough":"In Passage B Paragraph 5, the author critiques treating a sacred object 'like an open-source software file'—the exact same objection applies to Passage A's 'classic novel in a public library'."}},{"id":27,"passageId":3,"category":"Integration of Knowledge & Ideas","prompt":"On which of the following points would the authors of Passage A and Passage B most likely AGREE?","choices":["Museums should never release any 3D scans to school classrooms.","Creative Commons Zero waivers are the best legal tool for every cultural artifact.","All museum artifacts were legally purchased with full community consent.","Digital 3D scanning has valuable educational and stewardship potential when used thoughtfully."],"correct":3,"teach":{"rule":"On paired-passage agreement questions, look for common ground explicitly endorsed in BOTH passages—never an extreme position held by only one.","whyCorrect":"Passage A celebrates classroom access and preservation, and Passage B Paragraph 6 explicitly affirms that '3D scanning can become a powerful instrument of restitution and stewardship' including classroom use under TK Labels.","traps":["Both authors support classroom use (B with community permission).","Passage B explicitly criticizes Creative Commons Zero waivers for sacred/colonial items.","Passage B strongly rejects this.","Correct answer"],"walkthrough":"Check Passage B Paragraph 6: 'None of this requires abandoning digital technology. On the contrary, 3D scanning can become a powerful instrument...' Both authors value 3D scanning itself."}},{"id":28,"passageId":4,"category":"Key Ideas & Details","prompt":"According to Paragraph 1, what is the basic biological exchange between trees and mycorrhizal fungi?","choices":["Trees supply inorganic phosphorus and nitrogen, while fungi supply sunlight to shaded roots.","Trees supply photosynthesized carbon sugars, while fungi forage for soil nutrients and water that plant roots cannot easily reach.","Fungi photosynthesize sugars in the needle litter and trade them for tree resin.","Trees shield fungi from acidic soils in exchange for protection against bark beetles."],"correct":1,"teach":{"rule":"Verify the exact direction of exchange stated in Paragraph 1.","whyCorrect":"Paragraph 1 states: 'the tree supplies photosynthesized sugars—fixed carbon—to the fungus, and in return the fungus forages through tiny soil pores for phosphorus, nitrogen, and water.'","traps":["Reverses what trees and fungi supply.","Correct answer","Fungi do not photosynthesize.","Bark beetles are never mentioned."],"walkthrough":"Check Paragraph 1: tree -> carbon sugars; fungus -> phosphorus, nitrogen, and water."}},{"id":29,"passageId":4,"category":"Key Ideas & Details","prompt":"What key finding emerged from Suzanne Simard's 1997 isotope experiment described in Paragraph 2?","choices":["Labeled carbon moved between paper birch and Douglas fir saplings through fungal links, with net flow favoring whichever species was more shaded.","Paper birch saplings blocked Douglas fir roots from forming mycorrhizal partnerships.","Radioactive carbon isotopes killed over ninety percent of soil hyphae within a single season.","Carbon traveled only from Douglas firs to paper birches and never in the reverse direction."],"correct":0,"teach":{"rule":"Check both the directionality ('back again depending on the season') and the net flow pattern ('consistently favored whichever species was more shaded').","whyCorrect":"Simard tracked ¹³C and ¹⁴C moving bidirectionally between birch and fir, with net flow favoring the more shaded species.","traps":["Correct answer","Opposite of what occurred.","No hyphae die-off is mentioned.","Paragraph 2 explicitly notes carbon moved 'to firs and back again depending on the season'."],"walkthrough":"Reread the last sentence of Paragraph 2: bidirectional movement, net flow favoring whichever species was more shaded."}},{"id":30,"passageId":4,"category":"Key Ideas & Details","prompt":"In Paragraph 3, why do Karst, Jones, and Hoeksema (2023) caution against popular 'Wood Wide Web' portrayals of forests as altruistic superorganisms?","choices":["Their review showed that inter-tree carbon transfer is often very small and has inconsistent effects on seedling survival across field sites.","They found no evidence that carbon ever moves between neighboring trees.","They proved that mycorrhizal fungi exist only in laboratory greenhouses, not in wild forests.","They demonstrated that shaded seedlings grow faster when all soil fungi are removed."],"correct":0,"teach":{"rule":"Distinguish between 'refuting that X happens' and 'showing X is small/inconsistent'—ACT Science-in-Reading loves this exact nuance!","whyCorrect":"Paragraph 3 notes that 'while carbon transfer between trees is well documented, its magnitude is often tiny—frequently less than one percent of a receiving seedling's total carbon budget—and its net effect on seedling survival is highly inconsistent across sites.'","traps":["Correct answer","They explicitly acknowledge carbon transfer IS well documented.","They reviewed decades of field studies in wild forests.","Removing all fungi is not claimed to speed growth."],"walkthrough":"Look closely at the two qualifiers in Paragraph 3: magnitude often <1% AND survival effect highly inconsistent."}},{"id":31,"passageId":4,"category":"Craft & Structure","prompt":"In Paragraph 4, the author compares mycorrhizal fungi to 'shrewd commodities brokers' primarily to emphasize that fungi:","choices":["act as passive conduits distributing nutrients equally to every tree.","are traded commercially by forestry companies across North America.","actively regulate nutrient exchange to maximize their own evolutionary fitness rather than acting out of altruism toward trees.","destroy host tree roots whenever soil phosphorus becomes abundant."],"correct":2,"teach":{"rule":"Connect the metaphor ('shrewd commodities brokers') to its contrast ('not passive copper wires delivering charity') and evidence (hoarding phosphorus, demanding higher carbon 'prices').","whyCorrect":"The broker metaphor highlights that fungi pursue their own evolutionary self-interest—hoarding scarce phosphorus, raising carbon 'prices', and hedging against host death.","traps":["Directly opposite—the paragraph explicitly says they are 'not passive copper wires'.","Too literal—'brokers' is an evolutionary metaphor.","Correct answer","Nothing says fungi destroy roots when phosphorus is abundant."],"walkthrough":"Read Paragraph 4's Kiers microcosm experiment: hoarding phosphorus in scarcity and demanding higher carbon prices -> self-interested trade."}},{"id":32,"passageId":4,"category":"Integration of Knowledge & Ideas","prompt":"Based on Paragraph 4, how would Toby Kiers's evolutionary perspective explain carbon flowing from a sunlit canopy tree to a shaded sapling through a shared fungus?","choices":["The canopy tree deliberately sacrifices its own growth to save a genetically identical offspring.","Gravity pulls carbon downward from taller trees to shorter saplings through hollow roots.","Shaded saplings release toxins that force canopy trees to surrender excess sugar.","The fungus may be investing in a backup host to protect itself in case its primary sunlit tree dies or loses its leaves."],"correct":3,"teach":{"rule":"Locate the exact 'Thus, when carbon moves...' explanation at the end of Paragraph 4.","whyCorrect":"The last sentence of Paragraph 4 explains: 'the fungus may simply be investing in an alternative host to hedge against the risk that its primary tree dies or sheds its leaves.'","traps":["That is the altruistic 'mother tree' view being questioned.","Gravity is not the mechanism.","Toxins are never mentioned.","Correct answer"],"walkthrough":"Look at the final sentence of Paragraph 4: 'investing in an alternative host to hedge against the risk...'"}},{"id":33,"passageId":4,"category":"Key Ideas & Details","prompt":"According to Paragraph 5, why is a mixed forest containing both boreal conifers and temperate maples unlikely to function as 'one seamless internet'?","choices":["Temperate maples do not form partnerships with any soil fungi.","Ectomycorrhizal fungi grow exclusively in tropical rainforests.","Acidic boreal soils prevent arbuscular fungi from absorbing water.","Conifers and maples partner with different fungal guilds (ectomycorrhizal vs. arbuscular) that rarely interconnect the same host trees."],"correct":3,"teach":{"rule":"Check the exact distinction between the two fungal guilds in Paragraph 5.","whyCorrect":"Conifers partner primarily with ectomycorrhizal fungi while maples partner with arbuscular mycorrhizal fungi; 'Because these two fungal guilds rarely connect the same host trees, a mixed forest is not one seamless internet.'","traps":["Maples DO partner with arbuscular mycorrhizal fungi.","Ectomycorrhizal fungi are linked to boreal conifers, not exclusively tropical forests.","Water absorption is not the reason cited.","Correct answer"],"walkthrough":"Locate 'Because these two fungal guilds rarely connect the same host trees' in Paragraph 5."}},{"id":34,"passageId":4,"category":"Craft & Structure","prompt":"As it is used in Paragraph 4, the word 'hedge' most nearly means:","choices":["build a physical barrier around.","protect against a potential future loss.","avoid giving a direct scientific answer.","trim back overgrown fungal threads."],"correct":1,"teach":{"rule":"Read the full financial-metaphor phrase: 'investing in an alternative host to hedge against the risk that its primary tree dies.'","whyCorrect":"'hedge against the risk' is a standard risk-management idiom meaning to protect oneself against a potential future loss (here, losing the primary host tree).","traps":["Physical garden hedge—wrong meaning here.","Correct answer","'hedge' can mean equivocate in speech, but 'hedge against the risk' means insure/protect against loss.","Incorrect literal reading."],"walkthrough":"Notice the clue words 'investing' and 'against the risk'—classic risk-hedging terminology."}},{"id":35,"passageId":4,"category":"Key Ideas & Details","prompt":"According to Paragraph 6, how do mycorrhizal fungi contribute significantly to global carbon storage in boreal forests?","choices":["By channeling carbon into the ground through fungal hyphae that bind soil particles into decay-resistant aggregates","By converting fallen spruce needles directly into limestone rock","By preventing boreal trees from shedding needles during winter freezes","By absorbing carbon dioxide directly from the atmosphere above the canopy"],"correct":0,"teach":{"rule":"Check the exact mechanism stated in the second sentence of Paragraph 6.","whyCorrect":"Paragraph 6 explains that 'a substantial fraction of that carbon enters the ground not through fallen leaves but through fungal hyphae that bind soil particles into decay-resistant aggregates.'","traps":["Correct answer","Limestone is never mentioned.","Needle shedding is not prevented by fungi.","Trees—not fungi—photosynthesize atmospheric CO₂."],"walkthrough":"Read Paragraph 6 sentence 2 word for word: 'through fungal hyphae that bind soil particles into decay-resistant aggregates.'"}},{"id":36,"passageId":4,"category":"Craft & Structure","prompt":"Which choice best describes the overall tone and approach of the author of Passage 4?","choices":["Dismissive of field ecology and skeptical that mycorrhizal symbiosis exists","Enthusiastically poetic, arguing that trees possess conscious maternal instincts","Balanced and analytical, respecting the ecological importance of fungal networks while tempering popular metaphors with empirical nuance","Alarmist, predicting that boreal forests will collapse completely within five years"],"correct":2,"teach":{"rule":"Evaluate the author's framing across the whole passage—especially the final paragraph ('does not diminish their ecological importance; rather, it sharpens it... replacing sentimental metaphors with rigorous field measurements').","whyCorrect":"The author validates Simard's isotope findings and highlights boreal carbon storage while rigorously qualifying the 'Wood Wide Web' metaphor with Karst's review, Kiers's trade experiments, and fungal-guild limits.","traps":["The author affirms that 90% of plants form mycorrhizal partnerships.","The author explicitly cautions against 'sentimental metaphors' like 'mother trees'.","Correct answer","No 5-year collapse is predicted."],"walkthrough":"Look at Paragraph 6's opening: 'does not diminish their ecological importance; rather, it sharpens it.' Classic balanced scientific analysis."}}]};</script>
+<script>
+(function(){
+"use strict";
+var CFG = window.ACT_CFG, DATA = window.ACT_DATA;
+var PASSAGES = DATA.passages || [], QUESTIONS = DATA.questions;
+var N = QUESTIONS.length, SUBJECT = CFG.subject, LIMIT = CFG.minutes * 60;
+var L = ["A","B","C","D"];
+var STORAGE = CFG.storageKey || SUBJECT;
+var SCORE_KEY = "actPractice.score." + STORAGE;
+var PROGRESS_KEY = "actPractice.progress." + STORAGE;
+var LEARNED_KEY = "actPractice.learned." + STORAGE;
+var app = document.getElementById("app");
+
+/* ---------- storage ---------- */
+function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+/* ---------- theme ---------- */
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); var b = document.getElementById("themeBtn"); if (b) b.textContent = t === "dark" ? "☀ Light" : "☾ Dark"; }
+function initTheme(){ var t = null; try { t = localStorage.getItem("actPractice.theme"); } catch(e){} if (t !== "dark" && t !== "light") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; applyTheme(t); }
+function toggleTheme(){ var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; try { localStorage.setItem("actPractice.theme", t); } catch(e){} applyTheme(t); }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return ""; } }
+function scale(raw){ var S = CFG.scale; if (Array.isArray(S) && typeof S[0] === "number") return S[raw]; var best = 1; for (var i=0;i<S.length;i++) if (raw >= S[i][0]) { best = S[i][1]; break; } return best; }
+function qIndexById(id){ for (var i=0;i<N;i++) if (QUESTIONS[i].id === id) return i; return -1; }
+function passageOf(pid){ for (var i=0;i<PASSAGES.length;i++) if (PASSAGES[i].id === pid) return PASSAGES[i]; return null; }
+function passageLabel(p){ return CFG.passagePrefix ? "Passage " + p.id : ""; }
+var toastTimer = null;
+function toast(msg){ var t = document.getElementById("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); } t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1800); }
+
+/* ---------- state ---------- */
+function freshState(){
+  return { phase:"start", timed:true, cur:0, ans:Array(N).fill(null), elim:QUESTIONS.map(function(){return [false,false,false,false];}), flags:Array(N).fill(false),
+    left:LIMIT, elapsed:0, paused:false, hideTimer:false, nav:false, confirm:false, showCalc:false, showPad:false, pad:"",
+    pane:"passage", hlMode:false, highlights:{}, tab:"summary", coachIdx:0, reviewIdx:0, learned:Array(N).fill(false),
+    drillIdx:0, drillAns:{}, result:null, resumeOffer:null, autoSubmitted:false };
+}
+var S = freshState();
+var tick = null;
+
+function saveProgress(){
+  if (S.phase !== "test") return;
+  lsSet(PROGRESS_KEY, { v:1, timed:S.timed, cur:S.cur, ans:S.ans, elim:S.elim, flags:S.flags, left:S.left, elapsed:S.elapsed, pad:S.pad, highlights:S.highlights, savedAt:new Date().toISOString() });
+}
+function validProgress(p){ return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.elim) && p.elim.length === N && Array.isArray(p.flags) && p.flags.length === N; }
+
+/* ---------- timer ---------- */
+function startTick(){ stopTick(); tick = setInterval(function(){
+  if (S.phase !== "test" || S.paused) return;
+  S.elapsed++;
+  if (S.timed) { S.left--; if (S.left <= 0) { S.left = 0; S.autoSubmitted = true; submit(true); return; } }
+  updateTimerDom();
+  if (S.elapsed % 5 === 0) saveProgress();
+}, 1000); }
+function stopTick(){ if (tick) { clearInterval(tick); tick = null; } }
+function timerText(){ if (S.hideTimer) return "––:––"; return S.timed ? fmt(S.left) : fmt(S.elapsed); }
+function updateTimerDom(){ var el = document.getElementById("timer"); if (!el) return; el.textContent = timerText(); el.classList.toggle("low", S.timed && !S.hideTimer && S.left <= 300); el.title = S.timed ? "Time remaining" : "Time elapsed (untimed)"; }
+
+/* ---------- rendering: passages & figures ---------- */
+function renderEnglishPassage(p, activeId, showKey){
+  var h = '<div class="passage"><div class="tiny">Passage ' + p.id + ' of ' + PASSAGES.length + '</div><h2>' + esc(p.title) + '</h2>';
+  p.paragraphs.forEach(function(par){
+    var re = /\{\{(\d+):(.*?)\}\}/g, last = 0, m, out = "";
+    while ((m = re.exec(par)) !== null) {
+      out += esc(par.slice(last, m.index));
+      var id = parseInt(m[1], 10), qi = qIndexById(id), qq = qi >= 0 ? QUESTIONS[qi] : null;
+      var text = m[2];
+      if (showKey && qq) text = qq.choices[qq.correct] === "NO CHANGE" ? m[2] : qq.choices[qq.correct];
+      out += '<span class="seg' + (id === activeId ? " active" : "") + (showKey ? " key" : "") + '" data-seg="' + id + '" title="Question ' + id + '"><sup>' + id + '</sup>' + esc(text) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += esc(par.slice(last));
+    h += '<p>' + out + '</p>';
+  });
+  if (showKey) h += '<div class="tiny" style="font-family:sans-serif">The passage shows the correct choice in each underlined part.</div>';
+  return h + '</div>';
+}
+function renderReadingPassage(p, interactive){
+  var hl = S.highlights[p.id] || [];
+  var h = '<div class="passage' + (interactive && S.hlMode ? " hlmode" : "") + '"><div class="tiny" style="font-family:sans-serif">Passage ' + p.id + ' of ' + PASSAGES.length + ' · ' + esc(p.type) + '</div><h2>' + esc(p.title) + '</h2>';
+  p.paragraphs.forEach(function(par, pi){
+    var body = par, sub = "";
+    var pm = /^PASSAGE ([AB]) — /.exec(par);
+    if (pm) { sub = '<div class="subhead">Passage ' + pm[1] + '</div>'; body = par.slice(pm[0].length); }
+    h += sub + '<p class="para' + (hl[pi] ? " hl" : "") + '"' + (interactive ? ' data-para="' + pi + '" data-pid="' + p.id + '"' : "") + '><sup class="pnum">' + (pi + 1) + '</sup>' + esc(body) + '</p>';
+  });
+  return h + '</div>';
+}
+function niceMax(rawMax){ var step = Math.pow(10, Math.floor(Math.log10(rawMax))); return Math.ceil(rawMax / step * 1.05 / 0.5) * 0.5 * step || 1; }
+function renderChart(chart){
+  var W = 480, H = 270, Lp = 50, R = 14, T = 14, B = 46;
+  var all = []; chart.series.forEach(function(s){ all = all.concat(s.values); });
+  var yMax = niceMax(Math.max.apply(null, all.concat([1])));
+  var pw = W - Lp - R, ph = H - T - B, n = chart.x.length, ticks = 5;
+  var cols = ["var(--s1)","var(--s2)","var(--s3)"];
+  var yOf = function(v){ return T + ph - (v / yMax) * ph; };
+  var isCol = chart.type === "columns";
+  var xOf = function(i){ return isCol ? Lp + (pw / n) * i + pw / n / 2 : Lp + (n === 1 ? pw / 2 : (pw * i) / (n - 1) * 0.94 + pw * 0.03); };
+  var g = "";
+  for (var i = 0; i <= ticks; i++) { var v = (yMax / ticks) * i; g += '<line x1="' + Lp + '" x2="' + (W - R) + '" y1="' + yOf(v) + '" y2="' + yOf(v) + '" stroke="var(--border)"/>' + '<text x="' + (Lp - 6) + '" y="' + (yOf(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + Number(v.toFixed(2)) + '</text>'; }
+  g += '<line x1="' + Lp + '" x2="' + Lp + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="var(--border2)"/><line x1="' + Lp + '" x2="' + (W - R) + '" y1="' + T + ph + '" y2="' + (T + ph) + '" stroke="var(--border2)"/>';
+  chart.x.forEach(function(xv, i){ g += '<text x="' + xOf(i) + '" y="' + (T + ph + 16) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(xv) + '</text>'; });
+  g += '<text x="' + (Lp + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="var(--text)">' + esc(chart.xLabel) + '</text>';
+  g += '<text transform="translate(14,' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text)">' + esc(chart.yLabel) + '</text>';
+  if (isCol) {
+    var gw = pw / n, k = chart.series.length, bw = Math.min(40, (gw * 0.7) / k);
+    chart.series.forEach(function(s, si){ s.values.forEach(function(v, i){ var cx = Lp + gw * i + gw / 2 + (si - (k - 1) / 2) * bw; g += '<rect x="' + (cx - bw / 2) + '" y="' + yOf(v) + '" width="' + (bw - 2) + '" height="' + (T + ph - yOf(v)) + '" fill="' + cols[si % 3] + '" rx="2"/>'; }); });
+  } else {
+    chart.series.forEach(function(s, si){
+      g += '<polyline fill="none" stroke="' + cols[si % 3] + '" stroke-width="2.5" points="' + s.values.map(function(v, i){ return xOf(i) + "," + yOf(v); }).join(" ") + '"/>';
+      s.values.forEach(function(v, i){ g += '<circle cx="' + xOf(i) + '" cy="' + yOf(v) + '" r="4" fill="' + cols[si % 3] + '" stroke="var(--panel)" stroke-width="1.5"/>'; });
+    });
+  }
+  var legend = "";
+  if (chart.series.length > 1) { legend = '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px" class="muted">' + chart.series.map(function(s, si){ return '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:' + cols[si % 3] + ';display:inline-block"></span>' + esc(s.name) + '</span>'; }).join("") + '</div>'; }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:520px;height:auto;display:block" role="img" aria-label="' + esc(chart.yLabel + " vs " + chart.xLabel) + '" font-family="-apple-system,Segoe UI,Roboto,sans-serif">' + g + '</svg>' + legend;
+}
+function renderDataTable(cols, rows){
+  return '<div class="tblwrap"><table class="data"><thead><tr>' + cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+}
+function renderSciencePassage(p){
+  var h = '<div class="passage" style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:15px"><div class="tiny">Passage ' + p.id + ' of ' + PASSAGES.length + ' · ' + esc(p.type) + '</div><h2 style="font-size:20px">' + esc(p.title) + '</h2>';
+  p.blocks.forEach(function(b){
+    if (b.kind === "text") h += '<div style="margin-bottom:12px">' + (b.heading ? '<div style="font-weight:600;font-style:italic;margin-bottom:4px">' + esc(b.heading) + '</div>' : "") + '<p style="line-height:1.6">' + esc(b.text) + '</p></div>';
+    else if (b.kind === "viewpoint") h += '<div class="viewpoint"><b>' + esc(b.name) + '</b><p style="line-height:1.6">' + esc(b.text) + '</p></div>';
+    else if (b.kind === "table") h += '<div style="margin-bottom:12px"><div class="cap">' + esc(b.title) + '</div>' + renderDataTable(b.columns, b.rows) + '</div>';
+    else if (b.kind === "chart") h += '<div style="margin-bottom:12px"><div class="cap">' + esc(b.title) + '</div>' + renderChart(b.chart) + '</div>';
+  });
+  return h + '</div>';
+}
+function renderFigure(f){
+  var st = 'stroke="var(--text)"', tx = 'fill="var(--text)" font-size="13" font-family="-apple-system,Segoe UI,Roboto,sans-serif"';
+  var body = "";
+  if (f.kind === "rightTriangle") body = '<g><polygon points="40,150 200,150 40,40" fill="none" ' + st + ' stroke-width="2"/><polyline points="40,135 55,135 55,150" fill="none" ' + st + '/><text x="14" y="100" ' + tx + '>' + esc(f.legs && f.legs[0]) + '</text><text x="112" y="170" ' + tx + '>' + esc(f.legs && f.legs[1]) + '</text><text x="128" y="88" ' + tx + '>' + esc(f.hyp) + '</text></g>';
+  else if (f.kind === "circle") body = '<g><circle cx="120" cy="95" r="70" fill="none" ' + st + ' stroke-width="2"/><line x1="120" y1="95" x2="190" y2="95" ' + st + '/><circle cx="120" cy="95" r="3" fill="var(--text)"/><text x="140" y="88" ' + tx + '>' + esc(f.label) + '</text></g>';
+  else if (f.kind === "triangleAngles") body = '<g><polygon points="30,160 220,160 120,30" fill="none" ' + st + ' stroke-width="2"/><text x="44" y="152" ' + tx + '>' + esc(f.angles && f.angles[0]) + '</text><text x="176" y="152" ' + tx + '>' + esc(f.angles && f.angles[1]) + '</text><text x="114" y="58" ' + tx + '>' + esc(f.angles && f.angles[2]) + '</text></g>';
+  else if (f.kind === "similar") body = '<g><polygon points="20,150 90,150 20,100" fill="none" ' + st + ' stroke-width="2"/><text x="48" y="168" ' + tx + '>' + esc(f.small && f.small[0]) + '</text><text x="2" y="130" ' + tx + '>' + esc(f.small && f.small[1]) + '</text><polygon points="120,160 240,160 120,40" fill="none" ' + st + ' stroke-width="2"/><text x="172" y="178" ' + tx + '>' + esc(f.large && f.large[0]) + '</text><text x="100" y="105" ' + tx + '>' + esc(f.large && f.large[1]) + '</text></g>';
+  else if (f.kind === "sector") body = '<g><circle cx="120" cy="100" r="75" fill="none" ' + st + ' stroke-width="2"/><line x1="120" y1="100" x2="195" y2="100" ' + st + '/><line x1="120" y1="100" x2="157" y2="35" ' + st + '/><text x="132" y="80" ' + tx + '>' + esc(f.angle) + '</text><text x="150" y="116" ' + tx + '>r = ' + esc(f.r) + '</text></g>';
+  else if (f.kind === "coord") {
+    var pts = f.points || [], X = function(x){ return 30 + x * 28; }, Y = function(y){ return 200 - y * 24; }, i;
+    for (i = 0; i <= 7; i++) { body += '<line x1="' + X(i) + '" y1="' + Y(0) + '" x2="' + X(i) + '" y2="' + Y(7) + '" stroke="var(--text)" stroke-opacity="0.2"/>'; body += '<line x1="' + X(0) + '" y1="' + Y(i) + '" x2="' + X(7) + '" y2="' + Y(i) + '" stroke="var(--text)" stroke-opacity="0.2"/>'; }
+    body += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(7.3) + '" y2="' + Y(0) + '" ' + st + '/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(7.3) + '" ' + st + '/>';
+    if (pts.length >= 2) body += '<line x1="' + X(pts[0][0]) + '" y1="' + Y(pts[0][1]) + '" x2="' + X(pts[1][0]) + '" y2="' + Y(pts[1][1]) + '" ' + st + ' stroke-dasharray="4 3"/>';
+    pts.forEach(function(p){ body += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4" fill="var(--text)"/><text x="' + (X(p[0]) + 7) + '" y="' + (Y(p[1]) - 6) + '" ' + tx + '>(' + p[0] + ', ' + p[1] + ')</text>'; });
+  }
+  return '<div class="figbox"><svg viewBox="0 0 250 200" width="250" height="200" role="img" aria-label="Diagram" style="max-width:100%">' + body + '</svg></div>';
+}
+function renderQuestionExtras(q){
+  var h = "";
+  if (q.table) h += renderDataTable(q.table.headers, q.table.rows);
+  if (q.figure) h += renderFigure(q.figure);
+  return h;
+}
+function renderContext(q, showKey, open){
+  if (!PASSAGES.length) return "";
+  var p = passageOf(q.passageId); if (!p) return "";
+  var inner = SUBJECT === "english" ? renderEnglishPassage(p, q.id, showKey) : SUBJECT === "reading" ? renderReadingPassage(p, false) : renderSciencePassage(p);
+  return '<details class="ctx"' + (open ? " open" : "") + '><summary>Show passage: ' + esc(p.title) + '</summary><div style="margin-top:10px">' + inner + '</div></details>';
+}
+function passageForCurrent(){ var q = QUESTIONS[S.cur]; return passageOf(q.passageId); }
+
+/* ---------- choices ---------- */
+function choicesHtml(qi, opts){
+  // opts: {selected, elim, reveal, drillPick}
+  var q = QUESTIONS[qi], h = '<div class="choices">';
+  q.choices.forEach(function(c, j){
+    var cls = "choice";
+    if (opts.reveal) { if (j === q.correct) cls += " ok"; else if (j === opts.selected) cls += " bad"; }
+    else { if (j === opts.selected) cls += " sel"; if (opts.elim && opts.elim[j]) cls += " out"; }
+    h += '<div class="' + cls + '"><button type="button" class="pick" data-act="' + (opts.drill ? "drillpick" : "pick") + '" data-j="' + j + '"' + (opts.reveal ? " disabled" : "") + ' aria-pressed="' + (j === opts.selected) + '"><span class="letter">' + L[j] + '</span><span class="ctext">' + esc(c) + '</span></button>';
+    if (!opts.reveal && !opts.drill) h += '<button type="button" class="elim' + (opts.elim && opts.elim[j] ? " on" : "") + '" data-act="elim" data-j="' + j + '" title="Cross out choice ' + L[j] + '" aria-label="Cross out choice ' + L[j] + '">' + L[j] + '</button>';
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+
+/* ---------- top bars ---------- */
+function themeBtnHtml(){ return '<button type="button" class="btn small" id="themeBtn" data-act="theme">☾ Dark</button>'; }
+function hubLink(cls){ return '<a class="btn small ' + (cls || "") + '" href="./index.html">← Doc Adams’ ACT Test Support</a>'; }
+
+/* ---------- start screen ---------- */
+function renderStart(){
+  var last = lsGet(SCORE_KEY);
+  var prog = S.resumeOffer;
+  var h = '<div class="topbar"><div class="inner">' + hubLink() + '<div class="spacer"></div>' + themeBtnHtml() + '</div></div>';
+  h += '<div class="start"><div class="tiny" style="text-transform:uppercase;letter-spacing:.08em">Doc Adams’ ACT Test Support · ' + esc(CFG.setLabel || "Practice Test") + '</div><h1>' + esc(CFG.title) + '</h1>';
+  h += '<p class="muted">' + esc(CFG.blurb) + '</p>';
+  if (prog) {
+    var answered = prog.ans.filter(function(a){ return a !== null; }).length;
+    h += '<div class="panel" style="padding:16px;margin:14px 0;border-color:var(--accent)"><b>You have an unfinished attempt</b><div class="small muted">' + answered + ' of ' + N + ' answered · ' + (prog.timed ? fmt(prog.left) + " remaining" : "untimed, " + fmt(prog.elapsed) + " elapsed") + ' · saved ' + esc(fmtDate(prog.savedAt)) + '</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" data-act="resume">Resume test</button><button class="btn" data-act="discard">Discard saved attempt</button></div></div>';
+  }
+  h += '<div class="panel" style="padding:18px;margin:14px 0"><div style="font-weight:600">What\'s on this test</div><ul class="clean small">' + CFG.about.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+  h += '<div class="panel" style="padding:18px;margin:14px 0"><div style="font-weight:600">Test tools</div><ul class="clean small">' + CFG.tools.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '<li>After you submit: estimated 1–36 score, reporting-category breakdown, the <b>Missed Questions Coach</b>, a <b>Retry Missed Questions</b> drill, and a review of all ' + N + ' questions.</li></ul></div>';
+  h += '<div style="font-weight:600;margin-top:18px">Choose a mode</div><div class="mode"><button type="button" data-act="mode" data-v="timed" class="' + (S.timed ? "on" : "") + '"><b>⏱ Timed</b><span>' + CFG.minutes + ' minutes, like the real ACT. The test submits automatically when time runs out.</span></button><button type="button" data-act="mode" data-v="untimed" class="' + (!S.timed ? "on" : "") + '"><b>∞ Untimed</b><span>No time limit. A stopwatch tracks how long you take.</span></button></div>';
+  h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn primary" data-act="begin" style="padding:11px 22px;font-size:16px">Start ' + (S.timed ? "Timed" : "Untimed") + ' Test</button>' + hubLink() + '</div>';
+  if (last) h += '<div class="panel" style="padding:14px 18px;margin-top:18px"><span class="muted small">Your latest saved score:</span> <b style="font-size:20px;color:var(--accent)">' + last.scale + '</b> <span class="small muted">(' + last.raw + '/' + last.total + ' correct · ' + (last.timed ? "timed" : "untimed") + ' · ' + esc(fmtDate(last.finishedAt)) + ')</span></div>';
+  h += '<p class="tiny" style="margin-top:24px">Unofficial practice material. Not affiliated with or endorsed by ACT, Inc.</p></div>';
+  return h;
+}
+
+/* ---------- test screen ---------- */
+function navigatorHtml(mode){
+  var h = '<div class="navigator">';
+  QUESTIONS.forEach(function(q, i){
+    var cls = "";
+    if (mode === "test") { if (S.ans[i] !== null) cls += " answered"; if (i === S.cur) cls += " cur"; }
+    h += '<button type="button" class="' + cls + '" data-act="goto" data-i="' + i + '" aria-label="Go to question ' + q.id + '">' + q.id + (S.flags[i] ? '<span class="flag">🚩</span>' : "") + '</button>';
+  });
+  return h + '</div>';
+}
+function renderTest(){
+  var q = QUESTIONS[S.cur];
+  var answered = S.ans.filter(function(a){ return a !== null; }).length;
+  var split = PASSAGES.length > 0;
+  var h = '<div class="topbar testbar"><div class="inner">' + hubLink() + '<div class="brand"><span class="logo">ACT</span><span class="hide-m">' + esc(CFG.short) + ' · ' + (S.timed ? "Timed" : "Untimed") + '</span></div><div class="spacer"></div>';
+  h += '<div class="timer' + (S.timed && !S.hideTimer && S.left <= 300 ? " low" : "") + '" id="timer" aria-live="off">' + timerText() + '</div>';
+  h += '<button class="btn small" data-act="hideTimer">' + (S.hideTimer ? "Show timer" : "Hide timer") + '</button><button class="btn small" data-act="pause">Pause</button>';
+  if (CFG.calculator) h += '<button class="btn small' + (S.showCalc ? " on" : "") + '" data-act="calc">Calculator</button><button class="btn small' + (S.showPad ? " on" : "") + '" data-act="pad">Scratchpad</button>';
+  h += '<button class="btn small' + (S.nav ? " on" : "") + '" data-act="nav">Navigator</button>' + themeBtnHtml() + '<button class="btn small primary" data-act="askSubmit">Submit</button></div></div>';
+  if (S.nav) {
+    h += '<div class="panel navpanel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Question Navigator</b><span class="small muted">' + answered + ' of ' + N + ' answered</span></div>' + navigatorHtml("test") + '<div class="legend"><span><i style="background:var(--accent-soft);border-color:var(--accent)"></i>Answered</span><span><i></i>Unanswered</span><span>🚩 Flagged for review</span></div></div>';
+  }
+  if (split) h += '<div class="mobiletabs"><button class="btn small' + (S.pane === "passage" ? " on" : "") + '" data-act="pane" data-v="passage">Passage</button><button class="btn small' + (S.pane === "question" ? " on" : "") + '" data-act="pane" data-v="question">Question ' + q.id + '</button></div>';
+  var tools = CFG.calculator && (S.showCalc || S.showPad);
+  h += '<div class="layout ' + (split ? "split" : "tools" + (tools ? "" : " notools")) + '">';
+  if (split) {
+    var p = passageForCurrent();
+    var ph = "";
+    if (SUBJECT === "english") ph = renderEnglishPassage(p, q.id, false);
+    else if (SUBJECT === "reading") {
+      ph = '<div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="btn small' + (S.hlMode ? " on" : "") + '" data-act="hlmode">🖍 Highlight mode: ' + (S.hlMode ? "On" : "Off") + '</button></div>' + (S.hlMode ? '<div class="tiny" style="margin-bottom:6px">Click a paragraph to highlight or un-highlight it.</div>' : "") + renderReadingPassage(p, true);
+    } else ph = renderSciencePassage(p);
+    h += '<section class="pane scrollpane' + (S.pane === "question" ? " hide-m" : "") + '" id="passagePane" aria-label="Passage">' + ph + '</section>';
+  }
+  // question pane
+  h += '<section class="pane' + (split && S.pane === "passage" ? " hide-m" : "") + '" aria-label="Question">';
+  h += '<div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">of ' + N + (q.passageId ? ' · Passage ' + q.passageId : "") + ' · ' + esc(q.category) + '</span></div><button class="btn small' + (S.flags[S.cur] ? " on" : "") + '" data-act="flag">' + (S.flags[S.cur] ? "🚩 Flagged" : "⚐ Flag for review") + '</button></div>';
+  if (SUBJECT === "english" && q.underlinedText) h += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h += choicesHtml(S.cur, { selected: S.ans[S.cur], elim: S.elim[S.cur] });
+  h += '<div class="tiny" style="margin-top:8px">Click a selected answer again to clear it. Use the crossed-out letter buttons to eliminate choices. Keyboard: A–D or 1–4 to answer, ← → to move.</div>';
+  h += '<div class="navrow"><button class="btn" data-act="prev"' + (S.cur === 0 ? " disabled" : "") + '>← Previous</button><div style="display:flex;gap:8px">' + (S.cur < N - 1 ? '<button class="btn primary" data-act="next">Next →</button>' : '<button class="btn primary" data-act="askSubmit">Submit Test</button>') + '</div></div>';
+  h += '</section>';
+  if (tools) {
+    h += '<aside class="tools-col">';
+    if (S.showCalc) h += calculatorHtml();
+    if (S.showPad) h += '<div class="panel pad" style="padding:12px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>Scratchpad</b><button class="btn small" data-act="padclear">Clear</button></div><textarea id="padArea" rows="10" aria-label="Scratchpad" placeholder="Work out problems here...">' + esc(S.pad) + '</textarea></div>';
+    h += '</aside>';
+  }
+  h += '</div>';
+  if (S.confirm) {
+    var un = N - answered, fl = S.flags.filter(Boolean).length;
+    h += '<div class="dialog-bg" data-act="cancelSubmit"><div class="dialog" role="dialog" aria-modal="true"><h2 style="font-size:20px">Submit your test?</h2><p>You have answered <b>' + answered + ' of ' + N + '</b> questions.' + (un ? ' <b>' + un + '</b> unanswered question' + (un > 1 ? "s" : "") + ' will be scored as incorrect.' : "") + (fl ? ' ' + fl + ' flagged for review.' : "") + '</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-act="cancelSubmit">Keep working</button><button class="btn primary" data-act="submit">Submit Test</button></div></div></div>';
+  }
+  if (S.paused) h += '<div class="overlay"><div class="panel"><h2>Test paused</h2><p class="muted">The timer is stopped and your questions are hidden.</p><button class="btn primary" data-act="pause">Resume test</button></div></div>';
+  return h;
+}
+
+/* ---------- calculator ---------- */
+var calcExpr = "", calcOut = "", calcDeg = true;
+function calculatorHtml(){
+  var keys = ["7","8","9","/","sin(","4","5","6","*","cos(","1","2","3","-","tan(","0",".","(",")","sqrt(","+","^","pi","e","log(","ln("];
+  var h = '<div class="panel calc" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Calculator</b><button class="btn small" data-act="calcdeg" id="calcDeg">' + (calcDeg ? "DEG" : "RAD") + '</button></div>';
+  h += '<input class="disp" id="calcExpr" value="' + esc(calcExpr) + '" aria-label="Calculator expression" placeholder="e.g. 3+4*2 or sqrt(2)" autocomplete="off">';
+  h += '<div class="out" id="calcOut">' + (calcOut === "" ? "&nbsp;" : "= " + esc(calcOut)) + '</div><div class="keys">';
+  keys.forEach(function(k){ h += '<button type="button" data-act="calckey" data-k="' + esc(k) + '">' + esc(k) + '</button>'; });
+  h += '<button type="button" data-act="calcclear">C</button><button type="button" data-act="calcback">⌫</button><button type="button" data-act="calceq" style="grid-column:span 3;background:var(--accent);color:var(--accent-ink)">=</button></div></div>';
+  return h;
+}
+function calcEvaluate(){
+  try {
+    var s = calcExpr.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/\^/g, "**").replace(/π/g, "(Math.PI)").replace(/pi/g, "(Math.PI)").replace(/(^|[^a-z])e(?![a-z])/g, "$1(Math.E)");
+    var k = calcDeg ? "(Math.PI/180)*" : "";
+    s = s.replace(/sin\(/g, "Math.sin(" + k).replace(/cos\(/g, "Math.cos(" + k).replace(/tan\(/g, "Math.tan(" + k).replace(/sqrt\(/g, "Math.sqrt(").replace(/log\(/g, "Math.log10(").replace(/ln\(/g, "Math.log(");
+    if (!/^[0-9+\-*\/().,\sA-Za-z]*$/.test(s) || !s.trim()) throw new Error("bad");
+    var v = Function('"use strict"; return (' + s + ");")();
+    calcOut = typeof v === "number" && isFinite(v) ? String(Math.round(v * 1e10) / 1e10) : "Error";
+  } catch (e) { calcOut = "Error"; }
+  var o = document.getElementById("calcOut"); if (o) o.textContent = "= " + calcOut;
+}
+function calcSync(){ var i = document.getElementById("calcExpr"); if (i) i.value = calcExpr; }
+
+/* ---------- results ---------- */
+function missedIdx(){ var m = []; for (var i = 0; i < N; i++) if (S.ans[i] !== QUESTIONS[i].correct) m.push(i); return m; }
+function submit(auto){
+  stopTick();
+  var raw = 0; for (var i = 0; i < N; i++) if (S.ans[i] === QUESTIONS[i].correct) raw++;
+  S.result = { raw: raw, scale: scale(raw), skipped: S.ans.filter(function(a){ return a === null; }).length, used: S.timed ? LIMIT - S.left : S.elapsed, timed: S.timed, auto: !!auto };
+  S.phase = "results"; S.confirm = false; S.paused = false; S.nav = false; S.tab = "summary"; S.coachIdx = 0; S.reviewIdx = 0; S.drillIdx = 0; S.drillAns = {};
+  var learned = lsGet(LEARNED_KEY); S.learned = Array.isArray(learned) && learned.length === N ? learned : Array(N).fill(false);
+  lsSet(SCORE_KEY, { subject: STORAGE, scale: S.result.scale, raw: raw, total: N, timed: S.timed, usedSeconds: S.result.used, finishedAt: new Date().toISOString() });
+  lsDel(PROGRESS_KEY);
+  render(); window.scrollTo(0, 0);
+}
+function resultsHeader(){
+  return '<div class="topbar"><div class="inner">' + hubLink() + '<div class="brand"><span class="logo">ACT</span><span>' + esc(CFG.short) + ' · Results</span></div><div class="spacer"></div>' + themeBtnHtml() + '</div></div>';
+}
+function renderSummary(){
+  var r = S.result, missed = missedIdx();
+  var h = '<div class="panel" style="padding:20px"><h1 style="font-size:28px">' + esc(CFG.short) + ' Results</h1>';
+  if (r.auto) h += '<div class="ex-block ex-trap"><b>Time expired.</b> Your test was submitted automatically.</div>';
+  h += '<p>You answered <b>' + r.raw + ' of ' + N + '</b> correctly (' + Math.round(r.raw / N * 100) + '%). Your estimated ' + esc(CFG.short) + ' scale score is <b>' + r.scale + '</b> out of 36.</p>';
+  h += '<div class="results-grid"><div class="big hero-score"><div class="v">' + r.scale + '</div><div class="l">Estimated scale score (1–36)</div></div><div class="big"><div class="v">' + r.raw + '/' + N + '</div><div class="l">Raw score</div></div><div class="big"><div class="v">' + Math.round(r.raw / N * 100) + '%</div><div class="l">Accuracy</div></div><div class="big"><div class="v">' + fmt(r.used) + '</div><div class="l">' + (r.timed ? "Time used of " + fmt(LIMIT) : "Time used (untimed)") + '</div></div><div class="big"><div class="v">' + r.skipped + '</div><div class="l">Skipped</div></div></div>';
+  h += '<h2 style="font-size:18px;margin-top:22px">By reporting category</h2><div class="bars">';
+  CFG.categories.forEach(function(c){
+    var idx = []; for (var i = 0; i < N; i++) if (QUESTIONS[i].category === c) idx.push(i);
+    var ok = idx.filter(function(i){ return S.ans[i] === QUESTIONS[i].correct; }).length;
+    var pct = idx.length ? Math.round(ok / idx.length * 100) : 0;
+    h += '<div class="bar"><div class="lab"><span>' + esc(c) + '</span><span><b>' + ok + '/' + idx.length + '</b> · ' + pct + '%</span></div><div class="track"><div class="fill" style="width:' + pct + '%"></div></div></div>';
+  });
+  h += '</div><p class="tiny" style="margin-top:16px">The scale score is an estimate from an approximate conversion and is not an official ACT score. It has been saved and will appear on the Test Hub.</p>';
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">';
+  if (missed.length) h += '<button class="btn primary" data-act="tab" data-v="coach">Open Missed Questions Coach (' + missed.length + ')</button><button class="btn" data-act="tab" data-v="drill">Retry Missed Questions</button>';
+  else h += '<p style="color:var(--ok);font-weight:600">Perfect score — nothing missed! You can still review all ' + N + ' questions.</p>';
+  h += '<button class="btn" data-act="tab" data-v="all">Review All ' + N + '</button><a class="btn" href="./index.html">View composite score on Test Hub →</a></div></div>';
+  return h;
+}
+function choiceLabel(q, j){ return j === null || j === undefined ? "Skipped" : L[j] + ". " + q.choices[j]; }
+function explainHtml(i, opts){
+  var q = QUESTIONS[i], a = S.ans[i], ok = a === q.correct;
+  var h = '<div class="panel explain"><div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">' + (q.passageId ? 'Passage ' + q.passageId + ' · ' : "") + esc(q.category) + '</span></div>' + (ok ? '<span class="tag" style="background:var(--ok-soft);color:var(--ok)">✓ Correct</span>' : '<span class="tag" style="background:var(--bad-soft);color:var(--bad)">' + (a === null ? "Skipped" : "✗ Incorrect") + '</span>') + '</div>';
+  if (SUBJECT === "english" && q.underlinedText) h += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h += choicesHtml(i, { selected: a, reveal: true });
+  h += '<div class="ansline"><span class="' + (ok ? "a-ok" : "a-bad") + '">Your answer: ' + esc(choiceLabel(q, a)) + '</span><span class="a-ok">Correct answer: ' + esc(choiceLabel(q, q.correct)) + '</span></div>';
+  h += renderContext(q, SUBJECT === "english", !ok);
+  var t = q.teach;
+  h += '<div class="ex-block ex-rule"><h4>' + (SUBJECT === "math" ? "Key formula / concept" : "Core rule") + '</h4>' + esc(t.rule || t.formula) + '</div>';
+  h += '<div class="ex-block ex-why"><h4>Why ' + L[q.correct] + ' is correct</h4>' + esc(t.whyCorrect) + '</div>';
+  if (!ok) {
+    var trap = a === null ? "This question was left blank. Work through it below, then try it again in the retry drill." : t.traps[a];
+    h += '<div class="ex-block ex-trap"><h4>' + (a === null ? "Why it was missed" : "Why " + L[a] + " was a trap") + '</h4>' + esc(trap) + '</div>';
+  }
+  h += '<div class="ex-block ex-walk"><h4>Step-by-step walkthrough</h4>' + esc(t.walkthrough) + '</div>';
+  h += '<details class="ctx"><summary>See why each choice is right or wrong</summary><ul class="traps">';
+  q.choices.forEach(function(c, j){
+    var cls = j === q.correct ? "right" : (j === a ? "yours" : "");
+    h += '<li class="' + cls + '"><b>' + L[j] + '.</b> ' + esc(c) + ' — ' + esc(j === q.correct ? "Correct answer. " + t.whyCorrect : t.traps[j]) + (j === a && j !== q.correct ? ' <b>(your answer)</b>' : "") + '</li>';
+  });
+  h += '</ul></details></div>';
+  return h;
+}
+function renderCoach(){
+  var missed = missedIdx();
+  if (!missed.length) return '<div class="panel explain"><p style="color:var(--ok);font-weight:600">You didn\'t miss any questions. Great work!</p><button class="btn" data-act="tab" data-v="all">Review All ' + N + '</button></div>';
+  if (S.coachIdx >= missed.length) S.coachIdx = missed.length - 1;
+  var i = missed[S.coachIdx], learnedCount = missed.filter(function(k){ return S.learned[k]; }).length;
+  var h = '<div class="panel" style="padding:16px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><div><b>Missed Questions Coach</b><div class="small muted">Missed question ' + (S.coachIdx + 1) + ' of ' + missed.length + ' · ' + learnedCount + ' marked as learned</div></div><button class="btn small" data-act="tab" data-v="drill">Retry Missed Questions →</button></div>';
+  h += '<div class="navigator" style="margin-top:10px">' + missed.map(function(k, n){ return '<button type="button" class="' + (n === S.coachIdx ? "cur " : "") + (S.learned[k] ? "ok" : "bad") + '" data-act="coachgo" data-i="' + n + '">' + (S.learned[k] ? "✓ " : "") + QUESTIONS[k].id + '</button>'; }).join("") + '</div></div>';
+  h += explainHtml(i);
+  h += '<div class="navrow"><button class="btn" data-act="coachprev"' + (S.coachIdx === 0 ? " disabled" : "") + '>← Previous</button><button class="btn ' + (S.learned[i] ? "ok" : "") + '" data-act="learned">' + (S.learned[i] ? "✓ Learned" : "Mark as Learned") + '</button><button class="btn primary" data-act="coachnext"' + (S.coachIdx === missed.length - 1 ? " disabled" : "") + '>Next →</button></div>';
+  return h;
+}
+function renderDrill(){
+  var missed = missedIdx();
+  if (!missed.length) return '<div class="panel explain"><p style="color:var(--ok);font-weight:600">Nothing to retry — you got every question right!</p></div>';
+  var attempted = missed.filter(function(k){ return S.drillAns[k] !== undefined; }).length;
+  var right = missed.filter(function(k){ return S.drillAns[k] === QUESTIONS[k].correct; }).length;
+  if (S.drillIdx >= missed.length) {
+    var still = missed.filter(function(k){ return S.drillAns[k] !== QUESTIONS[k].correct; });
+    var h = '<div class="panel explain" style="text-align:center"><h2>Retry drill complete</h2><div class="results-grid"><div class="big hero-score"><div class="v">' + right + '/' + missed.length + '</div><div class="l">Correct on retry</div></div><div class="big"><div class="v">' + still.length + '</div><div class="l">Still need practice</div></div></div>';
+    h += '<div class="navigator" style="margin-top:16px">' + missed.map(function(k, n){ return '<button type="button" class="' + (S.drillAns[k] === QUESTIONS[k].correct ? "ok" : "bad") + '" data-act="drillgo" data-i="' + n + '">' + QUESTIONS[k].id + '</button>'; }).join("") + '</div>';
+    h += '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px"><button class="btn primary" data-act="drillrestart">Retry again</button><button class="btn" data-act="tab" data-v="coach">Back to Missed Questions Coach</button><a class="btn" href="./index.html">← Back to Test Hub</a></div></div>';
+    return h;
+  }
+  var i = missed[S.drillIdx], q = QUESTIONS[i], pick = S.drillAns[i], done = pick !== undefined;
+  var h2 = '<div class="panel" style="padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b>Retry Missed Questions</b><div class="small muted">Question ' + (S.drillIdx + 1) + ' of ' + missed.length + '</div></div><div class="small muted">Drill score: ' + right + ' correct of ' + attempted + ' attempted</div></div>';
+  h2 += '<div class="panel explain"><div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">' + (q.passageId ? 'Passage ' + q.passageId + ' · ' : "") + esc(q.category) + '</span></div></div>';
+  if (SUBJECT === "english") h2 += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h2 += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h2 += choicesHtml(i, { selected: done ? pick : null, reveal: done, drill: true });
+  h2 += renderContext(q, false, true);
+  if (done) {
+    var ok = pick === q.correct;
+    h2 += '<div class="ex-block ' + (ok ? "ex-why" : "ex-trap") + '"><h4>' + (ok ? "Correct!" : "Not quite — you chose " + L[pick]) + '</h4>' + esc(ok ? q.teach.whyCorrect : q.teach.traps[pick]) + '</div>';
+    if (!ok) h2 += '<div class="ex-block ex-why"><h4>Correct answer: ' + L[q.correct] + '</h4>' + esc(q.teach.whyCorrect) + '</div><div class="ex-block ex-walk"><h4>Step-by-step walkthrough</h4>' + esc(q.teach.walkthrough) + '</div>';
+  }
+  h2 += '</div><div class="navrow"><button class="btn" data-act="drillprev"' + (S.drillIdx === 0 ? " disabled" : "") + '>← Previous</button>' + (done ? '<button class="btn" data-act="drillretryone">Try this one again</button>' : "") + '<button class="btn primary" data-act="drillnext"' + (!done ? " disabled" : "") + '>' + (S.drillIdx === missed.length - 1 ? "See drill results" : "Next →") + '</button></div>';
+  return h2;
+}
+function renderAll(){
+  var i = S.reviewIdx, h = '<div class="panel" style="padding:16px;margin-bottom:14px"><b>Review All ' + N + ' Questions</b><div class="navigator" style="margin-top:10px">';
+  QUESTIONS.forEach(function(q, k){ h += '<button type="button" class="' + (k === i ? "cur " : "") + (S.ans[k] === q.correct ? "ok" : "bad") + '" data-act="reviewgo" data-i="' + k + '">' + q.id + '</button>'; });
+  h += '</div><div class="legend"><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>Incorrect or skipped</span></div></div>';
+  h += explainHtml(i);
+  h += '<div class="navrow"><button class="btn" data-act="reviewprev"' + (i === 0 ? " disabled" : "") + '>← Previous</button><button class="btn primary" data-act="reviewnext"' + (i === N - 1 ? " disabled" : "") + '>Next →</button></div>';
+  return h;
+}
+function renderResults(){
+  var missed = missedIdx();
+  var h = resultsHeader() + '<div class="results"><div class="tabs">';
+  [["summary","Score Summary"],["coach","Missed Questions Coach" + (missed.length ? " (" + missed.length + ")" : "")],["drill","Retry Missed Questions"],["all","Review All " + N]].forEach(function(t){ h += '<button type="button" data-act="tab" data-v="' + t[0] + '" class="' + (S.tab === t[0] ? "on" : "") + '">' + t[1] + '</button>'; });
+  h += '</div>';
+  if (S.tab === "summary") h += renderSummary();
+  else if (S.tab === "coach") h += renderCoach();
+  else if (S.tab === "drill") h += renderDrill();
+  else h += renderAll();
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-act="retake">Retake this test</button>' + hubLink() + '</div><p class="tiny" style="margin-top:20px">Unofficial practice material. Not affiliated with or endorsed by ACT, Inc.</p></div>';
+  return h;
+}
+
+/* ---------- render ---------- */
+function render(){
+  var y = window.scrollY;
+  var pp = document.getElementById("passagePane"); var ppScroll = pp ? pp.scrollTop : null;
+  var prevPassage = app.getAttribute("data-passage");
+  app.innerHTML = S.phase === "start" ? renderStart() : S.phase === "test" ? renderTest() : renderResults();
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+  var q = QUESTIONS[S.cur];
+  app.setAttribute("data-passage", String(q.passageId || ""));
+  pp = document.getElementById("passagePane");
+  if (pp && S.phase === "test") {
+    if (ppScroll !== null && prevPassage === String(q.passageId || "")) pp.scrollTop = ppScroll;
+    if (SUBJECT === "english") { var seg = pp.querySelector('.seg.active'); if (seg && seg.scrollIntoView) { try { seg.scrollIntoView({ block: "center", behavior: "auto" }); } catch(e){} } }
+  }
+  if (S.phase === "test") window.scrollTo(0, y);
+}
+
+/* ---------- actions ---------- */
+function begin(timed){ var t = S.timed; S = freshState(); S.timed = timed === undefined ? t : timed; S.phase = "test"; startTick(); saveProgress(); render(); window.scrollTo(0,0); }
+function resume(){ var p = S.resumeOffer; if (!validProgress(p)) return; var keep = S.timed; S = freshState(); S.timed = !!p.timed; S.cur = Math.min(Math.max(0, p.cur | 0), N - 1); S.ans = p.ans.map(function(a){ return a === null ? null : a; }); S.elim = p.elim; S.flags = p.flags.map(Boolean); S.left = typeof p.left === "number" ? p.left : LIMIT; S.elapsed = p.elapsed | 0; S.pad = p.pad || ""; S.highlights = p.highlights || {}; S.phase = "test"; if (S.timed && S.left <= 0) { submit(true); return; } startTick(); render(); }
+function goto(i){ S.cur = Math.min(Math.max(0, i), N - 1); S.nav = false; if (window.innerWidth <= 900 && PASSAGES.length) S.pane = "question"; saveProgress(); render(); }
+
+app.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  var seg = e.target.closest("[data-seg]");
+  if (seg && S.phase === "test") { var qi = qIndexById(parseInt(seg.getAttribute("data-seg"), 10)); if (qi >= 0) { S.pane = "question"; goto(qi); } return; }
+  var para = e.target.closest("[data-para]");
+  if (para && S.phase === "test" && S.hlMode) { var pid = para.getAttribute("data-pid"), pi = parseInt(para.getAttribute("data-para"), 10); var arr = S.highlights[pid] || []; arr[pi] = !arr[pi]; S.highlights[pid] = arr; saveProgress(); render(); return; }
+  if (!el) return;
+  var act = el.getAttribute("data-act"), j = parseInt(el.getAttribute("data-j"), 10), i = parseInt(el.getAttribute("data-i"), 10);
+  if (act === "cancelSubmit" && e.target !== el && el.classList.contains("dialog-bg")) { /* clicking backdrop */ }
+  switch (act) {
+    case "theme": toggleTheme(); return;
+    case "mode": S.timed = el.getAttribute("data-v") === "timed"; render(); return;
+    case "begin": begin(S.timed); return;
+    case "resume": resume(); return;
+    case "discard": lsDel(PROGRESS_KEY); S.resumeOffer = null; render(); return;
+    case "pick": if (S.elim[S.cur][j]) { S.elim[S.cur][j] = false; } S.ans[S.cur] = S.ans[S.cur] === j ? null : j; saveProgress(); render(); return;
+    case "elim": S.elim[S.cur][j] = !S.elim[S.cur][j]; if (S.elim[S.cur][j] && S.ans[S.cur] === j) S.ans[S.cur] = null; saveProgress(); render(); return;
+    case "flag": S.flags[S.cur] = !S.flags[S.cur]; saveProgress(); render(); return;
+    case "prev": goto(S.cur - 1); return;
+    case "next": goto(S.cur + 1); return;
+    case "goto": goto(i); return;
+    case "nav": S.nav = !S.nav; render(); return;
+    case "hideTimer": S.hideTimer = !S.hideTimer; render(); return;
+    case "pause": S.paused = !S.paused; saveProgress(); render(); return;
+    case "pane": S.pane = el.getAttribute("data-v"); render(); return;
+    case "hlmode": S.hlMode = !S.hlMode; render(); return;
+    case "calc": S.showCalc = !S.showCalc; render(); return;
+    case "pad": S.showPad = !S.showPad; render(); return;
+    case "padclear": S.pad = ""; saveProgress(); render(); return;
+    case "calckey": calcExpr += el.getAttribute("data-k"); calcSync(); return;
+    case "calcclear": calcExpr = ""; calcOut = ""; calcSync(); { var o = document.getElementById("calcOut"); if (o) o.innerHTML = "&nbsp;"; } return;
+    case "calcback": calcExpr = calcExpr.slice(0, -1); calcSync(); return;
+    case "calceq": calcEvaluate(); return;
+    case "calcdeg": calcDeg = !calcDeg; el.textContent = calcDeg ? "DEG" : "RAD"; return;
+    case "askSubmit": S.confirm = true; render(); return;
+    case "cancelSubmit": if (el.classList.contains("dialog-bg") && e.target !== el) return; S.confirm = false; render(); return;
+    case "submit": submit(false); return;
+    case "tab": S.tab = el.getAttribute("data-v"); render(); window.scrollTo(0, 0); return;
+    case "coachgo": S.coachIdx = i; render(); return;
+    case "coachprev": S.coachIdx = Math.max(0, S.coachIdx - 1); render(); window.scrollTo(0,0); return;
+    case "coachnext": S.coachIdx = Math.min(missedIdx().length - 1, S.coachIdx + 1); render(); window.scrollTo(0,0); return;
+    case "learned": { var mi = missedIdx()[S.coachIdx]; S.learned[mi] = !S.learned[mi]; lsSet(LEARNED_KEY, S.learned); render(); toast(S.learned[mi] ? "Marked as learned" : "Unmarked"); return; }
+    case "drillpick": { var m = missedIdx(), di = m[S.drillIdx]; if (di === undefined || S.drillAns[di] !== undefined) return; S.drillAns[di] = j; render(); return; }
+    case "drillgo": S.drillIdx = i; render(); return;
+    case "drillprev": S.drillIdx = Math.max(0, S.drillIdx - 1); render(); window.scrollTo(0,0); return;
+    case "drillnext": S.drillIdx = Math.min(missedIdx().length, S.drillIdx + 1); render(); window.scrollTo(0,0); return;
+    case "drillretryone": { var m2 = missedIdx(); delete S.drillAns[m2[S.drillIdx]]; render(); return; }
+    case "drillrestart": S.drillAns = {}; S.drillIdx = 0; render(); window.scrollTo(0,0); return;
+    case "reviewgo": S.reviewIdx = i; render(); return;
+    case "reviewprev": S.reviewIdx = Math.max(0, S.reviewIdx - 1); render(); window.scrollTo(0,0); return;
+    case "reviewnext": S.reviewIdx = Math.min(N - 1, S.reviewIdx + 1); render(); window.scrollTo(0,0); return;
+    case "retake": stopTick(); lsDel(PROGRESS_KEY); S = freshState(); render(); window.scrollTo(0,0); return;
+  }
+});
+app.addEventListener("input", function(e){
+  if (e.target.id === "calcExpr") calcExpr = e.target.value;
+  if (e.target.id === "padArea") { S.pad = e.target.value; saveProgress(); }
+});
+app.addEventListener("keydown", function(e){
+  if (e.target.id === "calcExpr" && e.key === "Enter") { e.preventDefault(); calcEvaluate(); }
+});
+document.addEventListener("keydown", function(e){
+  if (S.phase !== "test" || S.paused || S.confirm) return;
+  var tag = (e.target && e.target.tagName) || ""; if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var k = e.key.toUpperCase(), idx = -1;
+  if (["A","B","C","D"].indexOf(k) >= 0) idx = ["A","B","C","D"].indexOf(k);
+  else if (["1","2","3","4"].indexOf(k) >= 0) idx = parseInt(k, 10) - 1;
+  if (idx >= 0) { if (!S.elim[S.cur][idx]) { S.ans[S.cur] = S.ans[S.cur] === idx ? null : idx; saveProgress(); render(); } return; }
+  if (e.key === "ArrowRight" && S.cur < N - 1) goto(S.cur + 1);
+  if (e.key === "ArrowLeft" && S.cur > 0) goto(S.cur - 1);
+});
+window.addEventListener("beforeunload", function(){ saveProgress(); });
+document.addEventListener("visibilitychange", function(){ if (document.hidden) saveProgress(); });
+
+initTheme();
+var saved = lsGet(PROGRESS_KEY);
+if (validProgress(saved)) S.resumeOffer = saved;
+render();
+window.__ACT_TEST__ = { state: function(){ return S; }, submit: submit, count: N };
+})();
+</script>
+</body>
+</html>

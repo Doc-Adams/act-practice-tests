@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free Enhanced ACT practice tests for English, Math, Reading, and Science, with a composite score calculator.">
-<title>ACT Practice Test Hub</title>
+<meta name="description" content="Eight full-length Enhanced ACT practice tests across two complete sets, with live timers, score estimates, and the Missed Questions Coach.">
+<title>Doc Adams’ ACT Test Support</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232457d6%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EACT%3C%2Ftext%3E%3C%2Fsvg%3E">
 <script>(function(){try{var t=localStorage.getItem("actPractice.theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <style>
@@ -183,123 +183,158 @@ details.ctx summary{cursor:pointer;font-weight:600}
  .mode{grid-template-columns:1fr}
 }
 @media print{.topbar,.btn{display:none}}
+
+
+/* Doc Adams ACT Test Support — 8-test hub & paired-passage additions */
+.set-section{margin-top:28px}
+.set-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.set-head h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.set-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.set-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.set-badge.hard{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.comp-bar{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.comp-scores{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
+.comp-main{display:inline-flex;align-items:baseline;gap:8px}
+.comp-main .cv{font-size:22px;font-weight:700;color:var(--accent);line-height:1}
+.comp-main .cl{font-size:12px;color:var(--muted);font-weight:600}
+.comp-mini{color:var(--muted);font-size:12px}
+.comp-mini b{color:var(--text)}
+.subhead{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:18px 0 6px;padding-top:10px;border-top:1px solid var(--border)}
+.subhead:first-of-type{margin-top:6px;padding-top:0;border-top:none}
+.hub-foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="inner"><a class="brand" href="./index.html"><span class="logo">ACT</span> ACT Practice Test Hub</a><div class="spacer"></div><button type="button" class="btn small" id="themeBtn">☾ Dark</button></div></div>
+<div class="topbar"><div class="inner"><a class="brand" href="./index.html"><span class="logo">ACT</span> Doc Adams’ ACT Test Support</a><div class="spacer"></div><button type="button" class="btn small" id="themeBtn">☾ Dark</button></div></div>
 <main class="wrap">
-  <section class="hero">
-    <div class="tag accent">Enhanced ACT format · Free practice</div>
-    <h1 style="margin-top:10px">ACT Practice Test Hub</h1>
-    <p>Four full-length subject practice tests built like the ACT online test, each with the official number of questions and time limit. After every test, the Missed Questions Coach teaches you each question you got wrong, and you can retry them.</p>
+  <section class="hero" style="padding:26px 0 12px">
+    <h1 style="margin:0 0 8px;font-size:32px;letter-spacing:-.02em">Doc Adams’ ACT Test Support</h1>
+    <p style="margin:0;max-width:680px;color:var(--muted);font-size:15px;line-height:1.55">Eight full-length Enhanced ACT practice tests organized into two complete sets. Every test includes a live timer, online ACT tools, an estimated 1–36 score, and the Missed Questions Coach.</p>
   </section>
-  <section id="cards" class="grid4" aria-label="Practice tests"></section>
-  <section class="panel section" aria-labelledby="calcTitle">
-    <h2 id="calcTitle" style="font-size:24px">Composite Score Calculator</h2>
-    <p class="muted" style="margin-top:0">Scores fill in automatically from your latest saved results on each test. You can also type any score from 1 to 36.</p>
-    <label class="switch"><input type="checkbox" id="fourSubject"> Include Science (4-subject composite)</label>
-    <div class="calc-grid">
-      <div class="field"><label for="in-english">English</label><input id="in-english" type="number" min="1" max="36" step="1" inputmode="numeric" placeholder="1–36"><div class="src" id="src-english"></div></div>
-      <div class="field"><label for="in-math">Math</label><input id="in-math" type="number" min="1" max="36" step="1" inputmode="numeric" placeholder="1–36"><div class="src" id="src-math"></div></div>
-      <div class="field"><label for="in-reading">Reading</label><input id="in-reading" type="number" min="1" max="36" step="1" inputmode="numeric" placeholder="1–36"><div class="src" id="src-reading"></div></div>
-      <div class="field" id="scienceField"><label for="in-science">Science <span class="muted" style="font-weight:400">(optional)</span></label><input id="in-science" type="number" min="1" max="36" step="1" inputmode="numeric" placeholder="1–36"><div class="src" id="src-science"></div></div>
+
+  <section class="set-section" aria-labelledby="set1Title">
+    <div class="set-head">
+      <div>
+        <h2 id="set1Title">Practice Test 1 — Foundation Set</h2>
+        <div class="set-sub">Build familiarity with Enhanced ACT timing, pacing, and question formats.</div>
+      </div>
+      <span class="set-badge">Set 1 · 4 Tests</span>
     </div>
-    <div class="results-grid">
-      <div class="big hero-score" id="out-comp3"><div class="v">—</div><div class="l">Composite (English + Math + Reading) ÷ 3</div></div>
-      <div class="big dim" id="out-comp4"><div class="v">—</div><div class="l">Composite with Science (E + M + R + S) ÷ 4</div></div>
-      <div class="big" id="out-stem"><div class="v">—</div><div class="l">STEM score (Math + Science) ÷ 2</div></div>
-      <div class="big" id="out-ela"><div class="v">—</div><div class="l">English + Reading average ÷ 2</div></div>
+    <div id="cards-set1" class="grid4" aria-label="Practice Test 1 — Foundation Set"></div>
+    <div id="comp-set1" class="comp-bar" aria-live="polite"></div>
+  </section>
+
+  <section class="set-section" aria-labelledby="set2Title">
+    <div class="set-head">
+      <div>
+        <h2 id="set2Title">Practice Test 2 — Full ACT Difficulty</h2>
+        <div class="set-sub">Calibrated to official ACT rigor with upper-tier Math, paired Humanities passages, and multi-table Science.</div>
+      </div>
+      <span class="set-badge hard">Set 2 · Official Rigor</span>
     </div>
-    <p class="tiny" style="margin-top:12px">Averages are rounded to the nearest whole number. On the Enhanced ACT, the Composite score is the average of English, Math, and Reading; Science is optional.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" id="reloadScores">Reload saved scores</button><button type="button" class="btn small danger" id="clearScores">Clear saved scores</button></div>
+    <div id="cards-set2" class="grid4" aria-label="Practice Test 2 — Full ACT Difficulty"></div>
+    <div id="comp-set2" class="comp-bar" aria-live="polite"></div>
   </section>
-  <section class="panel section">
-    <h2 style="font-size:22px">Enhanced ACT format at a glance</h2>
-    <div class="tblwrap"><table class="data" style="width:100%"><thead><tr><th>Section</th><th>Questions</th><th>Time</th><th>Pacing</th><th>In Composite?</th></tr></thead><tbody>
-      <tr><td><a href="./english.html">English</a></td><td>50</td><td>35 min</td><td>~42 sec / question</td><td>Yes</td></tr>
-      <tr><td><a href="./math.html">Math</a></td><td>45</td><td>50 min</td><td>~67 sec / question</td><td>Yes</td></tr>
-      <tr><td><a href="./reading.html">Reading</a></td><td>36</td><td>40 min</td><td>~67 sec / question</td><td>Yes</td></tr>
-      <tr><td><a href="./science.html">Science</a></td><td>40</td><td>40 min</td><td>~60 sec / question</td><td>Optional</td></tr>
-    </tbody></table></div>
-  </section>
+
+  <footer class="hub-foot">
+    <div>Enhanced ACT Composite = average of English, Math, and Reading (rounded to the nearest whole number). Science is optional. Scores are saved privately in your browser.</div>
+    <button type="button" class="btn small" id="clearAllScores">Clear saved scores</button>
+  </footer>
 </main>
-<footer><div class="wrap">Unofficial practice material. Not affiliated with or endorsed by ACT, Inc. ACT® is a registered trademark of ACT, Inc. Scores shown are estimates. Your scores are stored only in this browser.</div></footer>
-<script>
-(function(){
+<script>(function(){
 "use strict";
-var SUBS = [
-  { key:"english", name:"English", file:"./english.html", n:50, min:35, color:"#d6455d", desc:"6 passages · grammar, usage, organization, and style" },
-  { key:"math", name:"Math", file:"./math.html", n:45, min:50, color:"#2457d6", desc:"Pre-algebra through trigonometry · calculator allowed" },
-  { key:"reading", name:"Reading", file:"./reading.html", n:36, min:40, color:"#16803c", desc:"4 passages · literary, social science, humanities, natural science" },
-  { key:"science", name:"Science", file:"./science.html", n:40, min:40, color:"#b26a00", desc:"6 passages · data representation, research summaries, conflicting viewpoints" }
-];
 function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); var b = document.getElementById("themeBtn"); if (b) b.textContent = t === "dark" ? "☀ Light" : "☾ Dark"; }
 function initTheme(){ var t = null; try { t = localStorage.getItem("actPractice.theme"); } catch(e){} if (t !== "dark" && t !== "light") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; applyTheme(t); }
-function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return ""; } }
-function pace(n, min){ var s = Math.round(min * 60 / n); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0") + " per question"; }
-function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-
-var cards = document.getElementById("cards");
-var html = "";
-SUBS.forEach(function(s){
-  var last = lsGet("actPractice.score." + s.key);
-  var prog = lsGet("actPractice.progress." + s.key);
-  html += '<article class="panel card" style="--c:' + s.color + '"><div class="tiny" style="text-transform:uppercase;letter-spacing:.08em">Enhanced ACT' + (s.key === "science" ? " · optional section" : "") + '</div><h2>' + s.name + '</h2><div class="small muted">' + esc(s.desc) + '</div>';
-  html += '<div class="stats"><div class="stat"><b>' + s.n + '</b><span>questions</span></div><div class="stat"><b>' + s.min + ' min</b><span>time limit</span></div><div class="stat" style="grid-column:span 2"><b>' + pace(s.n, s.min) + '</b><span>target pacing</span></div></div>';
-  if (last && typeof last.scale === "number") html += '<div class="score-pill">Latest score: <b>' + last.scale + '</b> / 36 <span class="muted small">· ' + last.raw + '/' + last.total + ' correct · ' + esc(fmtDate(last.finishedAt)) + '</span></div>';
-  else html += '<div class="score-pill muted">No score yet — take the test to save one.</div>';
-  if (prog && Array.isArray(prog.ans)) html += '<div class="tiny">Unfinished attempt saved: ' + prog.ans.filter(function(a){ return a !== null; }).length + ' of ' + s.n + ' answered.</div>';
-  html += '<a class="btn primary" href="' + s.file + '">' + (prog && Array.isArray(prog.ans) ? "Continue " : last ? "Retake " : "Start ") + s.name + ' Test →</a></article>';
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  try { localStorage.setItem("actPractice.theme", t); } catch(e){}
+  applyTheme(t);
 });
-cards.innerHTML = html;
 
-/* composite calculator */
-var inputs = {}; var touched = {};
-["english","math","reading","science"].forEach(function(k){ inputs[k] = document.getElementById("in-" + k); });
-var four = document.getElementById("fourSubject");
-function fill(){
-  SUBS.forEach(function(s){
-    var last = lsGet("actPractice.score." + s.key), src = document.getElementById("src-" + s.key);
-    if (!touched[s.key]) {
-      if (last && typeof last.scale === "number") { inputs[s.key].value = last.scale; src.textContent = "From your latest " + s.name + " test (" + fmtDate(last.finishedAt) + ")"; }
-      else { src.textContent = "No saved score — enter one by hand."; }
+var SETS = [
+  {
+    id: "set1", label: "Practice Test 1",
+    tests: [
+      { key: "english", name: "English", file: "./english.html", meta: "50 Qs · 35 min" },
+      { key: "math",    name: "Math",    file: "./math.html",    meta: "45 Qs · 50 min" },
+      { key: "reading", name: "Reading", file: "./reading.html", meta: "36 Qs · 40 min" },
+      { key: "science", name: "Science", file: "./science.html", meta: "40 Qs · 40 min", opt: true }
+    ]
+  },
+  {
+    id: "set2", label: "Practice Test 2",
+    tests: [
+      { key: "english2", name: "English", file: "./english-2.html", meta: "50 Qs · 35 min" },
+      { key: "math2",    name: "Math",    file: "./math-2.html",    meta: "45 Qs · 50 min" },
+      { key: "reading2", name: "Reading", file: "./reading-2.html", meta: "36 Qs · 40 min" },
+      { key: "science2", name: "Science", file: "./science-2.html", meta: "40 Qs · 40 min", opt: true }
+    ]
+  }
+];
+
+function renderSet(set){
+  var box = document.getElementById("cards-" + set.id);
+  var comp = document.getElementById("comp-" + set.id);
+  var scores = {};
+  box.innerHTML = set.tests.map(function(t){
+    var sc = lsGet("actPractice.score." + t.key);
+    var pr = lsGet("actPractice.progress." + t.key);
+    if (sc && typeof sc.scale === "number") scores[t.name.toLowerCase()] = sc.scale;
+    var status = "";
+    if (sc && typeof sc.scale === "number") {
+      status = '<div class="small" style="margin-top:8px"><span class="tag ok">Score: ' + sc.scale + ' / 36</span> <span class="muted">(' + sc.raw + '/' + sc.total + ')</span></div>';
+    } else if (pr && Array.isArray(pr.ans)) {
+      var ans = pr.ans.filter(function(a){ return a !== null; }).length;
+      status = '<div class="small" style="margin-top:8px"><span class="tag accent">In progress · ' + ans + ' answered</span></div>';
+    } else {
+      status = '<div class="small muted" style="margin-top:8px">Not started</div>';
     }
+    var btnLabel = pr ? "Resume Test" : (sc ? "Retake Test" : "Start Test");
+    return '<article class="panel card" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">' +
+      '<div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h3 style="margin:0;font-size:18px">' + esc(t.name) + '</h3>' + (t.opt ? '<span class="tiny">Optional</span>' : '') + '</div>' +
+      '<div class="small muted" style="margin-top:4px">' + esc(t.meta) + '</div>' + status + '</div>' +
+      '<a class="btn primary" style="text-align:center;justify-content:center" href="' + t.file + '">' + btnLabel + ' →</a>' +
+      '</article>';
+  }).join("");
+
+  var e = scores.english, m = scores.math, r = scores.reading, s = scores.science;
+  var comp3 = (e && m && r) ? Math.round((e + m + r) / 3) : null;
+  var comp4 = (e && m && r && s) ? Math.round((e + m + r + s) / 4) : null;
+  var parts = [
+    "English: <b>" + (e || "—") + "</b>",
+    "Math: <b>" + (m || "—") + "</b>",
+    "Reading: <b>" + (r || "—") + "</b>",
+    "Science: <b>" + (s || "—") + "</b>"
+  ].join(" · ");
+
+  comp.innerHTML =
+    '<div class="comp-scores">' +
+      '<div class="comp-main"><span class="cl">' + esc(set.label) + ' Composite</span><span class="cv">' + (comp3 !== null ? comp3 : "—") + '</span><span class="tiny">/ 36</span></div>' +
+      (comp4 !== null ? '<div class="comp-mini">With Science: <b>' + comp4 + '</b></div>' : '') +
+    '</div>' +
+    '<div class="comp-mini">' + parts + '</div>';
+}
+
+function renderAll(){ SETS.forEach(renderSet); }
+
+document.getElementById("clearAllScores").addEventListener("click", function(){
+  if (!confirm("Clear all saved scores and in-progress attempts for all 8 tests?")) return;
+  SETS.forEach(function(set){
+    set.tests.forEach(function(t){
+      lsDel("actPractice.score." + t.key);
+      lsDel("actPractice.progress." + t.key);
+      lsDel("actPractice.learned." + t.key);
+    });
   });
-  compute();
-}
-function val(k){ var v = inputs[k].value.trim(); if (v === "") return null; var n = Number(v); if (!isFinite(n)) return null; return Math.min(36, Math.max(1, n)); }
-function rnd(x){ return Math.round(x + 1e-9); }
-function setOut(id, v, note){ var el = document.getElementById(id); el.querySelector(".v").textContent = v === null ? "—" : v; if (note) el.querySelector(".l").textContent = note; }
-function compute(){
-  var e = val("english"), m = val("math"), r = val("reading"), s = val("science");
-  var useFour = four.checked;
-  document.getElementById("scienceField").style.opacity = useFour || s !== null ? "1" : ".8";
-  setOut("out-comp3", e !== null && m !== null && r !== null ? rnd((e + m + r) / 3) : null);
-  var c4 = document.getElementById("out-comp4");
-  setOut("out-comp4", e !== null && m !== null && r !== null && s !== null ? rnd((e + m + r + s) / 4) : null);
-  c4.classList.toggle("dim", !useFour);
-  c4.classList.toggle("hero-score", useFour);
-  document.getElementById("out-comp3").classList.toggle("hero-score", !useFour);
-  document.getElementById("out-comp3").classList.toggle("dim", useFour);
-  setOut("out-stem", m !== null && s !== null ? rnd((m + s) / 2) : null);
-  setOut("out-ela", e !== null && r !== null ? rnd((e + r) / 2) : null);
-}
-Object.keys(inputs).forEach(function(k){ inputs[k].addEventListener("input", function(){ touched[k] = true; document.getElementById("src-" + k).textContent = "Entered by hand"; compute(); }); });
-four.addEventListener("change", function(){ try { localStorage.setItem("actPractice.fourSubject", four.checked ? "1" : "0"); } catch(e){} compute(); });
-try { four.checked = localStorage.getItem("actPractice.fourSubject") === "1"; } catch(e){}
-document.getElementById("reloadScores").addEventListener("click", function(){ touched = {}; SUBS.forEach(function(s){ inputs[s.key].value = ""; }); fill(); });
-document.getElementById("clearScores").addEventListener("click", function(){
-  if (!confirm("Clear all saved ACT practice scores and unfinished attempts from this browser?")) return;
-  try { Object.keys(localStorage).filter(function(k){ return k.indexOf("actPractice.") === 0 && k !== "actPractice.theme"; }).forEach(function(k){ localStorage.removeItem(k); }); } catch(e){}
-  location.reload();
+  renderAll();
 });
-window.addEventListener("pageshow", function(){ fill(); });
-window.addEventListener("storage", function(){ fill(); });
-document.getElementById("themeBtn").addEventListener("click", function(){ var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; try { localStorage.setItem("actPractice.theme", t); } catch(e){} applyTheme(t); });
+
 initTheme();
-fill();
-})();
-</script>
+renderAll();
+window.__ACT_HUB__ = { renderAll: renderAll };
+})();</script>
 </body>
 </html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free unofficial ACT English Practice Test 2 on Doc Adams’ ACT Test Support with timer, score estimate, and Missed Questions Coach.">
+<title>ACT English Practice Test 2 — Doc Adams’ ACT Test Support</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232457d6%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EACT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>(function(){try{var t=localStorage.getItem("actPractice.theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>
+:root{--bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--text:#172033;--muted:#5b667a;--faint:#8a94a6;--border:#d9dfeb;--border2:#b9c3d6;--accent:#2457d6;--accent2:#1b45ad;--accent-soft:#e6edff;--accent-ink:#ffffff;--ok:#16803c;--ok-soft:#e3f6ea;--bad:#c62828;--bad-soft:#fdeaea;--warn:#b26a00;--warn-soft:#fff3d6;--hl:#fff1a8;--shadow:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.06);--s1:#2457d6;--s2:#e07b1a;--s3:#16803c;--radius:14px;color-scheme:light}
+[data-theme=dark]{--bg:#0f1420;--panel:#171e2e;--panel2:#1f283b;--text:#e7ebf3;--muted:#a3adc0;--faint:#7d8799;--border:#2c3750;--border2:#3d4a68;--accent:#6d95ff;--accent2:#8aabff;--accent-soft:#1f2d52;--accent-ink:#0b1020;--ok:#4cc97a;--ok-soft:#14331f;--bad:#ff7b7b;--bad-soft:#3a1a1d;--warn:#f0b24a;--warn-soft:#3a2c10;--hl:#5a4b12;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);--s1:#6d95ff;--s2:#f0a04b;--s3:#4cc97a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border)}
+.topbar .inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 20px;max-width:1400px;margin:0 auto}
+.brand{font-weight:700;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border2);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;text-decoration:none;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--panel2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent2)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--muted)}
+.tag.accent{background:var(--accent-soft);color:var(--accent)}
+/* hub */
+.hero{padding:48px 0 20px}
+.hero h1{font-size:40px;letter-spacing:-.02em}
+.hero p{font-size:18px;color:var(--muted);max-width:720px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:20px 0 36px}
+.card{padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c,var(--accent))}
+.card h2{font-size:22px;margin:4px 0 0}
+.card .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.stat{background:var(--panel2);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--muted)}
+.score-pill{border:1px dashed var(--border2);border-radius:10px;padding:8px 10px;font-size:14px}
+.score-pill b{font-size:20px;color:var(--accent)}
+.card .btn{margin-top:auto}
+.section{padding:24px;margin-bottom:28px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:14px 0}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.field input{width:100%;padding:9px 10px;border:1px solid var(--border2);border-radius:10px;background:var(--bg);font-size:18px;font-weight:600}
+.field .src{font-size:12px;color:var(--muted);margin-top:3px;min-height:16px}
+.switch{display:flex;align-items:center;gap:10px;margin:6px 0 4px;font-weight:600}
+.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.big{padding:16px;border-radius:12px;background:var(--panel2);text-align:center}
+.big .v{font-size:38px;font-weight:800;line-height:1.1;color:var(--accent)}
+.big .l{font-size:13px;color:var(--muted);margin-top:4px}
+.big.hero-score{background:var(--accent);color:var(--accent-ink)}
+.big.hero-score .v,.big.hero-score .l{color:var(--accent-ink)}
+.big.dim{opacity:.55}
+footer{color:var(--muted);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--border);margin-top:20px}
+/* start */
+.start{max-width:820px;margin:0 auto;padding:36px 20px}
+.start h1{font-size:34px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.mode button{text-align:left;padding:14px;border-radius:12px;border:2px solid var(--border);background:var(--panel)}
+.mode button.on{border-color:var(--accent);background:var(--accent-soft)}
+.mode b{display:block;font-size:16px}
+.mode span{font-size:13px;color:var(--muted)}
+ul.clean{padding-left:20px;margin:6px 0;line-height:1.7}
+/* test layout */
+.testbar .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:64px;text-align:center;padding:4px 10px;border-radius:8px;background:var(--panel2)}
+.testbar .timer.low{background:var(--warn-soft);color:var(--warn)}
+.layout{display:grid;gap:16px;padding:16px 20px 90px;max-width:1500px;margin:0 auto}
+.layout.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.layout.tools{grid-template-columns:minmax(0,1fr) 280px}
+.layout.tools.notools{grid-template-columns:minmax(0,1fr)}
+.pane{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;min-width:0}
+.scrollpane{max-height:calc(100vh - 150px);overflow:auto}
+.passage{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.7}
+.passage h2{font-family:inherit;font-size:21px}
+.passage p{margin:0 0 12px}
+.seg{text-decoration:underline;text-underline-offset:3px;padding:0 2px;border-radius:3px;cursor:pointer}
+.seg sup{font-size:11px;color:var(--accent);margin-right:2px;text-decoration:none;font-family:-apple-system,sans-serif;font-weight:700}
+.seg.active{background:var(--accent-soft);font-weight:600;outline:2px solid var(--accent)}
+.seg.key{background:var(--ok-soft)}
+.pnum{font-family:-apple-system,sans-serif;font-size:11px;color:var(--faint);margin-right:6px;vertical-align:super}
+.para{padding:2px 4px;border-radius:6px}
+.para.hl{background:var(--hl)}
+.hlmode .para{cursor:pointer}
+.hlmode .para:hover{outline:1px dashed var(--border2)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:8px;background:var(--text);color:var(--bg);font-weight:800}
+.prompt{font-size:17px;margin:8px 0 14px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;align-items:stretch;gap:6px}
+.choice button.pick{flex:1;display:flex;align-items:flex-start;gap:10px;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--border);background:var(--panel);font-size:16px}
+.choice button.pick:hover{border-color:var(--border2);background:var(--panel2)}
+.choice.sel button.pick{border-color:var(--accent);background:var(--accent-soft)}
+.choice.out button.pick{opacity:.5}
+.choice.out .ctext{text-decoration:line-through}
+.letter{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);font-weight:700;font-size:14px}
+.choice.sel .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.elim{flex:none;width:40px;border-radius:10px;border:1px solid var(--border);background:var(--panel);font-weight:700;font-size:13px;color:var(--muted);text-decoration:line-through}
+.elim.on{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.choice.ok button.pick{border-color:var(--ok);background:var(--ok-soft)}
+.choice.bad button.pick{border-color:var(--bad);background:var(--bad-soft)}
+.navrow{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.navigator{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.navigator button{position:relative;height:38px;border-radius:8px;border:1px solid var(--border2);background:var(--panel);font-weight:600;font-size:14px}
+.navigator button.answered{background:var(--accent-soft);border-color:var(--accent)}
+.navigator button.cur{outline:3px solid var(--accent);outline-offset:1px}
+.navigator button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.navigator button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.navigator button .flag{position:absolute;top:-6px;right:-4px;font-size:12px}
+.navpanel{margin:0 20px 12px;padding:16px;max-width:1460px}
+@media(min-width:1500px){.navpanel{margin-left:auto;margin-right:auto}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border2);vertical-align:-2px;margin-right:4px}
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.overlay .panel{padding:30px;max-width:460px;text-align:center}
+.dialog-bg{position:fixed;inset:0;background:rgba(10,15,30,.5);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--panel);border-radius:var(--radius);padding:22px;max-width:480px;width:100%;box-shadow:var(--shadow)}
+.mobiletabs{display:none;gap:6px;padding:10px 20px 0}
+.tools-col{display:flex;flex-direction:column;gap:12px}
+.calc .disp{width:100%;padding:8px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);font-family:ui-monospace,Menlo,Consolas,monospace}
+.calc .out{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:24px;padding:4px 2px}
+.calc .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.calc .keys button{padding:7px 0;border-radius:7px;border:1px solid var(--border);background:var(--panel2);font-size:13px}
+.pad textarea{width:100%;border:1px solid var(--border2);border-radius:8px;background:var(--bg);padding:8px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace}
+table.data{border-collapse:collapse;margin:6px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px}
+table.data th,table.data td{border:1px solid var(--border2);padding:5px 12px;text-align:center}
+table.data th{background:var(--panel2)}
+.tblwrap{overflow-x:auto}
+.cap{font-weight:600;font-size:14px;margin:0 0 4px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.figbox{margin:8px 0}
+.viewpoint{border-left:3px solid var(--border2);padding-left:12px;margin-bottom:12px}
+.viewpoint b{display:block;margin-bottom:3px}
+/* results */
+.results{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:18px 0}
+.tabs button{border:none;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+.bar .track{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.explain{padding:18px}
+.ex-block{border-radius:10px;padding:12px 14px;margin-top:10px}
+.ex-block h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.ex-rule{background:var(--accent-soft)}
+.ex-why{background:var(--ok-soft)}
+.ex-trap{background:var(--warn-soft)}
+.ex-walk{background:var(--panel2)}
+.traps{list-style:none;padding:0;margin:6px 0 0}
+.traps li{padding:6px 8px;border-radius:8px;margin-bottom:4px;border:1px solid transparent}
+.traps li.yours{border-color:var(--bad);background:var(--bad-soft)}
+.traps li.right{border-color:var(--ok)}
+.ansline{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.ansline span{padding:4px 10px;border-radius:8px;font-size:14px;font-weight:600}
+.a-ok{background:var(--ok-soft);color:var(--ok)}
+.a-bad{background:var(--bad-soft);color:var(--bad)}
+details.ctx{margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+details.ctx summary{cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:900px){
+ .layout.split{grid-template-columns:minmax(0,1fr)}
+ .layout.tools{grid-template-columns:minmax(0,1fr)}
+ .scrollpane{max-height:none}
+ .mobiletabs{display:flex}
+ .hide-m{display:none!important}
+ .hero h1{font-size:32px}
+ .mode{grid-template-columns:1fr}
+}
+@media print{.topbar,.btn{display:none}}
+
+
+/* Doc Adams ACT Test Support — 8-test hub & paired-passage additions */
+.set-section{margin-top:28px}
+.set-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.set-head h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.set-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.set-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.set-badge.hard{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.comp-bar{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.comp-scores{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
+.comp-main{display:inline-flex;align-items:baseline;gap:8px}
+.comp-main .cv{font-size:22px;font-weight:700;color:var(--accent);line-height:1}
+.comp-main .cl{font-size:12px;color:var(--muted);font-weight:600}
+.comp-mini{color:var(--muted);font-size:12px}
+.comp-mini b{color:var(--text)}
+.subhead{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:18px 0 6px;padding-top:10px;border-top:1px solid var(--border)}
+.subhead:first-of-type{margin-top:6px;padding-top:0;border-top:none}
+.hub-foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.ACT_CFG = {"subject":"english","storageKey":"english2","setLabel":"Practice Test 2 · Full ACT Difficulty","title":"ACT English Practice Test 2","short":"English · Test 2","minutes":35,"count":50,"scale":[1,2,3,4,5,6,7,8,9,9,10,10,11,12,13,13,14,15,15,16,17,17,18,19,20,20,21,22,22,23,24,24,25,25,26,27,27,28,28,29,30,31,31,32,33,34,34,35,35,36,36],"categories":["Conventions of Standard English","Production of Writing","Knowledge of Language"],"blurb":"50 full-difficulty ACT English questions across 5 authentic passages in 35 minutes, testing subtle punctuation, clause boundaries, subject-verb agreement, conciseness, transitions, and rhetorical organization.","about":["50 multiple-choice questions (A–D), 5 passages (10 questions each), 35 minutes.","Reporting categories: Conventions of Standard English, Production of Writing, Knowledge of Language.","Calibrated to official ACT rigor · Target pacing: ~42 seconds per question."],"tools":["Split screen: passage on the left, questions on the right, with the active underlined portion highlighted.","Answer eliminator, flag for review, and question navigator.","Timer with pause, hide, and automatic submit; or choose untimed mode.","Progress is saved in this browser separately from Practice Test 1."]};
+window.ACT_DATA = {"passages":[{"id":1,"title":"The Cartographer of the Abyss","paragraphs":["In 1952, geologist Marie Tharp sat at a drafting table in a windowless basement at Columbia University, translating thousands of sonar soundings from the North Atlantic into six parallel elevation profiles. Because women were barred from research vessels at the {{1:time; Tharp}} had never seen the ocean floor she was mapping; instead, she relied on strips of paper rolled off fathometers by her colleague Bruce Heezen. Across all six profiles, a V-shaped notch appeared in the exact same position along the crest of the Mid-Atlantic Ridge, {{2:which led her to suspect}} that the seabed was literally splitting apart.","Heezen initially dismissed her interpretation as \"girl talk,\" insisting that the notch was merely an artifact of {{3:imprecise instruments and plotting errors that were inaccurate}}. At the time, the prevailing consensus among North American {{4:geologists—many of whom had built entire careers on the theory of fixed continents—were}} that the ocean basins were ancient, static plains. Yet as Tharp plotted additional transects and aligned them with the epicenters of submarine {{5:earthquakes; a}} continuous forty-thousand-mile seam emerged, winding around the globe like the stitching on a baseball.","[1] In 1957, Tharp and Heezen published their first physiographic diagram of the North Atlantic, rendered in shaded relief because Cold War naval regulations prohibited releasing raw bathymetric contours. [2] The map did more than reveal a hidden mountain range. [3] {{6:Nevertheless,}} it supplied the visual proof that finally tipped the scientific community toward plate tectonics. [4] When Jacques Cousteau later lowered underwater cameras into the rift valley to disprove Tharp's drawing, his footage instead confirmed {{7:it's}} sheer, jagged walls.","For decades, textbooks credited Heezen alone with the discovery, relegating {{8:Tharp, the cartographer who actually drew the rift}} to footnotes. Only late in her life did institutions formally recognize that a woman {{9:working exclusively with pen, ink, and second-hand data}} had redrawn humanity's understanding of the planet. {{10:Today, the Library of Congress houses Tharp's original manuscripts alongside the first maps of the New World.}}"]},{"id":2,"title":"Listening to Concrete: The Acoustics of Concert Halls","paragraphs":["When New York's Philharmonic Hall opened in 1962, critics praised its sleek mid-century exterior, yet musicians on stage could barely hear one {{11:another, the}} cellos sounded thin and the brass seemed weirdly detached from the strings. Acoustic engineers had calculated the hall's reverberation time—the interval required for sound to decay by sixty decibels—with meticulous {{12:precision, however,}} they had overlooked a subtler variable known as early lateral reflection.","Sound waves leaving a violin do not travel solely in a straight line to a listener's {{13:ears, they}} bounce off walls, balconies, and ceilings, arriving milliseconds apart. In older European \"shoebox\" halls such as Vienna's Musikverein, narrow parallel walls send crisp side reflections to the audience within eighty milliseconds of the direct sound, creating a sensation acousticians call envelopment. By contrast, Philharmonic Hall's fan-shaped auditorium {{14:flared outward from the stage, which directed}} those early waves toward the rear wall instead of back toward the seats.","Attempting to rescue the room, engineers suspended 136 fiberglass \"clouds\" from the ceiling, {{15:hoped the panels would reflect}} low-frequency notes downward. Unfortunately, the panels were too small to catch long bass wavelengths, which simply bent around them and disappeared into the attic space above. {{16:Furthermore, fiberglass is also commonly used to insulate residential attics and commercial ducts.}} Over the next decade, the hall underwent four costly renovations before its interior was completely gutted and rebuilt in 1976.","Modern acousticians avoid such expensive guesswork by testing one-to-ten scale models before a single foundation is poured. Inside a miniature wooden replica filled with nitrogen gas—{{17:whose dry density mimics}} air at higher frequencies—researchers fire tiny ultrasonic sparks and record the echoes with pinhead microphones. {{18:Neither the elegance of an architect's facade nor the seating capacity of a grand lobby matter}} if the room starves an orchestra of warmth. When a hall's geometry {{19:harmonizes}} with the physics of sound, the building itself ceases to be a passive container and becomes the ensemble's largest instrument."]},{"id":3,"title":"The Forgotten Seed Vaults of the High Andes","paragraphs":["High in the Peruvian Andes, above twelve thousand feet where frost can strike in any month, farmers cultivate more than three thousand distinct varieties of potato. Unlike the uniform russets grown on industrial monoculture farms, these native tubers range from deep violet to marbled {{21:gold; each}} adapted to a narrow band of altitude, soil acidity, and rainfall. For centuries, Quechua communities have maintained this living archive through *ayni*—a system of reciprocal exchange in which families trade seed tubers across valleys to guard against localized blight.","In the late twentieth century, however, shifting market demands and erratic mountain weather began eroding this genetic {{22:wealth, as younger farmers abandoned}} low-yielding heritage strains for commercial hybrids. Recognizing that a single warm season could wipe out varieties honed over millennia, six indigenous communities near Pisac established the Parque de la Papa, or Potato Park, in 2000. Rather than locking seeds away in a distant {{23:freezer—a method}} that halts evolution, the park keeps more than thirteen hundred cultivars actively growing in terraced plots.","[1] Scientists from the International Potato Center in Lima initially approached the park as outside advisers, offering laboratory tissue-culture techniques to eliminate viral diseases from older stock. [2] Soon, though, the collaboration became genuinely two-way. [3] Local agronomists demonstrated that planting four or five varieties in a single furrow {{24:slow}} the spread of late blight far more effectively than chemical fungicides alone. [4] {{25:In 2015, the park's farmers sent duplicate samples of 750 native varieties to the Svalbard Global Seed Vault in Norway, ensuring a backup should climate disruption overwhelm the Andes.}}","Climate models predict that rising temperatures will push optimal potato-growing zones upward by nearly a thousand feet over the next {{26:fifty years, consequently,}} farmers are already testing drought-tolerant strains on slopes once reserved solely for grazing llamas. {{27:Having been domesticated in these very highlands eight thousand years ago, the potato's future}} may depend less on synthetic fertilizers than on the patient stewardship of the people who never stopped listening to the mountain. {{28:What began as a regional effort to protect local foodways now serves as a global blueprint for agricultural resilience,}} reminding researchers that biodiversity survives best where culture and ecology remain intertwined."]},{"id":4,"title":"When Clocks Refused to Agree: Railway Time in Nineteenth-Century Britain","paragraphs":["Before the 1840s, no single clock governed Great Britain. Every town set its church tower to local solar noon—the moment the sun crossed {{31:it's}} meridian—meaning that Bristol ran ten minutes behind London and Exeter lagged fourteen minutes behind. For stagecoaches lumbering along muddy turnpikes at eight miles an hour, such discrepancies were {{32:trivial; even quaint,}} rarely inconveniencing travelers.","Steam locomotives shattered that patchwork overnight. When the Great Western Railway opened its line from London to Bristol in 1841, a passenger boarding at Paddington Station could arrive in Bath before the station clock there said the train had {{33:left, a paradox that baffled ticket clerks and endangered single-track schedules}}. Collisions loomed whenever an express driver calculated a passing window using London time while a switchman down the line consulted a local sundial. {{34:However,}} the railway companies faced an urgent operational imperative: either synchronize the clocks or accept catastrophic accidents.","In November 1840, the Great Western ordered all its stations to adopt Greenwich Mean Time, calling the standard \"railway time.\" {{35:Other companies soon followed suit, and by 1847 the Railway Clearing House had recommended that every line in Britain adopt Greenwich time.}} Yet municipal councils resisted furiously. For nearly a decade, the clock on Bristol's Corn Exchange displayed two minute {{36:hands; one}} black for local solar time and one red for the railway. {{37:Clergy and civic leaders argued that abandoning local noon was both unnatural and an affront to regional autonomy.}}","[1] Telegraph wires strung alongside the rails finally settled the debate by transmitting Greenwich time signals instantaneously from the Royal Observatory to stations nationwide. [2] In 1880, Parliament codified Greenwich Mean Time as the legal standard for the entire island. [3] Four years later, delegates from twenty-five nations met in Washington, D.C., and {{38:were dividing}} the globe into twenty-four time zones anchored at Greenwich. [4] What began as a logistical fix for British train timetables {{39:had quietly reshaped}} how the entire modern world measures a day."]},{"id":5,"title":"Restoring the Oyster Reefs of New York Harbor","paragraphs":["When Henry Hudson sailed into New York Harbor in 1609, he navigated over roughly 350 square miles of oyster reefs—living underwater ridges so vast that they filtered the entire estuary's water volume every few days. Over the next three centuries, however, relentless {{41:harvesting, industrial dredging, and raw sewage}} reduced those reefs to ecological ghosts. By 1927, the harbor's last commercial oyster beds had closed permanently, leaving behind a murky basin vulnerable to storm surges.","In 2014, marine educators and harbor advocates launched the Billion Oyster Project, an ambitious effort to reseed the estuary with one billion live oysters by 2035. Rather than relying solely on professional {{42:biologists; the}} initiative enlists thousands of New York City public school students to monitor water chemistry, measure shell growth, and assemble wire-mesh reef cages. Equally ingenious is the project's shell-recycling {{43:program, which collect}} discarded oyster shells from more than seventy Manhattan and Brooklyn restaurants, cures them outdoors for a year, and uses them as the calcareous foundation onto which larval oysters naturally latch.","A single adult oyster can filter up to fifty gallons of water a day, removing excess nitrogen and suspended algae while {{44:it is secreting}} calcium carbonate that cements neighboring shells into a wave-dampening breakwater. {{45:Even though these restored harbor oysters are not safe to eat because of lingering industrial contaminants,}} their ecological value is immense. During coastal storms, three-dimensional reefs absorb wave energy before it reaches low-lying neighborhoods, {{46:providing a living buffer that concrete seawalls—which erode and cannot self-repair—cannot match}}.","Skeptics note that climate-driven ocean warming and periodic sewage overflows during heavy rainstorms still threaten young {{47:spat, the microscopic larvae}} that must settle before winter freezes arrive. Project leaders concede that New York Harbor will never return to its seventeenth-century {{48:state; yet}} they point out that more than one hundred million oysters already cling to restored reefs off Governors Island and Jamaica Bay. {{49:For a metropolis long accused of turning its back on its own waterfront, the quiet return of the oyster signals a broader reckoning: urban infrastructure need not always be poured from gray concrete.}}"]}],"questions":[{"id":1,"passageId":1,"category":"Conventions of Standard English","underlinedText":"time; Tharp","prompt":"Which choice best completes the sentence according to Standard English conventions?","choices":["NO CHANGE","time. Tharp","time, Tharp","time Tharp"],"correct":2,"teach":{"rule":"An introductory dependent clause ('Because women were barred...') must be followed by a comma, not a semicolon or period.","whyCorrect":"A comma correctly separates the opening dependent clause from the main independent clause ('Tharp had never seen...').","traps":["A semicolon cannot join a dependent clause to an independent clause.","A period turns the introductory 'Because' clause into a sentence fragment.","Correct answer","Omitting the comma causes a misreading between 'time' and 'Tharp'."],"walkthrough":"Check whether the first part can stand alone: 'Because women were barred from research vessels at the time' is dependent, so only a comma works."}},{"id":2,"passageId":1,"category":"Knowledge of Language","underlinedText":"which led her to suspect","prompt":"Which choice is clearest and most precise, avoiding a vague pronoun reference?","choices":["NO CHANGE","a pattern that led her to suspect","leading to her suspicion about it","and this led her to suspect"],"correct":1,"teach":{"rule":"Replace a broad, ambiguous 'which' or 'this' with a summary noun ('a pattern') that clearly names the entire preceding idea.","whyCorrect":"'a pattern that led her to suspect' uses a concise appositive noun to refer unambiguously to the recurring V-shaped notch across all six profiles.","traps":["'which' ambiguously appears to modify 'the Mid-Atlantic Ridge' rather than the recurring notch.","Correct answer","'about it' introduces a second vague pronoun and is wordy.","'and this' still uses a vague pronoun ('this') without a clear noun antecedent."],"walkthrough":"Ask what 'which' refers to: not the Ridge itself, but the repeated appearance of the notch. A summary noun ('a pattern') fixes the ambiguity cleanly."}},{"id":3,"passageId":1,"category":"Knowledge of Language","underlinedText":"imprecise instruments and plotting errors that were inaccurate","prompt":"Which choice is most concise without losing essential meaning?","choices":["NO CHANGE","imprecise instruments and inaccurate plotting errors","imprecise instruments and plotting errors","instruments lacking precision and errors in plotting"],"correct":2,"teach":{"rule":"Eliminate redundancy: 'errors' already means mistakes or inaccuracies, so 'inaccurate' is redundant.","whyCorrect":"'imprecise instruments and plotting errors' states both causes cleanly without repeating the idea of error.","traps":["'errors that were inaccurate' is redundant and wordy.","'inaccurate plotting errors' is still redundant because all errors are inaccurate.","Correct answer","Wordier than necessary without adding new information."],"walkthrough":"Notice that 'errors' implies inaccuracy. Cut 'that were inaccurate' to make the phrase tight and parallel."}},{"id":4,"passageId":1,"category":"Conventions of Standard English","underlinedText":"geologists—many of whom had built entire careers on the theory of fixed continents—were","prompt":"Which choice ensures correct subject-verb agreement?","choices":["NO CHANGE","geologists, many of whom had built entire careers on the theory of fixed continents—was","geologists—many of whom had built entire careers on the theory of fixed continents—was","geologists—many of whom had built entire careers on the theory of fixed continents, were"],"correct":2,"teach":{"rule":"Find the true subject before prepositional phrases and parenthetical interruptions, and match paired dashes.","whyCorrect":"The subject is the singular noun 'consensus' ('the prevailing consensus... was'), and the parenthetical clause is properly enclosed by two em-dashes.","traps":["'were' wrongly agrees with the plural object 'geologists' instead of singular 'consensus'.","Mismatches a comma at the start with a dash at the end of the parenthetical.","Correct answer","Mismatches a dash with a comma AND uses the wrong plural verb 'were'."],"walkthrough":"Cross out the prepositional phrase ('among North American geologists') and the dashed aside: 'the prevailing consensus... was that...'"}},{"id":5,"passageId":1,"category":"Conventions of Standard English","underlinedText":"earthquakes; a","prompt":"Which choice best punctuates the sentence?","choices":["NO CHANGE","earthquakes, a","earthquakes: a","earthquakes—a"],"correct":1,"teach":{"rule":"A subordinate clause beginning with 'as' ('Yet as Tharp plotted... and aligned...') must be separated from the main clause by a comma, not a semicolon or colon.","whyCorrect":"A comma cleanly closes the opening dependent clause before the main clause 'a continuous forty-thousand-mile seam emerged.'","traps":["A semicolon requires an independent clause on both sides.","Correct answer","A colon must follow a complete independent clause.","A single dash here disrupts the standard dependent-clause + main-clause structure."],"walkthrough":"Read up to the punctuation: 'Yet as Tharp plotted additional transects and aligned them with the epicenters of submarine earthquakes' cannot stand alone, so only a comma works."}},{"id":6,"passageId":1,"category":"Production of Writing","underlinedText":"Nevertheless,","prompt":"Which transition best connects Sentence 2 to Sentence 3?","choices":["NO CHANGE","Consequently,","Rather,","Similarly,"],"correct":2,"teach":{"rule":"Match the transition to the exact logical relationship: 'did more than X; rather, it did Y' signals an amplification/contrast from a lesser effect to a greater one.","whyCorrect":"'Rather,' smoothly pivots from 'did more than reveal a hidden mountain range' to the far greater consequence—supplying visual proof for plate tectonics.","traps":["'Nevertheless,' implies the second fact happened despite the first, which reverses the logic.","'Consequently,' suggests revealing a mountain range caused the proof, rather than reframing what the map accomplished.","Correct answer","'Similarly,' treats the two effects as merely parallel instead of escalating from 'more than' to the main point."],"walkthrough":"Sentence 2 sets up a 'not just X' frame ('did more than reveal...'). 'Rather,' is the standard idiomatic pivot to the bigger achievement."}},{"id":7,"passageId":1,"category":"Conventions of Standard English","underlinedText":"it's","prompt":"Which choice correctly completes the sentence?","choices":["NO CHANGE","its'","their","its"],"correct":3,"teach":{"rule":"'its' is the singular possessive pronoun; 'it's' means 'it is'; 'its'' is not a word; 'their' is plural.","whyCorrect":"The antecedent is the singular noun 'the rift valley' (or 'Tharp's drawing'), requiring the singular possessive 'its'.","traps":["'it's' is a contraction for 'it is' or 'it has'.","'its'' is never standard English.","'their' is plural and does not match singular 'the rift valley'.","Correct answer"],"walkthrough":"Test 'it is': 'confirmed it is sheer, jagged walls' fails. Check singular vs. plural: one rift valley -> 'its'."}},{"id":8,"passageId":1,"category":"Conventions of Standard English","underlinedText":"Tharp, the cartographer who actually drew the rift","prompt":"Which choice correctly punctuates the nonrestrictive appositive phrase?","choices":["NO CHANGE","Tharp; the cartographer who actually drew the rift,","Tharp the cartographer, who actually drew the rift,","Tharp, the cartographer who actually drew the rift,"],"correct":3,"teach":{"rule":"A nonrestrictive appositive in the middle of a sentence must be set off by commas on BOTH sides.","whyCorrect":"Adding the closing comma after 'rift' properly encloses the appositive phrase before 'to footnotes'.","traps":["Missing the closing comma after 'rift' leaves the appositive open.","A semicolon cannot introduce an appositive phrase.","Misplaces the opening comma after 'cartographer', breaking the phrase.","Correct answer"],"walkthrough":"Remove the appositive to test: 'relegating Tharp to footnotes.' Both commas around 'the cartographer who actually drew the rift' are required."}},{"id":9,"passageId":1,"category":"Conventions of Standard English","underlinedText":"working exclusively with pen, ink, and second-hand data","prompt":"Which choice is grammatically correct and maintains a clear restrictive modifier?","choices":["NO CHANGE","who was working exclusively with pen, ink, and second-hand data,",", working exclusively with pen, ink, and second-hand data","worked exclusively with pen, ink, and second-hand data"],"correct":0,"teach":{"rule":"A participial phrase essential to identifying the noun ('a woman working exclusively with...') needs no commas and should not break the main verb.","whyCorrect":"NO CHANGE concisely modifies 'a woman' without adding stray commas or creating a double-verb error.","traps":["Correct answer","A single comma after 'data' wrongly separates the subject ('a woman...') from its verb ('had redrawn').","A single comma before 'working' leaves the nonessential phrase unclosed before 'had redrawn'.","Using 'worked' creates two finite verbs ('worked' and 'had redrawn') without a conjunction."],"walkthrough":"Read the clause core: 'that a woman [working exclusively...] had redrawn...' Never put a single comma between a subject and its verb."}},{"id":10,"passageId":1,"category":"Production of Writing","underlinedText":"Today, the Library of Congress houses Tharp's original manuscripts alongside the first maps of the New World.","prompt":"The writer is considering deleting the underlined sentence. Should the sentence be kept or deleted?","choices":["Kept, because it explains the technical methods Tharp used to draw bathymetric contours.","Kept, because it provides a concrete, fitting conclusion that underscores the historical significance of Tharp's maps.","Deleted, because it contradicts the earlier claim that institutions recognized Tharp late in her life.","Deleted, because it introduces an unrelated tangent about the architecture of the Library of Congress."],"correct":1,"teach":{"rule":"On keep/delete questions, evaluate whether the sentence reinforces the paragraph's main point and provides an effective closing image.","whyCorrect":"Placing Tharp's manuscripts beside the earliest maps of the New World concretely reinforces the previous sentence's claim that she 'redrawn humanity's understanding of the planet.'","traps":["The sentence says nothing about technical drawing methods.","Correct answer","It supports, rather than contradicts, institutional recognition.","It mentions the Library of Congress for its collection, not its architecture."],"walkthrough":"Look at the prior sentence ('redrawn humanity's understanding of the planet'). Comparing her maps to the first New World maps is a classic, strong ACT closing."}},{"id":11,"passageId":2,"category":"Conventions of Standard English","underlinedText":"another, the","prompt":"Which choice corrects the punctuation error?","choices":["NO CHANGE","another: and the","another; the","another, so the"],"correct":2,"teach":{"rule":"Two independent clauses cannot be joined with a comma alone (comma splice); use a semicolon, a period, or a comma + FANBOYS conjunction that fits the logic.","whyCorrect":"A semicolon properly joins the two closely related independent clauses describing the hall's acoustic failures.","traps":["Comma splice between two independent clauses.","A colon is not followed by 'and' to join clauses here.","Correct answer","'so' implies that musicians' inability to hear each other caused the cellos to sound thin, which is not a cause-effect relationship."],"walkthrough":"Both sides can stand alone as sentences. Semicolon fixes the comma splice without introducing a false cause-and-effect ('so')."}},{"id":12,"passageId":2,"category":"Conventions of Standard English","underlinedText":"precision, however,","prompt":"Which choice eliminates the comma splice?","choices":["NO CHANGE","precision; however,","precision, however;","precision however,"],"correct":1,"teach":{"rule":"Conjunctive adverbs like 'however', 'therefore', and 'nevertheless' cannot join two independent clauses with commas alone; put a semicolon (or period) BEFORE 'however' and a comma AFTER it.","whyCorrect":"'precision; however,' correctly separates the two independent clauses while setting off the conjunctive adverb.","traps":["Comma splice—'however' is not a FANBOYS conjunction.","Correct answer","Puts the semicolon after 'however', leaving the first clause spliced.","Run-on sentence with no clause boundary before 'however'."],"walkthrough":"Check both halves: 'Acoustic engineers had calculated... with meticulous precision' (IC) + 'they had overlooked...' (IC). Rule: IC; however, IC."}},{"id":13,"passageId":2,"category":"Conventions of Standard English","underlinedText":"ears, they","prompt":"Which choice is grammatically correct and maintains the clearest sentence structure?","choices":["NO CHANGE","ears; instead, bouncing","ears; they","ears they"],"correct":2,"teach":{"rule":"Use a semicolon to join two closely related independent clauses.","whyCorrect":"NO CHANGE properly links the two complete clauses about how sound waves travel.","traps":["Creates a comma splice between two independent clauses.","Creates a fragment after the semicolon because 'bouncing' is not a finite verb.","Correct answer","Creates a fused (run-on) sentence."],"walkthrough":"Verify both clauses are independent: 'Sound waves... do not travel...' and 'they bounce off walls...'. Semicolon is clean and exact."}},{"id":14,"passageId":2,"category":"Knowledge of Language","underlinedText":"flared outward from the stage, which directed","prompt":"Which choice most clearly and concisely expresses the relationship between the hall's shape and the sound waves?","choices":["NO CHANGE","had a flare outward from the stage that was directing","flared outward from the stage, and it directed","flared outward from the stage, directing"],"correct":3,"teach":{"rule":"A participial phrase ('directing...') cleanly expresses a direct result of the preceding clause without an ambiguous 'which' or 'it'.","whyCorrect":"'flared outward from the stage, directing' is concise and avoids making 'which' appear to modify 'the stage'.","traps":["'which' ambiguously attaches to 'the stage' rather than the outward flare.","Wordy passive-like phrasing ('had a flare... that was directing').","'it' is ambiguous between the auditorium and the stage.","Correct answer"],"walkthrough":"Ask what directed the waves: the outward-flaring geometry, not the stage. A present participle ('directing') fixes the ambiguity."}},{"id":15,"passageId":2,"category":"Conventions of Standard English","underlinedText":"hoped the panels would reflect","prompt":"Which choice maintains correct tense and clear modification?","choices":["NO CHANGE","to be hoping the panels reflected","hoping the panels will reflect","hoping the panels would reflect"],"correct":3,"teach":{"rule":"Use a participial modifier ('hoping...') with consistent past-tense sequence ('would reflect') after a past-tense main verb ('suspended').","whyCorrect":"NO CHANGE properly modifies 'engineers' and keeps past-time sequence ('suspended... hoping... would reflect').","traps":["'hoped' creates a comma splice / double-verb error without a conjunction.","'to be hoping' is awkward and unidiomatic.","'will reflect' shifts improperly into future tense for a 1960s renovation.","Correct answer"],"walkthrough":"Main verb is past ('suspended'), so the subordinate clause needs 'would reflect', and a participle ('hoping') avoids a second finite verb."}},{"id":16,"passageId":2,"category":"Production of Writing","underlinedText":"Furthermore, fiberglass is also commonly used to insulate residential attics and commercial ducts.","prompt":"The writer is considering deleting the underlined sentence. Should the sentence be kept or deleted?","choices":["Kept, because it clarifies why fiberglass was inexpensive enough for the 1962 renovation.","Kept, because it explains why low-frequency sound waves bent around the panels.","Deleted, because it distracts from the paragraph's focus on why the ceiling panels failed acoustically.","Deleted, because it repeats information already stated in the first paragraph."],"correct":2,"teach":{"rule":"Delete sentences that introduce off-topic trivia and break the logical chain of a paragraph.","whyCorrect":"The paragraph explains the acoustic failure of the ceiling clouds and the subsequent renovations; residential insulation is an irrelevant tangent.","traps":["The sentence never mentions cost.","Residential insulation does not explain bass wavelength diffraction.","Correct answer","Fiberglass was never mentioned in the first paragraph."],"walkthrough":"Check paragraph focus: ceiling clouds -> failed to catch bass -> four renovations -> gutted in 1976. Delete the insulation detour."}},{"id":17,"passageId":2,"category":"Conventions of Standard English","underlinedText":"whose dry density mimics","prompt":"Which choice is grammatically correct and standard?","choices":["NO CHANGE","who's dry density mimics","whose dry density mimic","which dry density mimics"],"correct":0,"teach":{"rule":"'whose' is the standard possessive relative pronoun for both people and things; 'who's' means 'who is'; match the verb to singular 'density'.","whyCorrect":"NO CHANGE uses the possessive 'whose' (for nitrogen gas) and the singular verb 'mimics' to agree with singular 'density'.","traps":["Correct answer","'who's' is a contraction for 'who is'.","'mimic' is plural and disagrees with singular 'density'.","'which dry density' is ungrammatical without a possessive."],"walkthrough":"Remember: on the ACT, 'whose' is completely valid for inanimate nouns like 'nitrogen gas'. Singular 'density' takes 'mimics'."}},{"id":18,"passageId":2,"category":"Conventions of Standard English","underlinedText":"Neither the elegance of an architect's facade nor the seating capacity of a grand lobby matter","prompt":"Which choice ensures correct subject-verb agreement?","choices":["NO CHANGE","Neither the elegance of an architect's facade nor the seating capacity of a grand lobby matters","Neither the elegance of an architect's facade or the seating capacity of a grand lobby matters","Neither the elegance of an architect's facade nor the seating capacity of a grand lobby are mattering"],"correct":1,"teach":{"rule":"With 'neither... nor', pair 'neither' with 'nor' (never 'or') and make the verb agree with the subject closer to the verb.","whyCorrect":"Both 'elegance' and 'seating capacity' are singular, so the verb must be singular 'matters', paired with 'nor'.","traps":["Plural 'matter' disagrees with singular 'seating capacity'.","Correct answer","Incorrect correlative pair: 'neither' must pair with 'nor', not 'or'.","Plural progressive 'are mattering' is both unidiomatic and disagrees in number."],"walkthrough":"Strip prepositional phrases: 'Neither the elegance nor the seating capacity matters.'"}},{"id":19,"passageId":2,"category":"Knowledge of Language","underlinedText":"harmonizes","prompt":"Which choice best reinforces the musical metaphor developed in this sentence?","choices":["NO CHANGE","corresponds","matches up","is compatible"],"correct":0,"teach":{"rule":"Choose precise diction that matches the tone and imagery of the surrounding sentence.","whyCorrect":"'harmonizes' intentionally echoes the musical metaphor that concludes the sentence ('becomes the ensemble's largest instrument').","traps":["Correct answer","'corresponds' is flat and misses the musical resonance.","'matches up' is overly informal for the passage's tone.","'is compatible' is wordier and less vivid than 'harmonizes'."],"walkthrough":"Look at the end of the sentence: 'becomes the ensemble's largest instrument.' 'Harmonizes' ties the physics directly to music."}},{"id":20,"passageId":2,"category":"Production of Writing","underlinedText":"","prompt":"Suppose the writer's primary purpose had been to provide a step-by-step guide to designing a modern concert hall. Would this passage accomplish that purpose?","choices":["Yes, because it gives exact measurements for ceiling clouds, wall angles, and nitrogen-filled scale models.","Yes, because it compares Vienna's Musikverein with New York's Philharmonic Hall in detail.","No, because it focuses on a historical acoustic failure and one testing method rather than giving comprehensive design instructions.","No, because it argues that concert hall acoustics are largely a matter of luck rather than physics."],"correct":2,"teach":{"rule":"On writer's goal questions, compare the stated goal ('step-by-step guide') against what the passage actually delivers (a case study + overview of scale-model testing).","whyCorrect":"The passage recounts the 1962 Philharmonic Hall failure, explains early lateral reflection, and briefly describes scale-model testing—not a step-by-step design manual.","traps":["It does not provide exact wall angles or design blueprints.","Comparing two halls is not a step-by-step guide.","Correct answer","The passage explicitly emphasizes acoustic physics, not luck."],"walkthrough":"Check the key phrase in the prompt: 'step-by-step guide'. The passage is an explanatory essay, not a how-to manual -> No, with the accurate reason."}},{"id":21,"passageId":3,"category":"Conventions of Standard English","underlinedText":"gold; each","prompt":"Which choice correctly punctuates the absolute phrase?","choices":["NO CHANGE","gold, each is","gold, each","gold; each being"],"correct":2,"teach":{"rule":"An absolute phrase ('each adapted to...') is a modifier, not an independent clause, so it is attached to the main clause with a comma—never a semicolon.","whyCorrect":"NO CHANGE cleanly attaches the participial absolute phrase 'each adapted to a narrow band...' to the main clause.","traps":["A semicolon cannot precede a fragment ('each adapted...').","Adding 'is' turns the phrase into an independent clause, creating a comma splice.","Correct answer","A semicolon followed by 'each being adapted' still leaves a fragment after the semicolon."],"walkthrough":"Test the second half: 'each adapted to a narrow band of altitude, soil acidity, and rainfall' has no finite verb -> dependent absolute phrase -> comma."}},{"id":22,"passageId":3,"category":"Conventions of Standard English","underlinedText":"wealth, as younger farmers abandoned","prompt":"Which choice is grammatically correct and maintains clear logic?","choices":["NO CHANGE","wealth; as younger farmers abandoned","wealth, while younger farmers abandoning","wealth as younger farmers had been abandoning"],"correct":0,"teach":{"rule":"A dependent clause introduced by 'as' connects to the preceding independent clause with a comma (or no comma), never a semicolon, and needs a finite verb.","whyCorrect":"NO CHANGE properly links the causal/concurrent 'as' clause with a finite past-tense verb ('abandoned').","traps":["Correct answer","A semicolon cannot join an independent clause to a dependent 'as' clause.","'abandoning' lacks a finite verb, creating a broken clause.","Unnecessarily shifts to past perfect progressive ('had been abandoning')."],"walkthrough":"Check clause types: 'shifting market demands... began eroding this genetic wealth' (IC) + 'as younger farmers abandoned...' (DC). Comma + finite verb."}},{"id":23,"passageId":3,"category":"Conventions of Standard English","underlinedText":"freezer—a method","prompt":"Which choice correctly punctuates the parenthetical phrase?","choices":["NO CHANGE","freezer—a method—","freezer, a method","freezer; a method"],"correct":2,"teach":{"rule":"Match paired punctuation around mid-sentence parentheticals: if the phrase closes with a comma ('halts evolution,'), it must open with a comma, not a dash.","whyCorrect":"'freezer, a method' pairs with the existing comma after 'evolution' to enclose the nonessential appositive 'a method that halts evolution'.","traps":["Mismatches an opening em-dash with a closing comma after 'evolution'.","Putting a dash after 'method' splits 'a method' from its essential clause 'that halts evolution'.","Correct answer","A semicolon cannot introduce an appositive fragment."],"walkthrough":"Look ahead to the comma after 'evolution': 'Rather than locking seeds away in a distant freezer, a method that halts evolution, the park...' Paired commas!"}},{"id":24,"passageId":3,"category":"Conventions of Standard English","underlinedText":"slow","prompt":"Which choice ensures correct subject-verb agreement?","choices":["NO CHANGE","were slowing","have slowed","slows"],"correct":3,"teach":{"rule":"A gerund phrase used as a subject ('planting four or five varieties in a single furrow') is always singular.","whyCorrect":"The subject of the 'that' clause is the singular gerund 'planting', which requires the singular present-tense verb 'slows'.","traps":["'slow' wrongly agrees with the plural object 'varieties'.","Plural past progressive 'were slowing' disagrees in both number and general-truth tense.","Plural 'have slowed' disagrees with singular 'planting'.","Correct answer"],"walkthrough":"Ask what slows the spread: not the varieties individually, but the act of 'planting...'. Singular gerund -> 'slows'."}},{"id":25,"passageId":3,"category":"Production of Writing","underlinedText":"In 2015, the park's farmers sent duplicate samples of 750 native varieties to the Svalbard Global Seed Vault in Norway, ensuring a backup should climate disruption overwhelm the Andes.","prompt":"For the sake of logic and coherence, Sentence 4 should be placed:","choices":["where it is now.","before Sentence 1 of Paragraph 3.","after Sentence 1 of Paragraph 3.","at the end of Paragraph 2."],"correct":3,"teach":{"rule":"Place a sentence where its specific contrast or link directly connects to the preceding idea.","whyCorrect":"Paragraph 2 contrasts keeping seeds growing in the park with 'locking seeds away in a distant freezer'; adding the 2015 Svalbard backup at the end of Paragraph 2 directly complements that freezer contrast without interrupting Paragraph 3's focus on the Lima/blight collaboration.","traps":["In Paragraph 3, Sentence 4 abruptly shifts from blight research in Lima to Svalbard in Norway.","Before Sentence 1 of Paragraph 3 still disconnects it from the freezer discussion in Paragraph 2.","After Sentence 1 breaks the direct 'initially... Soon, though' link between Sentences 1 and 2.","Correct answer"],"walkthrough":"Notice Paragraph 2 ends by contrasting the park with a 'distant freezer.' Svalbard IS that distant freezer, now used as a backup rather than a replacement."}},{"id":26,"passageId":3,"category":"Conventions of Standard English","underlinedText":"fifty years, consequently,","prompt":"Which choice correctly punctuates the sentence?","choices":["NO CHANGE","fifty years; consequently","fifty years; consequently,","fifty years, consequently;"],"correct":2,"teach":{"rule":"Use the pattern IC; conjunctive adverb, IC to join two independent clauses with 'consequently'.","whyCorrect":"NO CHANGE puts a semicolon before 'consequently' and a comma after it, properly linking the two independent clauses.","traps":["Creates a comma splice.","Omits the required comma after the introductory conjunctive adverb 'consequently'.","Correct answer","Puts the semicolon after 'consequently', splicing the first clause."],"walkthrough":"Test both sides: 'Climate models predict... fifty years' (IC) and 'farmers are already testing...' (IC). Pattern: '; consequently,'."}},{"id":27,"passageId":3,"category":"Conventions of Standard English","underlinedText":"Having been domesticated in these very highlands eight thousand years ago, the potato's future","prompt":"Which choice corrects the dangling modifier?","choices":["NO CHANGE","Domesticated in these very highlands eight thousand years ago, the future of the potato","Having domesticated in these very highlands eight thousand years ago, the potato's future","Having been domesticated in these very highlands eight thousand years ago, the potato may have a future that"],"correct":3,"teach":{"rule":"A participial modifier at the start of a sentence must be immediately followed by the exact noun it describes—not a possessive noun ('the potato's future' makes 'future' the subject).","whyCorrect":"'the potato'—not 'the potato's future'—was domesticated eight thousand years ago, so placing 'the potato' right after the comma fixes the dangling modifier.","traps":["Makes 'future' the noun that was domesticated.","Still places 'the future' right after 'Domesticated...'.","Still dangles on 'future' AND drops 'been' (potatoes did not domesticate themselves).","Correct answer"],"walkthrough":"Ask: what was domesticated 8,000 years ago? The potato, not its future! The noun immediately after the comma must be 'the potato'."}},{"id":28,"passageId":3,"category":"Production of Writing","underlinedText":"What began as a regional effort to protect local foodways now serves as a global blueprint for agricultural resilience,","prompt":"Which choice best introduces the concluding thought of the passage by connecting local heritage to worldwide significance?","choices":["NO CHANGE","Potatoes remain an affordable staple in supermarkets across North America and Europe,","Many tourists now visit Pisac each summer to sample colorful purple potatoes,","The Peruvian government has recently increased funding for mountain highways,"],"correct":0,"teach":{"rule":"A strong concluding clause synthesizes the passage's local details into its broader thematic significance.","whyCorrect":"NO CHANGE bridges the Quechua communities' local effort to the global lesson stated in the rest of the sentence ('reminding researchers that biodiversity survives best...').","traps":["Correct answer","Focuses narrowly on supermarket prices rather than biodiversity stewardship.","Shifts to tourism, which is never discussed.","Introduces unrelated highway funding."],"walkthrough":"Look at what follows the comma: 'reminding researchers that biodiversity survives best where culture and ecology remain intertwined.' Choice A sets that up seamlessly."}},{"id":29,"passageId":3,"category":"Production of Writing","underlinedText":"","prompt":"Which of the following details, if added to Paragraph 1, would best support the claim that native Andean potatoes are adapted to varied mountain microclimates?","choices":["A description of how Spanish explorers first carried potatoes to Europe in the sixteenth century.","Examples of specific varieties—one frost-hardy cultivar thriving at 14,000 feet and another drought-resistant strain suited to drier lower slopes.","A comparison of the calorie content of white potatoes versus sweet potatoes.","The total tonnage of frozen french fries exported from North America each year."],"correct":1,"teach":{"rule":"Choose supporting evidence that directly illustrates the specific claim named in the prompt.","whyCorrect":"Concrete examples of frost-hardy high-altitude and drought-resistant lower-slope cultivars directly prove adaptation to narrow bands of altitude and rainfall.","traps":["Historical export to Europe does not illustrate Andean microclimate adaptation.","Correct answer","Nutritional comparison is off-topic.","North American export statistics do not support Andean microclimate diversity."],"walkthrough":"Match the prompt's exact target ('adapted to varied mountain microclimates') to the choice with altitude + weather adaptations."}},{"id":30,"passageId":3,"category":"Knowledge of Language","underlinedText":"","prompt":"Throughout the passage, the writer's tone toward the Quechua farmers of the Potato Park is best described as:","choices":["nostalgic yet pessimistic.","indignant and confrontational.","respectful and appreciative.","skeptical and detached."],"correct":2,"teach":{"rule":"Evaluate tone using the writer's word choices: 'living archive', 'genuinely two-way', 'patient stewardship', and 'global blueprint'.","whyCorrect":"Phrases like 'patient stewardship' and 'global blueprint for agricultural resilience' convey clear respect and appreciation.","traps":["The passage ends hopefully ('global blueprint'), not pessimistically.","The tone is analytical and admiring, not angry.","Correct answer","The writer endorses, rather than doubts, the farmers' methods."],"walkthrough":"Scan key evaluative words in Paragraphs 1, 3, and 4: all express admiration and respect for the farmers' ecological expertise."}},{"id":31,"passageId":4,"category":"Conventions of Standard English","underlinedText":"it's","prompt":"Which choice corrects the error in standard usage?","choices":["NO CHANGE","their","its","its'"],"correct":2,"teach":{"rule":"Use 'its' (no apostrophe) for the singular possessive matching 'Every town'; 'it's' means 'it is'.","whyCorrect":"'Every town' is singular, so the possessive pronoun referring to its meridian must be 'its'.","traps":["'it's' expands to 'it is', which makes no sense ('crossed it is meridian').","'their' is plural and disagrees with singular 'Every town'.","Correct answer","'its'' is not a standard English word."],"walkthrough":"Check the antecedent: 'Every town' (singular). Possessive of 'it' is 'its' with no apostrophe."}},{"id":32,"passageId":4,"category":"Conventions of Standard English","underlinedText":"trivial; even quaint,","prompt":"Which choice correctly punctuates the sentence?","choices":["NO CHANGE","trivial even quaint","trivial, even quaint;","trivial, even quaint,"],"correct":3,"teach":{"rule":"Set off a brief mid-sentence appositive or parenthetical modifier ('even quaint') with paired commas, and use a comma before a trailing participial phrase ('rarely inconveniencing travelers').","whyCorrect":"NO CHANGE cleanly encloses 'even quaint' and sets off the trailing participial phrase without breaking the sentence with a semicolon.","traps":["A semicolon cannot precede the fragment 'even quaint, rarely inconveniencing travelers'.","Omitting both commas fuses the parenthetical modifier and the participial phrase.","A semicolon cannot precede the participial fragment 'rarely inconveniencing travelers'.","Correct answer"],"walkthrough":"Neither 'even quaint' nor 'rarely inconveniencing travelers' is an independent clause, so semicolons are immediately eliminated."}},{"id":33,"passageId":4,"category":"Knowledge of Language","underlinedText":"left, a paradox that baffled ticket clerks and endangered single-track schedules","prompt":"Which choice is most concise and grammatically sound?","choices":["NO CHANGE","left; a paradox that baffled ticket clerks and endangered single-track schedules","left, being a paradox that baffled ticket clerks and endangered single-track schedules","left, which was a paradox baffling to ticket clerks and dangerous for schedules on single tracks"],"correct":0,"teach":{"rule":"Use a crisp summary-noun appositive (', a paradox that...') after a comma to comment on the preceding clause without wordiness or a semicolon-fragment error.","whyCorrect":"NO CHANGE uses a clean appositive noun phrase with parallel verbs ('baffled... and endangered...').","traps":["Correct answer","A semicolon cannot introduce a noun-phrase fragment.","'being' adds dead weight.","Wordier and breaks the crisp parallelism of 'baffled... and endangered'."],"walkthrough":"Verify that 'a paradox that baffled... and endangered...' is a noun phrase (not an IC), so comma + NO CHANGE is both grammatical and sharpest."}},{"id":34,"passageId":4,"category":"Production of Writing","underlinedText":"However,","prompt":"Which transition best reflects the logical relationship between the preceding sentence and this one?","choices":["NO CHANGE","Meanwhile,","Therefore,","For instance,"],"correct":2,"teach":{"rule":"Use a cause-and-effect transition ('Therefore,') when the next sentence states the direct consequence of a problem just described.","whyCorrect":"Because mismatched clocks threatened head-on collisions, the railway companies therefore faced an urgent need to synchronize clocks.","traps":["'However,' signals contrast, which contradicts the clear cause-and-effect link.","'Meanwhile,' implies two unrelated simultaneous events.","Correct answer","'For instance,' would introduce an example rather than a consequence."],"walkthrough":"Cause: collisions loomed from mismatched clocks. Effect: companies had to synchronize clocks. Cause -> Effect = 'Therefore,'."}},{"id":35,"passageId":4,"category":"Conventions of Standard English","underlinedText":"Other companies soon followed suit, and by 1847 the Railway Clearing House had recommended that every line in Britain adopt Greenwich time.","prompt":"Which choice maintains correct verb tense and subjunctive mood?","choices":["NO CHANGE","Other companies soon followed suit, and by 1847 the Railway Clearing House recommended that every line in Britain adopts Greenwich time.","Other companies soon followed suit, by 1847 the Railway Clearing House had recommended that every line in Britain adopt Greenwich time.","Other companies soon followed suit, and by 1847 the Railway Clearing House had recommended that every line in Britain was adopting Greenwich time."],"correct":0,"teach":{"rule":"Use past perfect ('by 1847... had recommended') for an action completed by a past date, and the base subjunctive ('recommend that every line adopt') after verbs of recommendation.","whyCorrect":"NO CHANGE correctly pairs 'by 1847' with past perfect 'had recommended' and uses the mandative subjunctive 'adopt'.","traps":["Correct answer","'adopts' breaks the subjunctive mood after 'recommended that'.","Drops 'and', creating a comma splice.","'was adopting' is wrong for a recommendation about future compliance."],"walkthrough":"Look for two ACT signals: 'by 1847' -> past perfect ('had recommended'); 'recommended that [subject] [base verb]' -> 'adopt'."}},{"id":36,"passageId":4,"category":"Conventions of Standard English","underlinedText":"hands; one","prompt":"Which choice correctly introduces the explanation of the two minute hands?","choices":["NO CHANGE","hands—one;","hands, one:","hands: one"],"correct":3,"teach":{"rule":"A colon follows a complete independent clause to introduce an explanation, list, or amplification (even a phrase that is not an independent clause).","whyCorrect":"'the clock on Bristol's Corn Exchange displayed two minute hands' is a complete clause, and the colon introduces the exact breakdown of the two hands.","traps":["A semicolon cannot precede a fragment ('one black for local solar time and one red for the railway').","Misplaces a semicolon after 'one'.","Misplaces the colon after 'one' and creates a comma splice feel.","Correct answer"],"walkthrough":"Check before the punctuation: complete sentence? Yes. After: specification of the two hands (not a full sentence). Colon is exact."}},{"id":37,"passageId":4,"category":"Production of Writing","underlinedText":"Clergy and civic leaders argued that abandoning local noon was both unnatural and an affront to regional autonomy.","prompt":"If the writer were to delete the underlined sentence, the paragraph would primarily lose:","choices":["statistical evidence showing how many trains were delayed in Bristol.","an explanation of the cultural and political reasons behind municipal resistance to railway time.","a description of how Greenwich Mean Time was calculated at the Royal Observatory.","proof that the Great Western Railway later reversed its 1840 policy."],"correct":1,"teach":{"rule":"Identify the exact rhetorical function of a sentence within its paragraph before deciding what deleting it would lose.","whyCorrect":"Earlier in the paragraph we learn municipal councils 'resisted furiously'; this sentence explains WHY—objections on grounds of nature and regional autonomy.","traps":["No delay statistics appear in the sentence.","Correct answer","The Royal Observatory is not mentioned until Paragraph 4.","The railway never reversed its policy."],"walkthrough":"Paragraph 3 says councils 'resisted furiously' and gives Bristol's two-handed clock. The final sentence gives the motive behind that resistance."}},{"id":38,"passageId":4,"category":"Conventions of Standard English","underlinedText":"were dividing","prompt":"Which choice maintains parallel verb tense with 'met'?","choices":["NO CHANGE","divide","had been dividing","divided"],"correct":3,"teach":{"rule":"Compound predicates joined by 'and' ('met... and divided') should use parallel simple past verbs unless there is a clear reason to shift tense.","whyCorrect":"'met in Washington, D.C., and divided the globe' cleanly pairs two simple past actions completed at the 1884 conference.","traps":["Past progressive 'were dividing' breaks parallelism with 'met' and implies an unfinished action.","Present tense 'divide' clashes with 'Four years later' (1884).","Past perfect progressive shifts to an earlier, ongoing timeframe.","Correct answer"],"walkthrough":"Read the compound predicate: 'delegates... met in Washington, D.C., and [divided] the globe.' Simple past + simple past."}},{"id":39,"passageId":4,"category":"Conventions of Standard English","underlinedText":"had quietly reshaped","prompt":"Which choice best conveys that this reshaping continues to affect the present day?","choices":["NO CHANGE","has quietly reshaped","quietly reshapes","will have quietly reshaped"],"correct":1,"teach":{"rule":"Use the present perfect ('has reshaped') for a past development whose results still govern the present ('how the entire modern world measures a day').","whyCorrect":"'has quietly reshaped' links the nineteenth-century origin to the present-tense clause 'how the entire modern world measures a day'.","traps":["Past perfect ('had reshaped') places the reshaping before another past event, clashing with 'modern world measures'.","Correct answer","Simple present loses the sense of a completed historical transformation.","Future perfect ('will have reshaped') wrongly places the result in the future."],"walkthrough":"Notice the present-tense anchor at the end: 'how the entire modern world measures a day.' Present perfect ('has quietly reshaped') bridges past to present."}},{"id":40,"passageId":4,"category":"Production of Writing","underlinedText":"","prompt":"Which choice best describes the overall organizational structure of the passage?","choices":["It profiles the biography of a single Great Western Railway engineer.","It argues that modern international time zones should be abolished in favor of local solar noon.","It contrasts two competing theories about who invented the first mechanical clock.","It traces a chronological progression from local solar time, through railway-driven synchronization and civic resistance, to global time zones."],"correct":3,"teach":{"rule":"Map each paragraph's topic to see the passage's macro-structure: P1 pre-1840s local time -> P2 1841 rail crisis -> P3 1840–1847 railway time & civic resistance -> P4 telegraph, 1880 law, 1884 global time zones.","whyCorrect":"The passage moves chronologically from local solar time through British railway standardization and resistance to the 1884 international time-zone system.","traps":["No individual engineer is profiled.","The passage is historical/explanatory, not advocating abolishing time zones.","No clock-invention theories are discussed.","Correct answer"],"walkthrough":"Check the date markers across paragraphs: Before 1840s -> 1841 -> 1840/1847 -> 1880 -> Four years later (1884). Clear chronological arc."}},{"id":41,"passageId":5,"category":"Conventions of Standard English","underlinedText":"harvesting, industrial dredging, and raw sewage","prompt":"Which choice maintains clean parallel structure and standard series punctuation?","choices":["NO CHANGE","harvesting, industrial dredging, and dumping raw sewage","harvesting; industrial dredging; and raw sewage","harvesting, industrial dredging and, raw sewage"],"correct":0,"teach":{"rule":"Use commas (not semicolons) for a simple three-item list of noun phrases ('harvesting, industrial dredging, and raw sewage').","whyCorrect":"NO CHANGE presents three concise, parallel noun phrases separated by standard commas.","traps":["Correct answer","'dumping raw sewage' shifts the third item to a transitive gerund phrase, slightly disrupting the noun-phrase symmetry (and 'raw sewage' is more concise).","Semicolons are used in lists only when items contain internal commas.","Putting the comma after 'and' instead of before 'and' is a punctuation error."],"walkthrough":"Check all three items: 'harvesting' (noun), 'industrial dredging' (adj+noun), 'raw sewage' (adj+noun). Simple commas, no semicolons."}},{"id":42,"passageId":5,"category":"Conventions of Standard English","underlinedText":"biologists; the","prompt":"Which choice corrects the punctuation error?","choices":["NO CHANGE","biologists: the","biologists, the","biologists. The"],"correct":2,"teach":{"rule":"An introductory prepositional/participial phrase ('Rather than relying solely on professional biologists') is not an independent clause and must be followed by a comma.","whyCorrect":"A comma separates the opening 'Rather than...' modifier from the main clause 'the initiative enlists...'.","traps":["A semicolon cannot follow an introductory fragment.","A colon requires a complete independent clause before it.","Correct answer","A period turns the opening phrase into a sentence fragment."],"walkthrough":"Read up to the mark: 'Rather than relying solely on professional biologists' cannot stand alone -> must be a comma."}},{"id":43,"passageId":5,"category":"Conventions of Standard English","underlinedText":"program, which collect","prompt":"Which choice maintains correct subject-verb agreement and nonrestrictive clause punctuation?","choices":["NO CHANGE","program that collects,","program, which collects","program; which collects"],"correct":2,"teach":{"rule":"Use ', which' + singular verb ('collects') to introduce a nonrestrictive clause modifying singular 'program', and do not put a stray comma after 'collects'.","whyCorrect":"NO CHANGE matches singular 'program' with singular 'collects' and properly introduces the nonrestrictive relative clause.","traps":["Plural 'collect' disagrees with singular 'program'.","A comma after 'collects' wrongly separates the verb from its direct object ('discarded oyster shells').","Correct answer","A semicolon cannot introduce a 'which' clause."],"walkthrough":"Antecedent is singular 'program' -> 'collects'. Check punctuation: ', which collects discarded oyster shells...'."}},{"id":44,"passageId":5,"category":"Knowledge of Language","underlinedText":"it is secreting","prompt":"Which choice is most concise and parallel with 'removing'?","choices":["NO CHANGE","having secreted","it secretes","secreting"],"correct":3,"teach":{"rule":"Maintain parallel participial form after 'while' ('removing excess nitrogen... while secreting calcium carbonate').","whyCorrect":"'secreting' directly parallels 'removing' and cuts the unnecessary words 'it is'.","traps":["Wordier and breaks parallelism with 'removing'.","'having secreted' implies the secretion happened earlier rather than simultaneously.","Shifts from participle ('removing') to a full clause ('it secretes').","Correct answer"],"walkthrough":"Look back four words: 'removing excess nitrogen and suspended algae while [secreting] calcium carbonate...' Parallel participles!"}},{"id":45,"passageId":5,"category":"Production of Writing","underlinedText":"Even though these restored harbor oysters are not safe to eat because of lingering industrial contaminants,","prompt":"Which choice best sets up the contrast in the second half of the sentence?","choices":["NO CHANGE","Because these restored harbor oysters are not safe to eat due to lingering industrial contaminants,","Since New York restaurants serve thousands of oysters from cleaner waters each night,","Whenever these restored harbor oysters are harvested for local seafood markets,"],"correct":0,"teach":{"rule":"Use a concessive subordinator ('Even though...') when the first clause acknowledges a limitation and the main clause asserts a major benefit ('their ecological value is immense').","whyCorrect":"NO CHANGE accurately concedes that the oysters cannot be eaten while pivoting to their immense ecological value.","traps":["Correct answer","'Because' absurdly claims that being unsafe to eat is the CAUSE of their ecological value.","Restaurant servings do not set up the pronoun 'their' referring to restored harbor oysters.","Contradicts the fact that the harbor oysters are not harvested for seafood markets."],"walkthrough":"Clause 1: not safe to eat (negative). Clause 2: ecological value is immense (positive). Negative -> Positive requires concession ('Even though')."}},{"id":46,"passageId":5,"category":"Conventions of Standard English","underlinedText":"providing a living buffer that concrete seawalls—which erode and cannot self-repair—cannot match","prompt":"Which choice correctly punctuates the parenthetical clause?","choices":["NO CHANGE","providing a living buffer that concrete seawalls—which erode and cannot self-repair, cannot match","providing a living buffer that concrete seawalls, which erode and cannot self-repair—cannot match","providing a living buffer; that concrete seawalls—which erode and cannot self-repair—cannot match"],"correct":0,"teach":{"rule":"Enclose a mid-clause parenthetical ('which erode and cannot self-repair') with matching punctuation—either two em-dashes or two commas, never one of each.","whyCorrect":"NO CHANGE uses paired em-dashes around 'which erode and cannot self-repair', keeping the main clause 'that concrete seawalls... cannot match' crystal clear.","traps":["Correct answer","Mismatches an opening dash with a closing comma.","Mismatches an opening comma with a closing dash.","Wrongly inserts a semicolon before the restrictive 'that' clause."],"walkthrough":"Remove the parenthetical to check the skeleton: 'providing a living buffer that concrete seawalls cannot match.' Paired dashes work cleanly."}},{"id":47,"passageId":5,"category":"Conventions of Standard English","underlinedText":"spat, the microscopic larvae","prompt":"Which choice correctly introduces the definition of 'spat'?","choices":["NO CHANGE","spat; the microscopic larvae","spat, which is the microscopic larvae","spat the microscopic larvae"],"correct":0,"teach":{"rule":"Use a comma before a brief defining appositive ('spat, the microscopic larvae that must settle...').","whyCorrect":"NO CHANGE concisely defines the technical term 'spat' as an appositive noun phrase.","traps":["Correct answer","A semicolon cannot precede a noun-phrase fragment.","'which is' disagrees in number with plural 'larvae' and is wordier.","Omitting the comma fuses 'spat' and 'the microscopic larvae' together."],"walkthrough":"'the microscopic larvae that must settle...' defines 'spat'. A simple comma appositive is the cleanest ACT construction."}},{"id":48,"passageId":5,"category":"Conventions of Standard English","underlinedText":"state; yet","prompt":"Which choice correctly joins the two independent clauses while preserving the contrast?","choices":["NO CHANGE","state yet","state, so","state, yet"],"correct":3,"teach":{"rule":"Join two contrasting independent clauses with a comma + coordinating conjunction (FANBOYS: for, and, nor, but, or, yet, so).","whyCorrect":"NO CHANGE uses ', yet' to join the concession ('will never return...') with the counterbalancing progress ('they point out that more than one hundred million oysters...').","traps":["A semicolon should not precede a FANBOYS conjunction ('yet') here.","Omitting the comma before 'yet' creates a run-on between two independent clauses.","', so' implies cause-and-effect instead of contrast.","Correct answer"],"walkthrough":"Both halves are independent clauses expressing contrast -> comma + 'yet' (a FANBOYS conjunction)."}},{"id":49,"passageId":5,"category":"Production of Writing","underlinedText":"For a metropolis long accused of turning its back on its own waterfront, the quiet return of the oyster signals a broader reckoning: urban infrastructure need not always be poured from gray concrete.","prompt":"Does the underlined sentence provide an effective conclusion to the passage?","choices":["No, because it contradicts Paragraph 3's claim that concrete seawalls are superior to living reefs.","Yes, because it explains how New York City restaurants legally dispose of shellfish waste.","Yes, because it connects the oyster restoration project to a broader insight about urban coastal infrastructure.","No, because it shifts abruptly to a complaint about New York City's public school funding."],"correct":2,"teach":{"rule":"An effective conclusion widens the lens from the specific case study (New York oysters) to a resonant takeaway tied to earlier evidence (living reefs vs. concrete seawalls).","whyCorrect":"The sentence ties back directly to Paragraph 3's comparison with concrete seawalls and frames the project as a larger shift in urban infrastructure thinking.","traps":["Paragraph 3 argued that living reefs outperform concrete seawalls, not the reverse.","The sentence says nothing about restaurant waste laws.","Correct answer","Public school funding is never mentioned."],"walkthrough":"Connect 'gray concrete' in the final sentence back to 'concrete seawalls' in Paragraph 3—it neatly unifies the essay."}},{"id":50,"passageId":5,"category":"Production of Writing","underlinedText":"","prompt":"Which of the following questions is NOT answered by the passage?","choices":["Approximately how many gallons of water can a single adult oyster filter in one day?","How long are recycled restaurant shells cured outdoors before being placed in the harbor?","What specific year did New York Harbor's last commercial oyster beds close?","How much money has the Billion Oyster Project raised from private donors since 2014?"],"correct":3,"teach":{"rule":"On 'NOT answered' questions, verify each of the three answered options directly in the text to isolate the missing fact.","whyCorrect":"The passage never mentions the project's budget or private donor fundraising.","traps":["Answered in Paragraph 3: up to fifty gallons a day.","Answered in Paragraph 2: cured outdoors for a year.","Answered in Paragraph 1: closed permanently in 1927.","Correct answer"],"walkthrough":"Check each choice against the text: 50 gallons (P3), 1 year (P2), 1927 (P1). Fundraising amount is never stated."}}]};</script>
+<script>
+(function(){
+"use strict";
+var CFG = window.ACT_CFG, DATA = window.ACT_DATA;
+var PASSAGES = DATA.passages || [], QUESTIONS = DATA.questions;
+var N = QUESTIONS.length, SUBJECT = CFG.subject, LIMIT = CFG.minutes * 60;
+var L = ["A","B","C","D"];
+var STORAGE = CFG.storageKey || SUBJECT;
+var SCORE_KEY = "actPractice.score." + STORAGE;
+var PROGRESS_KEY = "actPractice.progress." + STORAGE;
+var LEARNED_KEY = "actPractice.learned." + STORAGE;
+var app = document.getElementById("app");
+
+/* ---------- storage ---------- */
+function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+/* ---------- theme ---------- */
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); var b = document.getElementById("themeBtn"); if (b) b.textContent = t === "dark" ? "☀ Light" : "☾ Dark"; }
+function initTheme(){ var t = null; try { t = localStorage.getItem("actPractice.theme"); } catch(e){} if (t !== "dark" && t !== "light") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; applyTheme(t); }
+function toggleTheme(){ var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; try { localStorage.setItem("actPractice.theme", t); } catch(e){} applyTheme(t); }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return ""; } }
+function scale(raw){ var S = CFG.scale; if (Array.isArray(S) && typeof S[0] === "number") return S[raw]; var best = 1; for (var i=0;i<S.length;i++) if (raw >= S[i][0]) { best = S[i][1]; break; } return best; }
+function qIndexById(id){ for (var i=0;i<N;i++) if (QUESTIONS[i].id === id) return i; return -1; }
+function passageOf(pid){ for (var i=0;i<PASSAGES.length;i++) if (PASSAGES[i].id === pid) return PASSAGES[i]; return null; }
+function passageLabel(p){ return CFG.passagePrefix ? "Passage " + p.id : ""; }
+var toastTimer = null;
+function toast(msg){ var t = document.getElementById("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); } t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1800); }
+
+/* ---------- state ---------- */
+function freshState(){
+  return { phase:"start", timed:true, cur:0, ans:Array(N).fill(null), elim:QUESTIONS.map(function(){return [false,false,false,false];}), flags:Array(N).fill(false),
+    left:LIMIT, elapsed:0, paused:false, hideTimer:false, nav:false, confirm:false, showCalc:false, showPad:false, pad:"",
+    pane:"passage", hlMode:false, highlights:{}, tab:"summary", coachIdx:0, reviewIdx:0, learned:Array(N).fill(false),
+    drillIdx:0, drillAns:{}, result:null, resumeOffer:null, autoSubmitted:false };
+}
+var S = freshState();
+var tick = null;
+
+function saveProgress(){
+  if (S.phase !== "test") return;
+  lsSet(PROGRESS_KEY, { v:1, timed:S.timed, cur:S.cur, ans:S.ans, elim:S.elim, flags:S.flags, left:S.left, elapsed:S.elapsed, pad:S.pad, highlights:S.highlights, savedAt:new Date().toISOString() });
+}
+function validProgress(p){ return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.elim) && p.elim.length === N && Array.isArray(p.flags) && p.flags.length === N; }
+
+/* ---------- timer ---------- */
+function startTick(){ stopTick(); tick = setInterval(function(){
+  if (S.phase !== "test" || S.paused) return;
+  S.elapsed++;
+  if (S.timed) { S.left--; if (S.left <= 0) { S.left = 0; S.autoSubmitted = true; submit(true); return; } }
+  updateTimerDom();
+  if (S.elapsed % 5 === 0) saveProgress();
+}, 1000); }
+function stopTick(){ if (tick) { clearInterval(tick); tick = null; } }
+function timerText(){ if (S.hideTimer) return "––:––"; return S.timed ? fmt(S.left) : fmt(S.elapsed); }
+function updateTimerDom(){ var el = document.getElementById("timer"); if (!el) return; el.textContent = timerText(); el.classList.toggle("low", S.timed && !S.hideTimer && S.left <= 300); el.title = S.timed ? "Time remaining" : "Time elapsed (untimed)"; }
+
+/* ---------- rendering: passages & figures ---------- */
+function renderEnglishPassage(p, activeId, showKey){
+  var h = '<div class="passage"><div class="tiny">Passage ' + p.id + ' of ' + PASSAGES.length + '</div><h2>' + esc(p.title) + '</h2>';
+  p.paragraphs.forEach(function(par){
+    var re = /\{\{(\d+):(.*?)\}\}/g, last = 0, m, out = "";
+    while ((m = re.exec(par)) !== null) {
+      out += esc(par.slice(last, m.index));
+      var id = parseInt(m[1], 10), qi = qIndexById(id), qq = qi >= 0 ? QUESTIONS[qi] : null;
+      var text = m[2];
+      if (showKey && qq) text = qq.choices[qq.correct] === "NO CHANGE" ? m[2] : qq.choices[qq.correct];
+      out += '<span class="seg' + (id === activeId ? " active" : "") + (showKey ? " key" : "") + '" data-seg="' + id + '" title="Question ' + id + '"><sup>' + id + '</sup>' + esc(text) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += esc(par.slice(last));
+    h += '<p>' + out + '</p>';
+  });
+  if (showKey) h += '<div class="tiny" style="font-family:sans-serif">The passage shows the correct choice in each underlined part.</div>';
+  return h + '</div>';
+}
+function renderReadingPassage(p, interactive){
+  var hl = S.highlights[p.id] || [];
+  var h = '<div class="passage' + (interactive && S.hlMode ? " hlmode" : "") + '"><div class="tiny" style="font-family:sans-serif">Passage ' + p.id + ' of ' + PASSAGES.length + ' · ' + esc(p.type) + '</div><h2>' + esc(p.title) + '</h2>';
+  p.paragraphs.forEach(function(par, pi){
+    var body = par, sub = "";
+    var pm = /^PASSAGE ([AB]) — /.exec(par);
+    if (pm) { sub = '<div class="subhead">Passage ' + pm[1] + '</div>'; body = par.slice(pm[0].length); }
+    h += sub + '<p class="para' + (hl[pi] ? " hl" : "") + '"' + (interactive ? ' data-para="' + pi + '" data-pid="' + p.id + '"' : "") + '><sup class="pnum">' + (pi + 1) + '</sup>' + esc(body) + '</p>';
+  });
+  return h + '</div>';
+}
+function niceMax(rawMax){ var step = Math.pow(10, Math.floor(Math.log10(rawMax))); return Math.ceil(rawMax / step * 1.05 / 0.5) * 0.5 * step || 1; }
+function renderChart(chart){
+  var W = 480, H = 270, Lp = 50, R = 14, T = 14, B = 46;
+  var all = []; chart.series.forEach(function(s){ all = all.concat(s.values); });
+  var yMax = niceMax(Math.max.apply(null, all.concat([1])));
+  var pw = W - Lp - R, ph = H - T - B, n = chart.x.length, ticks = 5;
+  var cols = ["var(--s1)","var(--s2)","var(--s3)"];
+  var yOf = function(v){ return T + ph - (v / yMax) * ph; };
+  var isCol = chart.type === "columns";
+  var xOf = function(i){ return isCol ? Lp + (pw / n) * i + pw / n / 2 : Lp + (n === 1 ? pw / 2 : (pw * i) / (n - 1) * 0.94 + pw * 0.03); };
+  var g = "";
+  for (var i = 0; i <= ticks; i++) { var v = (yMax / ticks) * i; g += '<line x1="' + Lp + '" x2="' + (W - R) + '" y1="' + yOf(v) + '" y2="' + yOf(v) + '" stroke="var(--border)"/>' + '<text x="' + (Lp - 6) + '" y="' + (yOf(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + Number(v.toFixed(2)) + '</text>'; }
+  g += '<line x1="' + Lp + '" x2="' + Lp + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="var(--border2)"/><line x1="' + Lp + '" x2="' + (W - R) + '" y1="' + T + ph + '" y2="' + (T + ph) + '" stroke="var(--border2)"/>';
+  chart.x.forEach(function(xv, i){ g += '<text x="' + xOf(i) + '" y="' + (T + ph + 16) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(xv) + '</text>'; });
+  g += '<text x="' + (Lp + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="var(--text)">' + esc(chart.xLabel) + '</text>';
+  g += '<text transform="translate(14,' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text)">' + esc(chart.yLabel) + '</text>';
+  if (isCol) {
+    var gw = pw / n, k = chart.series.length, bw = Math.min(40, (gw * 0.7) / k);
+    chart.series.forEach(function(s, si){ s.values.forEach(function(v, i){ var cx = Lp + gw * i + gw / 2 + (si - (k - 1) / 2) * bw; g += '<rect x="' + (cx - bw / 2) + '" y="' + yOf(v) + '" width="' + (bw - 2) + '" height="' + (T + ph - yOf(v)) + '" fill="' + cols[si % 3] + '" rx="2"/>'; }); });
+  } else {
+    chart.series.forEach(function(s, si){
+      g += '<polyline fill="none" stroke="' + cols[si % 3] + '" stroke-width="2.5" points="' + s.values.map(function(v, i){ return xOf(i) + "," + yOf(v); }).join(" ") + '"/>';
+      s.values.forEach(function(v, i){ g += '<circle cx="' + xOf(i) + '" cy="' + yOf(v) + '" r="4" fill="' + cols[si % 3] + '" stroke="var(--panel)" stroke-width="1.5"/>'; });
+    });
+  }
+  var legend = "";
+  if (chart.series.length > 1) { legend = '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px" class="muted">' + chart.series.map(function(s, si){ return '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:' + cols[si % 3] + ';display:inline-block"></span>' + esc(s.name) + '</span>'; }).join("") + '</div>'; }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:520px;height:auto;display:block" role="img" aria-label="' + esc(chart.yLabel + " vs " + chart.xLabel) + '" font-family="-apple-system,Segoe UI,Roboto,sans-serif">' + g + '</svg>' + legend;
+}
+function renderDataTable(cols, rows){
+  return '<div class="tblwrap"><table class="data"><thead><tr>' + cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+}
+function renderSciencePassage(p){
+  var h = '<div class="passage" style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:15px"><div class="tiny">Passage ' + p.id + ' of ' + PASSAGES.length + ' · ' + esc(p.type) + '</div><h2 style="font-size:20px">' + esc(p.title) + '</h2>';
+  p.blocks.forEach(function(b){
+    if (b.kind === "text") h += '<div style="margin-bottom:12px">' + (b.heading ? '<div style="font-weight:600;font-style:italic;margin-bottom:4px">' + esc(b.heading) + '</div>' : "") + '<p style="line-height:1.6">' + esc(b.text) + '</p></div>';
+    else if (b.kind === "viewpoint") h += '<div class="viewpoint"><b>' + esc(b.name) + '</b><p style="line-height:1.6">' + esc(b.text) + '</p></div>';
+    else if (b.kind === "table") h += '<div style="margin-bottom:12px"><div class="cap">' + esc(b.title) + '</div>' + renderDataTable(b.columns, b.rows) + '</div>';
+    else if (b.kind === "chart") h += '<div style="margin-bottom:12px"><div class="cap">' + esc(b.title) + '</div>' + renderChart(b.chart) + '</div>';
+  });
+  return h + '</div>';
+}
+function renderFigure(f){
+  var st = 'stroke="var(--text)"', tx = 'fill="var(--text)" font-size="13" font-family="-apple-system,Segoe UI,Roboto,sans-serif"';
+  var body = "";
+  if (f.kind === "rightTriangle") body = '<g><polygon points="40,150 200,150 40,40" fill="none" ' + st + ' stroke-width="2"/><polyline points="40,135 55,135 55,150" fill="none" ' + st + '/><text x="14" y="100" ' + tx + '>' + esc(f.legs && f.legs[0]) + '</text><text x="112" y="170" ' + tx + '>' + esc(f.legs && f.legs[1]) + '</text><text x="128" y="88" ' + tx + '>' + esc(f.hyp) + '</text></g>';
+  else if (f.kind === "circle") body = '<g><circle cx="120" cy="95" r="70" fill="none" ' + st + ' stroke-width="2"/><line x1="120" y1="95" x2="190" y2="95" ' + st + '/><circle cx="120" cy="95" r="3" fill="var(--text)"/><text x="140" y="88" ' + tx + '>' + esc(f.label) + '</text></g>';
+  else if (f.kind === "triangleAngles") body = '<g><polygon points="30,160 220,160 120,30" fill="none" ' + st + ' stroke-width="2"/><text x="44" y="152" ' + tx + '>' + esc(f.angles && f.angles[0]) + '</text><text x="176" y="152" ' + tx + '>' + esc(f.angles && f.angles[1]) + '</text><text x="114" y="58" ' + tx + '>' + esc(f.angles && f.angles[2]) + '</text></g>';
+  else if (f.kind === "similar") body = '<g><polygon points="20,150 90,150 20,100" fill="none" ' + st + ' stroke-width="2"/><text x="48" y="168" ' + tx + '>' + esc(f.small && f.small[0]) + '</text><text x="2" y="130" ' + tx + '>' + esc(f.small && f.small[1]) + '</text><polygon points="120,160 240,160 120,40" fill="none" ' + st + ' stroke-width="2"/><text x="172" y="178" ' + tx + '>' + esc(f.large && f.large[0]) + '</text><text x="100" y="105" ' + tx + '>' + esc(f.large && f.large[1]) + '</text></g>';
+  else if (f.kind === "sector") body = '<g><circle cx="120" cy="100" r="75" fill="none" ' + st + ' stroke-width="2"/><line x1="120" y1="100" x2="195" y2="100" ' + st + '/><line x1="120" y1="100" x2="157" y2="35" ' + st + '/><text x="132" y="80" ' + tx + '>' + esc(f.angle) + '</text><text x="150" y="116" ' + tx + '>r = ' + esc(f.r) + '</text></g>';
+  else if (f.kind === "coord") {
+    var pts = f.points || [], X = function(x){ return 30 + x * 28; }, Y = function(y){ return 200 - y * 24; }, i;
+    for (i = 0; i <= 7; i++) { body += '<line x1="' + X(i) + '" y1="' + Y(0) + '" x2="' + X(i) + '" y2="' + Y(7) + '" stroke="var(--text)" stroke-opacity="0.2"/>'; body += '<line x1="' + X(0) + '" y1="' + Y(i) + '" x2="' + X(7) + '" y2="' + Y(i) + '" stroke="var(--text)" stroke-opacity="0.2"/>'; }
+    body += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(7.3) + '" y2="' + Y(0) + '" ' + st + '/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(7.3) + '" ' + st + '/>';
+    if (pts.length >= 2) body += '<line x1="' + X(pts[0][0]) + '" y1="' + Y(pts[0][1]) + '" x2="' + X(pts[1][0]) + '" y2="' + Y(pts[1][1]) + '" ' + st + ' stroke-dasharray="4 3"/>';
+    pts.forEach(function(p){ body += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4" fill="var(--text)"/><text x="' + (X(p[0]) + 7) + '" y="' + (Y(p[1]) - 6) + '" ' + tx + '>(' + p[0] + ', ' + p[1] + ')</text>'; });
+  }
+  return '<div class="figbox"><svg viewBox="0 0 250 200" width="250" height="200" role="img" aria-label="Diagram" style="max-width:100%">' + body + '</svg></div>';
+}
+function renderQuestionExtras(q){
+  var h = "";
+  if (q.table) h += renderDataTable(q.table.headers, q.table.rows);
+  if (q.figure) h += renderFigure(q.figure);
+  return h;
+}
+function renderContext(q, showKey, open){
+  if (!PASSAGES.length) return "";
+  var p = passageOf(q.passageId); if (!p) return "";
+  var inner = SUBJECT === "english" ? renderEnglishPassage(p, q.id, showKey) : SUBJECT === "reading" ? renderReadingPassage(p, false) : renderSciencePassage(p);
+  return '<details class="ctx"' + (open ? " open" : "") + '><summary>Show passage: ' + esc(p.title) + '</summary><div style="margin-top:10px">' + inner + '</div></details>';
+}
+function passageForCurrent(){ var q = QUESTIONS[S.cur]; return passageOf(q.passageId); }
+
+/* ---------- choices ---------- */
+function choicesHtml(qi, opts){
+  // opts: {selected, elim, reveal, drillPick}
+  var q = QUESTIONS[qi], h = '<div class="choices">';
+  q.choices.forEach(function(c, j){
+    var cls = "choice";
+    if (opts.reveal) { if (j === q.correct) cls += " ok"; else if (j === opts.selected) cls += " bad"; }
+    else { if (j === opts.selected) cls += " sel"; if (opts.elim && opts.elim[j]) cls += " out"; }
+    h += '<div class="' + cls + '"><button type="button" class="pick" data-act="' + (opts.drill ? "drillpick" : "pick") + '" data-j="' + j + '"' + (opts.reveal ? " disabled" : "") + ' aria-pressed="' + (j === opts.selected) + '"><span class="letter">' + L[j] + '</span><span class="ctext">' + esc(c) + '</span></button>';
+    if (!opts.reveal && !opts.drill) h += '<button type="button" class="elim' + (opts.elim && opts.elim[j] ? " on" : "") + '" data-act="elim" data-j="' + j + '" title="Cross out choice ' + L[j] + '" aria-label="Cross out choice ' + L[j] + '">' + L[j] + '</button>';
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+
+/* ---------- top bars ---------- */
+function themeBtnHtml(){ return '<button type="button" class="btn small" id="themeBtn" data-act="theme">☾ Dark</button>'; }
+function hubLink(cls){ return '<a class="btn small ' + (cls || "") + '" href="./index.html">← Doc Adams’ ACT Test Support</a>'; }
+
+/* ---------- start screen ---------- */
+function renderStart(){
+  var last = lsGet(SCORE_KEY);
+  var prog = S.resumeOffer;
+  var h = '<div class="topbar"><div class="inner">' + hubLink() + '<div class="spacer"></div>' + themeBtnHtml() + '</div></div>';
+  h += '<div class="start"><div class="tiny" style="text-transform:uppercase;letter-spacing:.08em">Doc Adams’ ACT Test Support · ' + esc(CFG.setLabel || "Practice Test") + '</div><h1>' + esc(CFG.title) + '</h1>';
+  h += '<p class="muted">' + esc(CFG.blurb) + '</p>';
+  if (prog) {
+    var answered = prog.ans.filter(function(a){ return a !== null; }).length;
+    h += '<div class="panel" style="padding:16px;margin:14px 0;border-color:var(--accent)"><b>You have an unfinished attempt</b><div class="small muted">' + answered + ' of ' + N + ' answered · ' + (prog.timed ? fmt(prog.left) + " remaining" : "untimed, " + fmt(prog.elapsed) + " elapsed") + ' · saved ' + esc(fmtDate(prog.savedAt)) + '</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" data-act="resume">Resume test</button><button class="btn" data-act="discard">Discard saved attempt</button></div></div>';
+  }
+  h += '<div class="panel" style="padding:18px;margin:14px 0"><div style="font-weight:600">What\'s on this test</div><ul class="clean small">' + CFG.about.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+  h += '<div class="panel" style="padding:18px;margin:14px 0"><div style="font-weight:600">Test tools</div><ul class="clean small">' + CFG.tools.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '<li>After you submit: estimated 1–36 score, reporting-category breakdown, the <b>Missed Questions Coach</b>, a <b>Retry Missed Questions</b> drill, and a review of all ' + N + ' questions.</li></ul></div>';
+  h += '<div style="font-weight:600;margin-top:18px">Choose a mode</div><div class="mode"><button type="button" data-act="mode" data-v="timed" class="' + (S.timed ? "on" : "") + '"><b>⏱ Timed</b><span>' + CFG.minutes + ' minutes, like the real ACT. The test submits automatically when time runs out.</span></button><button type="button" data-act="mode" data-v="untimed" class="' + (!S.timed ? "on" : "") + '"><b>∞ Untimed</b><span>No time limit. A stopwatch tracks how long you take.</span></button></div>';
+  h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn primary" data-act="begin" style="padding:11px 22px;font-size:16px">Start ' + (S.timed ? "Timed" : "Untimed") + ' Test</button>' + hubLink() + '</div>';
+  if (last) h += '<div class="panel" style="padding:14px 18px;margin-top:18px"><span class="muted small">Your latest saved score:</span> <b style="font-size:20px;color:var(--accent)">' + last.scale + '</b> <span class="small muted">(' + last.raw + '/' + last.total + ' correct · ' + (last.timed ? "timed" : "untimed") + ' · ' + esc(fmtDate(last.finishedAt)) + ')</span></div>';
+  h += '<p class="tiny" style="margin-top:24px">Unofficial practice material. Not affiliated with or endorsed by ACT, Inc.</p></div>';
+  return h;
+}
+
+/* ---------- test screen ---------- */
+function navigatorHtml(mode){
+  var h = '<div class="navigator">';
+  QUESTIONS.forEach(function(q, i){
+    var cls = "";
+    if (mode === "test") { if (S.ans[i] !== null) cls += " answered"; if (i === S.cur) cls += " cur"; }
+    h += '<button type="button" class="' + cls + '" data-act="goto" data-i="' + i + '" aria-label="Go to question ' + q.id + '">' + q.id + (S.flags[i] ? '<span class="flag">🚩</span>' : "") + '</button>';
+  });
+  return h + '</div>';
+}
+function renderTest(){
+  var q = QUESTIONS[S.cur];
+  var answered = S.ans.filter(function(a){ return a !== null; }).length;
+  var split = PASSAGES.length > 0;
+  var h = '<div class="topbar testbar"><div class="inner">' + hubLink() + '<div class="brand"><span class="logo">ACT</span><span class="hide-m">' + esc(CFG.short) + ' · ' + (S.timed ? "Timed" : "Untimed") + '</span></div><div class="spacer"></div>';
+  h += '<div class="timer' + (S.timed && !S.hideTimer && S.left <= 300 ? " low" : "") + '" id="timer" aria-live="off">' + timerText() + '</div>';
+  h += '<button class="btn small" data-act="hideTimer">' + (S.hideTimer ? "Show timer" : "Hide timer") + '</button><button class="btn small" data-act="pause">Pause</button>';
+  if (CFG.calculator) h += '<button class="btn small' + (S.showCalc ? " on" : "") + '" data-act="calc">Calculator</button><button class="btn small' + (S.showPad ? " on" : "") + '" data-act="pad">Scratchpad</button>';
+  h += '<button class="btn small' + (S.nav ? " on" : "") + '" data-act="nav">Navigator</button>' + themeBtnHtml() + '<button class="btn small primary" data-act="askSubmit">Submit</button></div></div>';
+  if (S.nav) {
+    h += '<div class="panel navpanel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Question Navigator</b><span class="small muted">' + answered + ' of ' + N + ' answered</span></div>' + navigatorHtml("test") + '<div class="legend"><span><i style="background:var(--accent-soft);border-color:var(--accent)"></i>Answered</span><span><i></i>Unanswered</span><span>🚩 Flagged for review</span></div></div>';
+  }
+  if (split) h += '<div class="mobiletabs"><button class="btn small' + (S.pane === "passage" ? " on" : "") + '" data-act="pane" data-v="passage">Passage</button><button class="btn small' + (S.pane === "question" ? " on" : "") + '" data-act="pane" data-v="question">Question ' + q.id + '</button></div>';
+  var tools = CFG.calculator && (S.showCalc || S.showPad);
+  h += '<div class="layout ' + (split ? "split" : "tools" + (tools ? "" : " notools")) + '">';
+  if (split) {
+    var p = passageForCurrent();
+    var ph = "";
+    if (SUBJECT === "english") ph = renderEnglishPassage(p, q.id, false);
+    else if (SUBJECT === "reading") {
+      ph = '<div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="btn small' + (S.hlMode ? " on" : "") + '" data-act="hlmode">🖍 Highlight mode: ' + (S.hlMode ? "On" : "Off") + '</button></div>' + (S.hlMode ? '<div class="tiny" style="margin-bottom:6px">Click a paragraph to highlight or un-highlight it.</div>' : "") + renderReadingPassage(p, true);
+    } else ph = renderSciencePassage(p);
+    h += '<section class="pane scrollpane' + (S.pane === "question" ? " hide-m" : "") + '" id="passagePane" aria-label="Passage">' + ph + '</section>';
+  }
+  // question pane
+  h += '<section class="pane' + (split && S.pane === "passage" ? " hide-m" : "") + '" aria-label="Question">';
+  h += '<div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">of ' + N + (q.passageId ? ' · Passage ' + q.passageId : "") + ' · ' + esc(q.category) + '</span></div><button class="btn small' + (S.flags[S.cur] ? " on" : "") + '" data-act="flag">' + (S.flags[S.cur] ? "🚩 Flagged" : "⚐ Flag for review") + '</button></div>';
+  if (SUBJECT === "english" && q.underlinedText) h += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h += choicesHtml(S.cur, { selected: S.ans[S.cur], elim: S.elim[S.cur] });
+  h += '<div class="tiny" style="margin-top:8px">Click a selected answer again to clear it. Use the crossed-out letter buttons to eliminate choices. Keyboard: A–D or 1–4 to answer, ← → to move.</div>';
+  h += '<div class="navrow"><button class="btn" data-act="prev"' + (S.cur === 0 ? " disabled" : "") + '>← Previous</button><div style="display:flex;gap:8px">' + (S.cur < N - 1 ? '<button class="btn primary" data-act="next">Next →</button>' : '<button class="btn primary" data-act="askSubmit">Submit Test</button>') + '</div></div>';
+  h += '</section>';
+  if (tools) {
+    h += '<aside class="tools-col">';
+    if (S.showCalc) h += calculatorHtml();
+    if (S.showPad) h += '<div class="panel pad" style="padding:12px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>Scratchpad</b><button class="btn small" data-act="padclear">Clear</button></div><textarea id="padArea" rows="10" aria-label="Scratchpad" placeholder="Work out problems here...">' + esc(S.pad) + '</textarea></div>';
+    h += '</aside>';
+  }
+  h += '</div>';
+  if (S.confirm) {
+    var un = N - answered, fl = S.flags.filter(Boolean).length;
+    h += '<div class="dialog-bg" data-act="cancelSubmit"><div class="dialog" role="dialog" aria-modal="true"><h2 style="font-size:20px">Submit your test?</h2><p>You have answered <b>' + answered + ' of ' + N + '</b> questions.' + (un ? ' <b>' + un + '</b> unanswered question' + (un > 1 ? "s" : "") + ' will be scored as incorrect.' : "") + (fl ? ' ' + fl + ' flagged for review.' : "") + '</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-act="cancelSubmit">Keep working</button><button class="btn primary" data-act="submit">Submit Test</button></div></div></div>';
+  }
+  if (S.paused) h += '<div class="overlay"><div class="panel"><h2>Test paused</h2><p class="muted">The timer is stopped and your questions are hidden.</p><button class="btn primary" data-act="pause">Resume test</button></div></div>';
+  return h;
+}
+
+/* ---------- calculator ---------- */
+var calcExpr = "", calcOut = "", calcDeg = true;
+function calculatorHtml(){
+  var keys = ["7","8","9","/","sin(","4","5","6","*","cos(","1","2","3","-","tan(","0",".","(",")","sqrt(","+","^","pi","e","log(","ln("];
+  var h = '<div class="panel calc" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Calculator</b><button class="btn small" data-act="calcdeg" id="calcDeg">' + (calcDeg ? "DEG" : "RAD") + '</button></div>';
+  h += '<input class="disp" id="calcExpr" value="' + esc(calcExpr) + '" aria-label="Calculator expression" placeholder="e.g. 3+4*2 or sqrt(2)" autocomplete="off">';
+  h += '<div class="out" id="calcOut">' + (calcOut === "" ? "&nbsp;" : "= " + esc(calcOut)) + '</div><div class="keys">';
+  keys.forEach(function(k){ h += '<button type="button" data-act="calckey" data-k="' + esc(k) + '">' + esc(k) + '</button>'; });
+  h += '<button type="button" data-act="calcclear">C</button><button type="button" data-act="calcback">⌫</button><button type="button" data-act="calceq" style="grid-column:span 3;background:var(--accent);color:var(--accent-ink)">=</button></div></div>';
+  return h;
+}
+function calcEvaluate(){
+  try {
+    var s = calcExpr.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/\^/g, "**").replace(/π/g, "(Math.PI)").replace(/pi/g, "(Math.PI)").replace(/(^|[^a-z])e(?![a-z])/g, "$1(Math.E)");
+    var k = calcDeg ? "(Math.PI/180)*" : "";
+    s = s.replace(/sin\(/g, "Math.sin(" + k).replace(/cos\(/g, "Math.cos(" + k).replace(/tan\(/g, "Math.tan(" + k).replace(/sqrt\(/g, "Math.sqrt(").replace(/log\(/g, "Math.log10(").replace(/ln\(/g, "Math.log(");
+    if (!/^[0-9+\-*\/().,\sA-Za-z]*$/.test(s) || !s.trim()) throw new Error("bad");
+    var v = Function('"use strict"; return (' + s + ");")();
+    calcOut = typeof v === "number" && isFinite(v) ? String(Math.round(v * 1e10) / 1e10) : "Error";
+  } catch (e) { calcOut = "Error"; }
+  var o = document.getElementById("calcOut"); if (o) o.textContent = "= " + calcOut;
+}
+function calcSync(){ var i = document.getElementById("calcExpr"); if (i) i.value = calcExpr; }
+
+/* ---------- results ---------- */
+function missedIdx(){ var m = []; for (var i = 0; i < N; i++) if (S.ans[i] !== QUESTIONS[i].correct) m.push(i); return m; }
+function submit(auto){
+  stopTick();
+  var raw = 0; for (var i = 0; i < N; i++) if (S.ans[i] === QUESTIONS[i].correct) raw++;
+  S.result = { raw: raw, scale: scale(raw), skipped: S.ans.filter(function(a){ return a === null; }).length, used: S.timed ? LIMIT - S.left : S.elapsed, timed: S.timed, auto: !!auto };
+  S.phase = "results"; S.confirm = false; S.paused = false; S.nav = false; S.tab = "summary"; S.coachIdx = 0; S.reviewIdx = 0; S.drillIdx = 0; S.drillAns = {};
+  var learned = lsGet(LEARNED_KEY); S.learned = Array.isArray(learned) && learned.length === N ? learned : Array(N).fill(false);
+  lsSet(SCORE_KEY, { subject: STORAGE, scale: S.result.scale, raw: raw, total: N, timed: S.timed, usedSeconds: S.result.used, finishedAt: new Date().toISOString() });
+  lsDel(PROGRESS_KEY);
+  render(); window.scrollTo(0, 0);
+}
+function resultsHeader(){
+  return '<div class="topbar"><div class="inner">' + hubLink() + '<div class="brand"><span class="logo">ACT</span><span>' + esc(CFG.short) + ' · Results</span></div><div class="spacer"></div>' + themeBtnHtml() + '</div></div>';
+}
+function renderSummary(){
+  var r = S.result, missed = missedIdx();
+  var h = '<div class="panel" style="padding:20px"><h1 style="font-size:28px">' + esc(CFG.short) + ' Results</h1>';
+  if (r.auto) h += '<div class="ex-block ex-trap"><b>Time expired.</b> Your test was submitted automatically.</div>';
+  h += '<p>You answered <b>' + r.raw + ' of ' + N + '</b> correctly (' + Math.round(r.raw / N * 100) + '%). Your estimated ' + esc(CFG.short) + ' scale score is <b>' + r.scale + '</b> out of 36.</p>';
+  h += '<div class="results-grid"><div class="big hero-score"><div class="v">' + r.scale + '</div><div class="l">Estimated scale score (1–36)</div></div><div class="big"><div class="v">' + r.raw + '/' + N + '</div><div class="l">Raw score</div></div><div class="big"><div class="v">' + Math.round(r.raw / N * 100) + '%</div><div class="l">Accuracy</div></div><div class="big"><div class="v">' + fmt(r.used) + '</div><div class="l">' + (r.timed ? "Time used of " + fmt(LIMIT) : "Time used (untimed)") + '</div></div><div class="big"><div class="v">' + r.skipped + '</div><div class="l">Skipped</div></div></div>';
+  h += '<h2 style="font-size:18px;margin-top:22px">By reporting category</h2><div class="bars">';
+  CFG.categories.forEach(function(c){
+    var idx = []; for (var i = 0; i < N; i++) if (QUESTIONS[i].category === c) idx.push(i);
+    var ok = idx.filter(function(i){ return S.ans[i] === QUESTIONS[i].correct; }).length;
+    var pct = idx.length ? Math.round(ok / idx.length * 100) : 0;
+    h += '<div class="bar"><div class="lab"><span>' + esc(c) + '</span><span><b>' + ok + '/' + idx.length + '</b> · ' + pct + '%</span></div><div class="track"><div class="fill" style="width:' + pct + '%"></div></div></div>';
+  });
+  h += '</div><p class="tiny" style="margin-top:16px">The scale score is an estimate from an approximate conversion and is not an official ACT score. It has been saved and will appear on the Test Hub.</p>';
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">';
+  if (missed.length) h += '<button class="btn primary" data-act="tab" data-v="coach">Open Missed Questions Coach (' + missed.length + ')</button><button class="btn" data-act="tab" data-v="drill">Retry Missed Questions</button>';
+  else h += '<p style="color:var(--ok);font-weight:600">Perfect score — nothing missed! You can still review all ' + N + ' questions.</p>';
+  h += '<button class="btn" data-act="tab" data-v="all">Review All ' + N + '</button><a class="btn" href="./index.html">View composite score on Test Hub →</a></div></div>';
+  return h;
+}
+function choiceLabel(q, j){ return j === null || j === undefined ? "Skipped" : L[j] + ". " + q.choices[j]; }
+function explainHtml(i, opts){
+  var q = QUESTIONS[i], a = S.ans[i], ok = a === q.correct;
+  var h = '<div class="panel explain"><div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">' + (q.passageId ? 'Passage ' + q.passageId + ' · ' : "") + esc(q.category) + '</span></div>' + (ok ? '<span class="tag" style="background:var(--ok-soft);color:var(--ok)">✓ Correct</span>' : '<span class="tag" style="background:var(--bad-soft);color:var(--bad)">' + (a === null ? "Skipped" : "✗ Incorrect") + '</span>') + '</div>';
+  if (SUBJECT === "english" && q.underlinedText) h += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h += choicesHtml(i, { selected: a, reveal: true });
+  h += '<div class="ansline"><span class="' + (ok ? "a-ok" : "a-bad") + '">Your answer: ' + esc(choiceLabel(q, a)) + '</span><span class="a-ok">Correct answer: ' + esc(choiceLabel(q, q.correct)) + '</span></div>';
+  h += renderContext(q, SUBJECT === "english", !ok);
+  var t = q.teach;
+  h += '<div class="ex-block ex-rule"><h4>' + (SUBJECT === "math" ? "Key formula / concept" : "Core rule") + '</h4>' + esc(t.rule || t.formula) + '</div>';
+  h += '<div class="ex-block ex-why"><h4>Why ' + L[q.correct] + ' is correct</h4>' + esc(t.whyCorrect) + '</div>';
+  if (!ok) {
+    var trap = a === null ? "This question was left blank. Work through it below, then try it again in the retry drill." : t.traps[a];
+    h += '<div class="ex-block ex-trap"><h4>' + (a === null ? "Why it was missed" : "Why " + L[a] + " was a trap") + '</h4>' + esc(trap) + '</div>';
+  }
+  h += '<div class="ex-block ex-walk"><h4>Step-by-step walkthrough</h4>' + esc(t.walkthrough) + '</div>';
+  h += '<details class="ctx"><summary>See why each choice is right or wrong</summary><ul class="traps">';
+  q.choices.forEach(function(c, j){
+    var cls = j === q.correct ? "right" : (j === a ? "yours" : "");
+    h += '<li class="' + cls + '"><b>' + L[j] + '.</b> ' + esc(c) + ' — ' + esc(j === q.correct ? "Correct answer. " + t.whyCorrect : t.traps[j]) + (j === a && j !== q.correct ? ' <b>(your answer)</b>' : "") + '</li>';
+  });
+  h += '</ul></details></div>';
+  return h;
+}
+function renderCoach(){
+  var missed = missedIdx();
+  if (!missed.length) return '<div class="panel explain"><p style="color:var(--ok);font-weight:600">You didn\'t miss any questions. Great work!</p><button class="btn" data-act="tab" data-v="all">Review All ' + N + '</button></div>';
+  if (S.coachIdx >= missed.length) S.coachIdx = missed.length - 1;
+  var i = missed[S.coachIdx], learnedCount = missed.filter(function(k){ return S.learned[k]; }).length;
+  var h = '<div class="panel" style="padding:16px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><div><b>Missed Questions Coach</b><div class="small muted">Missed question ' + (S.coachIdx + 1) + ' of ' + missed.length + ' · ' + learnedCount + ' marked as learned</div></div><button class="btn small" data-act="tab" data-v="drill">Retry Missed Questions →</button></div>';
+  h += '<div class="navigator" style="margin-top:10px">' + missed.map(function(k, n){ return '<button type="button" class="' + (n === S.coachIdx ? "cur " : "") + (S.learned[k] ? "ok" : "bad") + '" data-act="coachgo" data-i="' + n + '">' + (S.learned[k] ? "✓ " : "") + QUESTIONS[k].id + '</button>'; }).join("") + '</div></div>';
+  h += explainHtml(i);
+  h += '<div class="navrow"><button class="btn" data-act="coachprev"' + (S.coachIdx === 0 ? " disabled" : "") + '>← Previous</button><button class="btn ' + (S.learned[i] ? "ok" : "") + '" data-act="learned">' + (S.learned[i] ? "✓ Learned" : "Mark as Learned") + '</button><button class="btn primary" data-act="coachnext"' + (S.coachIdx === missed.length - 1 ? " disabled" : "") + '>Next →</button></div>';
+  return h;
+}
+function renderDrill(){
+  var missed = missedIdx();
+  if (!missed.length) return '<div class="panel explain"><p style="color:var(--ok);font-weight:600">Nothing to retry — you got every question right!</p></div>';
+  var attempted = missed.filter(function(k){ return S.drillAns[k] !== undefined; }).length;
+  var right = missed.filter(function(k){ return S.drillAns[k] === QUESTIONS[k].correct; }).length;
+  if (S.drillIdx >= missed.length) {
+    var still = missed.filter(function(k){ return S.drillAns[k] !== QUESTIONS[k].correct; });
+    var h = '<div class="panel explain" style="text-align:center"><h2>Retry drill complete</h2><div class="results-grid"><div class="big hero-score"><div class="v">' + right + '/' + missed.length + '</div><div class="l">Correct on retry</div></div><div class="big"><div class="v">' + still.length + '</div><div class="l">Still need practice</div></div></div>';
+    h += '<div class="navigator" style="margin-top:16px">' + missed.map(function(k, n){ return '<button type="button" class="' + (S.drillAns[k] === QUESTIONS[k].correct ? "ok" : "bad") + '" data-act="drillgo" data-i="' + n + '">' + QUESTIONS[k].id + '</button>'; }).join("") + '</div>';
+    h += '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px"><button class="btn primary" data-act="drillrestart">Retry again</button><button class="btn" data-act="tab" data-v="coach">Back to Missed Questions Coach</button><a class="btn" href="./index.html">← Back to Test Hub</a></div></div>';
+    return h;
+  }
+  var i = missed[S.drillIdx], q = QUESTIONS[i], pick = S.drillAns[i], done = pick !== undefined;
+  var h2 = '<div class="panel" style="padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b>Retry Missed Questions</b><div class="small muted">Question ' + (S.drillIdx + 1) + ' of ' + missed.length + '</div></div><div class="small muted">Drill score: ' + right + ' correct of ' + attempted + ' attempted</div></div>';
+  h2 += '<div class="panel explain"><div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">' + (q.passageId ? 'Passage ' + q.passageId + ' · ' : "") + esc(q.category) + '</span></div></div>';
+  if (SUBJECT === "english") h2 += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h2 += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h2 += choicesHtml(i, { selected: done ? pick : null, reveal: done, drill: true });
+  h2 += renderContext(q, false, true);
+  if (done) {
+    var ok = pick === q.correct;
+    h2 += '<div class="ex-block ' + (ok ? "ex-why" : "ex-trap") + '"><h4>' + (ok ? "Correct!" : "Not quite — you chose " + L[pick]) + '</h4>' + esc(ok ? q.teach.whyCorrect : q.teach.traps[pick]) + '</div>';
+    if (!ok) h2 += '<div class="ex-block ex-why"><h4>Correct answer: ' + L[q.correct] + '</h4>' + esc(q.teach.whyCorrect) + '</div><div class="ex-block ex-walk"><h4>Step-by-step walkthrough</h4>' + esc(q.teach.walkthrough) + '</div>';
+  }
+  h2 += '</div><div class="navrow"><button class="btn" data-act="drillprev"' + (S.drillIdx === 0 ? " disabled" : "") + '>← Previous</button>' + (done ? '<button class="btn" data-act="drillretryone">Try this one again</button>' : "") + '<button class="btn primary" data-act="drillnext"' + (!done ? " disabled" : "") + '>' + (S.drillIdx === missed.length - 1 ? "See drill results" : "Next →") + '</button></div>';
+  return h2;
+}
+function renderAll(){
+  var i = S.reviewIdx, h = '<div class="panel" style="padding:16px;margin-bottom:14px"><b>Review All ' + N + ' Questions</b><div class="navigator" style="margin-top:10px">';
+  QUESTIONS.forEach(function(q, k){ h += '<button type="button" class="' + (k === i ? "cur " : "") + (S.ans[k] === q.correct ? "ok" : "bad") + '" data-act="reviewgo" data-i="' + k + '">' + q.id + '</button>'; });
+  h += '</div><div class="legend"><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>Incorrect or skipped</span></div></div>';
+  h += explainHtml(i);
+  h += '<div class="navrow"><button class="btn" data-act="reviewprev"' + (i === 0 ? " disabled" : "") + '>← Previous</button><button class="btn primary" data-act="reviewnext"' + (i === N - 1 ? " disabled" : "") + '>Next →</button></div>';
+  return h;
+}
+function renderResults(){
+  var missed = missedIdx();
+  var h = resultsHeader() + '<div class="results"><div class="tabs">';
+  [["summary","Score Summary"],["coach","Missed Questions Coach" + (missed.length ? " (" + missed.length + ")" : "")],["drill","Retry Missed Questions"],["all","Review All " + N]].forEach(function(t){ h += '<button type="button" data-act="tab" data-v="' + t[0] + '" class="' + (S.tab === t[0] ? "on" : "") + '">' + t[1] + '</button>'; });
+  h += '</div>';
+  if (S.tab === "summary") h += renderSummary();
+  else if (S.tab === "coach") h += renderCoach();
+  else if (S.tab === "drill") h += renderDrill();
+  else h += renderAll();
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-act="retake">Retake this test</button>' + hubLink() + '</div><p class="tiny" style="margin-top:20px">Unofficial practice material. Not affiliated with or endorsed by ACT, Inc.</p></div>';
+  return h;
+}
+
+/* ---------- render ---------- */
+function render(){
+  var y = window.scrollY;
+  var pp = document.getElementById("passagePane"); var ppScroll = pp ? pp.scrollTop : null;
+  var prevPassage = app.getAttribute("data-passage");
+  app.innerHTML = S.phase === "start" ? renderStart() : S.phase === "test" ? renderTest() : renderResults();
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+  var q = QUESTIONS[S.cur];
+  app.setAttribute("data-passage", String(q.passageId || ""));
+  pp = document.getElementById("passagePane");
+  if (pp && S.phase === "test") {
+    if (ppScroll !== null && prevPassage === String(q.passageId || "")) pp.scrollTop = ppScroll;
+    if (SUBJECT === "english") { var seg = pp.querySelector('.seg.active'); if (seg && seg.scrollIntoView) { try { seg.scrollIntoView({ block: "center", behavior: "auto" }); } catch(e){} } }
+  }
+  if (S.phase === "test") window.scrollTo(0, y);
+}
+
+/* ---------- actions ---------- */
+function begin(timed){ var t = S.timed; S = freshState(); S.timed = timed === undefined ? t : timed; S.phase = "test"; startTick(); saveProgress(); render(); window.scrollTo(0,0); }
+function resume(){ var p = S.resumeOffer; if (!validProgress(p)) return; var keep = S.timed; S = freshState(); S.timed = !!p.timed; S.cur = Math.min(Math.max(0, p.cur | 0), N - 1); S.ans = p.ans.map(function(a){ return a === null ? null : a; }); S.elim = p.elim; S.flags = p.flags.map(Boolean); S.left = typeof p.left === "number" ? p.left : LIMIT; S.elapsed = p.elapsed | 0; S.pad = p.pad || ""; S.highlights = p.highlights || {}; S.phase = "test"; if (S.timed && S.left <= 0) { submit(true); return; } startTick(); render(); }
+function goto(i){ S.cur = Math.min(Math.max(0, i), N - 1); S.nav = false; if (window.innerWidth <= 900 && PASSAGES.length) S.pane = "question"; saveProgress(); render(); }
+
+app.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  var seg = e.target.closest("[data-seg]");
+  if (seg && S.phase === "test") { var qi = qIndexById(parseInt(seg.getAttribute("data-seg"), 10)); if (qi >= 0) { S.pane = "question"; goto(qi); } return; }
+  var para = e.target.closest("[data-para]");
+  if (para && S.phase === "test" && S.hlMode) { var pid = para.getAttribute("data-pid"), pi = parseInt(para.getAttribute("data-para"), 10); var arr = S.highlights[pid] || []; arr[pi] = !arr[pi]; S.highlights[pid] = arr; saveProgress(); render(); return; }
+  if (!el) return;
+  var act = el.getAttribute("data-act"), j = parseInt(el.getAttribute("data-j"), 10), i = parseInt(el.getAttribute("data-i"), 10);
+  if (act === "cancelSubmit" && e.target !== el && el.classList.contains("dialog-bg")) { /* clicking backdrop */ }
+  switch (act) {
+    case "theme": toggleTheme(); return;
+    case "mode": S.timed = el.getAttribute("data-v") === "timed"; render(); return;
+    case "begin": begin(S.timed); return;
+    case "resume": resume(); return;
+    case "discard": lsDel(PROGRESS_KEY); S.resumeOffer = null; render(); return;
+    case "pick": if (S.elim[S.cur][j]) { S.elim[S.cur][j] = false; } S.ans[S.cur] = S.ans[S.cur] === j ? null : j; saveProgress(); render(); return;
+    case "elim": S.elim[S.cur][j] = !S.elim[S.cur][j]; if (S.elim[S.cur][j] && S.ans[S.cur] === j) S.ans[S.cur] = null; saveProgress(); render(); return;
+    case "flag": S.flags[S.cur] = !S.flags[S.cur]; saveProgress(); render(); return;
+    case "prev": goto(S.cur - 1); return;
+    case "next": goto(S.cur + 1); return;
+    case "goto": goto(i); return;
+    case "nav": S.nav = !S.nav; render(); return;
+    case "hideTimer": S.hideTimer = !S.hideTimer; render(); return;
+    case "pause": S.paused = !S.paused; saveProgress(); render(); return;
+    case "pane": S.pane = el.getAttribute("data-v"); render(); return;
+    case "hlmode": S.hlMode = !S.hlMode; render(); return;
+    case "calc": S.showCalc = !S.showCalc; render(); return;
+    case "pad": S.showPad = !S.showPad; render(); return;
+    case "padclear": S.pad = ""; saveProgress(); render(); return;
+    case "calckey": calcExpr += el.getAttribute("data-k"); calcSync(); return;
+    case "calcclear": calcExpr = ""; calcOut = ""; calcSync(); { var o = document.getElementById("calcOut"); if (o) o.innerHTML = "&nbsp;"; } return;
+    case "calcback": calcExpr = calcExpr.slice(0, -1); calcSync(); return;
+    case "calceq": calcEvaluate(); return;
+    case "calcdeg": calcDeg = !calcDeg; el.textContent = calcDeg ? "DEG" : "RAD"; return;
+    case "askSubmit": S.confirm = true; render(); return;
+    case "cancelSubmit": if (el.classList.contains("dialog-bg") && e.target !== el) return; S.confirm = false; render(); return;
+    case "submit": submit(false); return;
+    case "tab": S.tab = el.getAttribute("data-v"); render(); window.scrollTo(0, 0); return;
+    case "coachgo": S.coachIdx = i; render(); return;
+    case "coachprev": S.coachIdx = Math.max(0, S.coachIdx - 1); render(); window.scrollTo(0,0); return;
+    case "coachnext": S.coachIdx = Math.min(missedIdx().length - 1, S.coachIdx + 1); render(); window.scrollTo(0,0); return;
+    case "learned": { var mi = missedIdx()[S.coachIdx]; S.learned[mi] = !S.learned[mi]; lsSet(LEARNED_KEY, S.learned); render(); toast(S.learned[mi] ? "Marked as learned" : "Unmarked"); return; }
+    case "drillpick": { var m = missedIdx(), di = m[S.drillIdx]; if (di === undefined || S.drillAns[di] !== undefined) return; S.drillAns[di] = j; render(); return; }
+    case "drillgo": S.drillIdx = i; render(); return;
+    case "drillprev": S.drillIdx = Math.max(0, S.drillIdx - 1); render(); window.scrollTo(0,0); return;
+    case "drillnext": S.drillIdx = Math.min(missedIdx().length, S.drillIdx + 1); render(); window.scrollTo(0,0); return;
+    case "drillretryone": { var m2 = missedIdx(); delete S.drillAns[m2[S.drillIdx]]; render(); return; }
+    case "drillrestart": S.drillAns = {}; S.drillIdx = 0; render(); window.scrollTo(0,0); return;
+    case "reviewgo": S.reviewIdx = i; render(); return;
+    case "reviewprev": S.reviewIdx = Math.max(0, S.reviewIdx - 1); render(); window.scrollTo(0,0); return;
+    case "reviewnext": S.reviewIdx = Math.min(N - 1, S.reviewIdx + 1); render(); window.scrollTo(0,0); return;
+    case "retake": stopTick(); lsDel(PROGRESS_KEY); S = freshState(); render(); window.scrollTo(0,0); return;
+  }
+});
+app.addEventListener("input", function(e){
+  if (e.target.id === "calcExpr") calcExpr = e.target.value;
+  if (e.target.id === "padArea") { S.pad = e.target.value; saveProgress(); }
+});
+app.addEventListener("keydown", function(e){
+  if (e.target.id === "calcExpr" && e.key === "Enter") { e.preventDefault(); calcEvaluate(); }
+});
+document.addEventListener("keydown", function(e){
+  if (S.phase !== "test" || S.paused || S.confirm) return;
+  var tag = (e.target && e.target.tagName) || ""; if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var k = e.key.toUpperCase(), idx = -1;
+  if (["A","B","C","D"].indexOf(k) >= 0) idx = ["A","B","C","D"].indexOf(k);
+  else if (["1","2","3","4"].indexOf(k) >= 0) idx = parseInt(k, 10) - 1;
+  if (idx >= 0) { if (!S.elim[S.cur][idx]) { S.ans[S.cur] = S.ans[S.cur] === idx ? null : idx; saveProgress(); render(); } return; }
+  if (e.key === "ArrowRight" && S.cur < N - 1) goto(S.cur + 1);
+  if (e.key === "ArrowLeft" && S.cur > 0) goto(S.cur - 1);
+});
+window.addEventListener("beforeunload", function(){ saveProgress(); });
+document.addEventListener("visibilitychange", function(){ if (document.hidden) saveProgress(); });
+
+initTheme();
+var saved = lsGet(PROGRESS_KEY);
+if (validProgress(saved)) S.resumeOffer = saved;
+render();
+window.__ACT_TEST__ = { state: function(){ return S; }, submit: submit, count: N };
+})();
+</script>
+</body>
+</html>
