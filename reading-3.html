@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free unofficial ACT Reading Practice Test 3 (Expert Level) on Doc Adams’ ACT Test Support with timer, score estimate, and Missed Questions Coach.">
+<title>ACT Reading Practice Test 3 (Expert Level) — Doc Adams’ ACT Test Support</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232457d6%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EACT%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>(function(){try{var t=localStorage.getItem("actPractice.theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<style>
+:root{--bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--text:#172033;--muted:#5b667a;--faint:#8a94a6;--border:#d9dfeb;--border2:#b9c3d6;--accent:#2457d6;--accent2:#1b45ad;--accent-soft:#e6edff;--accent-ink:#ffffff;--ok:#16803c;--ok-soft:#e3f6ea;--bad:#c62828;--bad-soft:#fdeaea;--warn:#b26a00;--warn-soft:#fff3d6;--hl:#fff1a8;--shadow:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.06);--s1:#2457d6;--s2:#e07b1a;--s3:#16803c;--radius:14px;color-scheme:light}
+[data-theme=dark]{--bg:#0f1420;--panel:#171e2e;--panel2:#1f283b;--text:#e7ebf3;--muted:#a3adc0;--faint:#7d8799;--border:#2c3750;--border2:#3d4a68;--accent:#6d95ff;--accent2:#8aabff;--accent-soft:#1f2d52;--accent-ink:#0b1020;--ok:#4cc97a;--ok-soft:#14331f;--bad:#ff7b7b;--bad-soft:#3a1a1d;--warn:#f0b24a;--warn-soft:#3a2c10;--hl:#5a4b12;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);--s1:#6d95ff;--s2:#f0a04b;--s3:#4cc97a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border)}
+.topbar .inner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 20px;max-width:1400px;margin:0 auto}
+.brand{font-weight:700;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border2);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;text-decoration:none;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--panel2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent2)}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--muted)}
+.tag.accent{background:var(--accent-soft);color:var(--accent)}
+/* hub */
+.hero{padding:48px 0 20px}
+.hero h1{font-size:40px;letter-spacing:-.02em}
+.hero p{font-size:18px;color:var(--muted);max-width:720px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:20px 0 36px}
+.card{padding:20px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c,var(--accent))}
+.card h2{font-size:22px;margin:4px 0 0}
+.card .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}
+.stat{background:var(--panel2);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--muted)}
+.score-pill{border:1px dashed var(--border2);border-radius:10px;padding:8px 10px;font-size:14px}
+.score-pill b{font-size:20px;color:var(--accent)}
+.card .btn{margin-top:auto}
+.section{padding:24px;margin-bottom:28px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:14px 0}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.field input{width:100%;padding:9px 10px;border:1px solid var(--border2);border-radius:10px;background:var(--bg);font-size:18px;font-weight:600}
+.field .src{font-size:12px;color:var(--muted);margin-top:3px;min-height:16px}
+.switch{display:flex;align-items:center;gap:10px;margin:6px 0 4px;font-weight:600}
+.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.big{padding:16px;border-radius:12px;background:var(--panel2);text-align:center}
+.big .v{font-size:38px;font-weight:800;line-height:1.1;color:var(--accent)}
+.big .l{font-size:13px;color:var(--muted);margin-top:4px}
+.big.hero-score{background:var(--accent);color:var(--accent-ink)}
+.big.hero-score .v,.big.hero-score .l{color:var(--accent-ink)}
+.big.dim{opacity:.55}
+footer{color:var(--muted);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--border);margin-top:20px}
+/* start */
+.start{max-width:820px;margin:0 auto;padding:36px 20px}
+.start h1{font-size:34px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.mode button{text-align:left;padding:14px;border-radius:12px;border:2px solid var(--border);background:var(--panel)}
+.mode button.on{border-color:var(--accent);background:var(--accent-soft)}
+.mode b{display:block;font-size:16px}
+.mode span{font-size:13px;color:var(--muted)}
+ul.clean{padding-left:20px;margin:6px 0;line-height:1.7}
+/* test layout */
+.testbar .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:64px;text-align:center;padding:4px 10px;border-radius:8px;background:var(--panel2)}
+.testbar .timer.low{background:var(--warn-soft);color:var(--warn)}
+.layout{display:grid;gap:16px;padding:16px 20px 90px;max-width:1500px;margin:0 auto}
+.layout.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.layout.tools{grid-template-columns:minmax(0,1fr) 280px}
+.layout.tools.notools{grid-template-columns:minmax(0,1fr)}
+.pane{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;min-width:0}
+.scrollpane{max-height:calc(100vh - 150px);overflow:auto}
+.passage{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.7}
+.passage h2{font-family:inherit;font-size:21px}
+.passage p{margin:0 0 12px}
+.seg{text-decoration:underline;text-underline-offset:3px;padding:0 2px;border-radius:3px;cursor:pointer}
+.seg sup{font-size:11px;color:var(--accent);margin-right:2px;text-decoration:none;font-family:-apple-system,sans-serif;font-weight:700}
+.seg.active{background:var(--accent-soft);font-weight:600;outline:2px solid var(--accent)}
+.seg.key{background:var(--ok-soft)}
+.pnum{font-family:-apple-system,sans-serif;font-size:11px;color:var(--faint);margin-right:6px;vertical-align:super}
+.para{padding:2px 4px;border-radius:6px}
+.para.hl{background:var(--hl)}
+.hlmode .para{cursor:pointer}
+.hlmode .para:hover{outline:1px dashed var(--border2)}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:8px;background:var(--text);color:var(--bg);font-weight:800}
+.prompt{font-size:17px;margin:8px 0 14px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;align-items:stretch;gap:6px}
+.choice button.pick{flex:1;display:flex;align-items:flex-start;gap:10px;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid var(--border);background:var(--panel);font-size:16px}
+.choice button.pick:hover{border-color:var(--border2);background:var(--panel2)}
+.choice.sel button.pick{border-color:var(--accent);background:var(--accent-soft)}
+.choice.out button.pick{opacity:.5}
+.choice.out .ctext{text-decoration:line-through}
+.letter{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);font-weight:700;font-size:14px}
+.choice.sel .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.elim{flex:none;width:40px;border-radius:10px;border:1px solid var(--border);background:var(--panel);font-weight:700;font-size:13px;color:var(--muted);text-decoration:line-through}
+.elim.on{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.choice.ok button.pick{border-color:var(--ok);background:var(--ok-soft)}
+.choice.bad button.pick{border-color:var(--bad);background:var(--bad-soft)}
+.navrow{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.navigator{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.navigator button{position:relative;height:38px;border-radius:8px;border:1px solid var(--border2);background:var(--panel);font-weight:600;font-size:14px}
+.navigator button.answered{background:var(--accent-soft);border-color:var(--accent)}
+.navigator button.cur{outline:3px solid var(--accent);outline-offset:1px}
+.navigator button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.navigator button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.navigator button .flag{position:absolute;top:-6px;right:-4px;font-size:12px}
+.navpanel{margin:0 20px 12px;padding:16px;max-width:1460px}
+@media(min-width:1500px){.navpanel{margin-left:auto;margin-right:auto}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--border2);vertical-align:-2px;margin-right:4px}
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.overlay .panel{padding:30px;max-width:460px;text-align:center}
+.dialog-bg{position:fixed;inset:0;background:rgba(10,15,30,.5);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{background:var(--panel);border-radius:var(--radius);padding:22px;max-width:480px;width:100%;box-shadow:var(--shadow)}
+.mobiletabs{display:none;gap:6px;padding:10px 20px 0}
+.tools-col{display:flex;flex-direction:column;gap:12px}
+.calc .disp{width:100%;padding:8px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);font-family:ui-monospace,Menlo,Consolas,monospace}
+.calc .out{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;min-height:24px;padding:4px 2px}
+.calc .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.calc .keys button{padding:7px 0;border-radius:7px;border:1px solid var(--border);background:var(--panel2);font-size:13px}
+.pad textarea{width:100%;border:1px solid var(--border2);border-radius:8px;background:var(--bg);padding:8px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace}
+table.data{border-collapse:collapse;margin:6px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px}
+table.data th,table.data td{border:1px solid var(--border2);padding:5px 12px;text-align:center}
+table.data th{background:var(--panel2)}
+.tblwrap{overflow-x:auto}
+.cap{font-weight:600;font-size:14px;margin:0 0 4px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.figbox{margin:8px 0}
+.viewpoint{border-left:3px solid var(--border2);padding-left:12px;margin-bottom:12px}
+.viewpoint b{display:block;margin-bottom:3px}
+/* results */
+.results{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:18px 0}
+.tabs button{border:none;background:none;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+.bar .track{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:999px}
+.explain{padding:18px}
+.ex-block{border-radius:10px;padding:12px 14px;margin-top:10px}
+.ex-block h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.ex-rule{background:var(--accent-soft)}
+.ex-why{background:var(--ok-soft)}
+.ex-trap{background:var(--warn-soft)}
+.ex-walk{background:var(--panel2)}
+.traps{list-style:none;padding:0;margin:6px 0 0}
+.traps li{padding:6px 8px;border-radius:8px;margin-bottom:4px;border:1px solid transparent}
+.traps li.yours{border-color:var(--bad);background:var(--bad-soft)}
+.traps li.right{border-color:var(--ok)}
+.ansline{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.ansline span{padding:4px 10px;border-radius:8px;font-size:14px;font-weight:600}
+.a-ok{background:var(--ok-soft);color:var(--ok)}
+.a-bad{background:var(--bad-soft);color:var(--bad)}
+details.ctx{margin-top:12px;border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+details.ctx summary{cursor:pointer;font-weight:600}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:900px){
+ .layout.split{grid-template-columns:minmax(0,1fr)}
+ .layout.tools{grid-template-columns:minmax(0,1fr)}
+ .scrollpane{max-height:none}
+ .mobiletabs{display:flex}
+ .hide-m{display:none!important}
+ .hero h1{font-size:32px}
+ .mode{grid-template-columns:1fr}
+}
+@media print{.topbar,.btn{display:none}}
+
+
+/* Doc Adams ACT Test Support — 8-test hub & paired-passage additions */
+.set-section{margin-top:28px}
+.set-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.set-head h2{margin:0;font-size:21px;letter-spacing:-.01em}
+.set-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.set-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.set-badge.hard{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.comp-bar{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.comp-scores{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
+.comp-main{display:inline-flex;align-items:baseline;gap:8px}
+.comp-main .cv{font-size:22px;font-weight:700;color:var(--accent);line-height:1}
+.comp-main .cl{font-size:12px;color:var(--muted);font-weight:600}
+.comp-mini{color:var(--muted);font-size:12px}
+.comp-mini b{color:var(--text)}
+.subhead{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:18px 0 6px;padding-top:10px;border-top:1px solid var(--border)}
+.subhead:first-of-type{margin-top:6px;padding-top:0;border-top:none}
+.hub-foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.ACT_CFG = {"subject":"reading","storageKey":"reading3","setLabel":"Practice Test 3 · Expert Level","title":"ACT Reading Practice Test 3 (Expert)","short":"Reading · Test 3","minutes":40,"count":36,"scale":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,15,16,17,18,19,20,21,22,23,24,25,26,27,28,30,31,32,33,34,35,35,36],"categories":["Key Ideas & Details","Craft & Structure","Integration of Knowledge & Ideas"],"blurb":"36 expert-level ACT Reading questions (33–36 ceiling) across 4 dense, nuanced college-level passages in 40 minutes: Literary Narrative, Social Science, Humanities (Paired Passage A & B), and Natural Science.","about":["36 multiple-choice questions (A–D), 4 passages with 9 questions each, 40 minutes.","Includes a Humanities Paired Passage (Passage A & Passage B) with rigorous cross-passage synthesis.","Expert Level (Hardest Yet · 33–36 target ceiling) · Target pacing: ~67 seconds per question."],"tools":["Split screen: passage on the left with numbered paragraphs, questions on the right.","Highlight mode: click paragraphs to highlight them.","Answer eliminator, flag for review, and question navigator.","Progress is saved in this browser separately from Practice Tests 1 and 2."]};
+window.ACT_DATA = {"passages":[{"id":1,"type":"Literary Narrative","title":"The Furnace at Dawn","paragraphs":["At four in the morning, before the vaporetto wake had begun slapping against Murano's stone quays, Matteo unlocked the iron shutter of his uncle's fornace and listened to the low, steady roar of the glory hole. To an outsider, the workshop smelled of scorched pearwood and wet limestone; to Matteo, after six winters as an apprentice, it smelled of impatience. Inside the brick crucible, three hundred kilos of soda-lime glass glowed the color of overripe tangerines, waiting at eleven hundred degrees for someone with steadier hands than his.","His uncle, Lorenzo, arrived forty minutes later without greeting him, hung his wool coat on a bent nail, and examined the blowpipes racked beside the marvering slab. Lorenzo had spent fifty-two years pulling goblets so thin their rims seemed to dissolve into air, yet he spoke about glass as though it were a stubborn mule rather than an art form. Whenever a Milanese dealer praised the 'lyricism' of a decanter, Lorenzo merely grunted, tapped the base with a knuckle, and muttered that the punt mark was still half a millimeter off-center.","That morning's commission was a matched pair of Venetian filigree chalices for a museum curator in Vienna—the sort of order that usually meant Lorenzo worked alone while Matteo fetched cold water and cleared away the cullet. Instead, Lorenzo reached for the shorter blowpipe, gathered a walnut-sized parison from the furnace, rolled it twice across the steel marver, and held the glowing rod out toward his nephew. 'Finish the gather,' he said, not looking up. 'The second dip is yours.'","Matteo hesitated a fraction of a second too long. Molten glass does not forgive courtesy; already the translucent bulb at the tip of the pipe was cooling from tangerine toward dull cherry, its viscosity stiffening with every heartbeat. He stepped forward, took the warm iron shaft, and rotated it continuously between his palms the way Lorenzo had drilled into him since he was fourteen—never stopping, never letting gravity win an argument it always preferred to start.","In the crucible, the glass pulled against the pipe with a quiet, honeyed weight. Matteo lifted the gather out, paused at the sill to let the excess thread snap cleanly, and walked to the wooden block soaked in water. Steam hissed up around his wrists as he shaped the sphere, the charred cherrywood cradling the incandescent mass on a cushion of vapor. For the first time, he stopped watching his own hands and began watching the light inside the glass—the faint ripple where the wall thinned, the pale amber ring where the collar stayed too thick.","Across the workbench, Lorenzo stood with his arms folded, saying nothing. Matteo waited for the familiar sharp correction—the click of the tongue that meant he had blown too hard, or the abrupt gesture to hand back the pipe before a flaw became permanent. None came. When Matteo finally transferred the chalice to the punty rod and sheared the lip open with steel jacks, the rim flared into a clean, unhurried curve that caught the gray lagoon light seeping through the high windows.","Lorenzo leaned over the bench, lifted the annealing tongs, and carried the still-radiant vessel toward the lehr oven to cool overnight. Only at the heavy iron door did he pause, squinting briefly at the stem. 'Too heavy at the knop,' he remarked in the flat tone he used for weather forecasts. 'Tomorrow you'll pull it narrower.' He slid the chalice onto the rack and closed the latch. Matteo wiped soot from his forearm and smiled to himself in the dim workshop; after six years, being criticized for tomorrow's piece was the closest thing to an apprenticeship's end he had ever heard."]},{"id":2,"type":"Social Science","title":"When the Measure Becomes the Target: Goodhart's Law and Institutional Drift","paragraphs":["In 1975, British economist Charles Goodhart observed a recurring frustration among central bankers: whenever monetary authorities selected a particular statistical indicator—such as a narrow measure of the money supply—and used it to steer policy, the indicator's historical correlation with inflation abruptly broke down. Anthropologist Marilyn Strathern later distilled Goodhart's insight into a brisk aphorism that has since migrated far beyond economics: 'When a measure becomes a target, it ceases to be a good measure.'","The mechanism behind this drift is neither mysterious nor necessarily malicious. Complex institutions—hospitals, universities, police departments, and software firms—pursue multifaceted goals such as 'patient well-being,' 'intellectual rigor,' or 'public safety' that resist direct quantification. To manage at scale, administrators adopt quantitative proxies: thirty-day surgical mortality rates, standardized test scores, felony clearance percentages, or lines of code shipped. As long as a proxy remains a quiet diagnostic tool, it tracks the underlying reality reasonably well. The moment promotions, budgets, or public rankings hinge on that single number, however, rational actors redirect effort toward optimizing the metric itself rather than the broader mission it was meant to represent.","Public-health research offers one of the starkest illustrations. In the 1990s, New York and Pennsylvania began publishing hospital- and surgeon-specific 'report cards' ranking cardiac units by thirty-day post-operative mortality rates. Proponents predicted that transparency would push lower-performing teams to adopt better surgical protocols. Empirical audits by health economists David Dranove and colleagues revealed a far more ambiguous outcome: while reported mortality rates for routine procedures edged downward, high-risk patients—those with advanced heart failure or multiple comorbidities who stood to gain the most from timely intervention—became significantly less likely to receive bypass surgery at top-ranked centers. By declining the riskiest cases, hospitals improved their published scores without necessarily improving aggregate patient survival.","Similar distortions surface whenever institutions equate legibility with accountability. In higher education, national university rankings heavily weight freshman selectivity (the percentage of applicants rejected) and alumni giving rates. Rather than investing solely in laboratory equipment or faculty mentorship, admissions offices spend millions soliciting applications from students unlikely to enroll simply to depress acceptance percentages, while development offices run low-dollar 'participation drives' to inflate donor counts. None of these tactics violates a formal rule; each is an entirely predictable adaptation to an incentive structure that rewards the proxy over the substance.","Defenders of quantitative performance management rightly caution against swinging to the opposite extreme—abandoning metrics altogether in favor of opaque, unaccountable intuition. Without standardized benchmarks, systemic disparities in medical outcomes or school funding easily remain invisible. The challenge, organizational theorists argue, is not whether to measure, but how to design measurement architectures that resist gaming.","Three design principles have shown promise in empirical studies. First, pairing competing metrics—such as tracking surgical mortality alongside the proportion of high-risk patients accepted—forces trade-offs into the open rather than hiding them. Second, rotating or combining quantitative indicators with periodic qualitative audits by independent peers makes narrow optimization harder to sustain. Third, and perhaps most counterintuitively, separating diagnostic data from punitive rewards preserves honesty: when frontline teams know a metric is used to allocate troubleshooting resources rather than to issue public penalties, the incentive to manipulate the ledger largely evaporates. Measurement works best, in other words, when it remains a compass rather than a whip."]},{"id":3,"type":"Humanities (Paired Passages)","title":"The Ethics of Translation: Friction or Fluency?","paragraphs":["PASSAGE A — Open almost any bestselling literary translation in English, and the praise on the back cover follows a predictable script: 'reads as if originally written in English,' 'effortlessly fluid,' 'invisible craftsmanship.' To translation theorist Lawrence Venuti and a growing school of critics, however, this cult of seamless fluency is not an innocent aesthetic preference—it is a quiet form of cultural erasure. When a translator polishes away every unfamiliar cadence, idiomatic detour, and syntactic inversion of a Japanese novel or an Arabic poem until it glides like contemporary Anglo-American prose, the reader is spared the slight discomfort of encountering genuine difference—and deprived of the very thing translation exists to deliver.","Every language encodes a distinct way of carving up time, agency, and social relation. Classical Chinese poetry often omits personal pronouns and tense markers, suspending an image in a timeless, communal present; nineteenth-century Russian fiction layers repetitive rhythmic clauses to convey psychological compulsion. A 'foreignizing' translation refuses to flatten those architectures into brisk English minimalism. By leaving calculated grain and friction on the surface—retaining an unconventional metaphor, an unhurried periodic sentence, or an untranslated cultural term—the translator reminds readers that they are crossing a linguistic border rather than strolling through a familiar suburb.","Critics often object that foreignizing prose alienates general readers and turns literature into an academic footnote. Yet difficulty is not the same as unreadability. Readers routinely welcome stylistic strangeness from native-language modernists such as James Joyce, William Faulkner, or Toni Morrison; we do not demand that their sentences read like newsprint. Extending that same patience to translated works honors the source author's artistry instead of subjugating it to the tastes of the target market. A translation should widen the receiving language, stretching English to accommodate rhythms it did not previously know how to hold.","PASSAGE B — The theoretical case for 'foreignizing' translation sounds noble in a seminar room, yet it rests on a subtle misunderstanding of how literary texts actually work on their original readers. When Fyodor Dostoevsky wrote *Crime and Punishment* in Russian, or when Elena Ferrante wrote her Neapolitan novels in Italian, neither author was trying to sound stiff, awkward, or alien to their native audience. Their sentences felt urgent, idiomatic, and emotionally immediate. If an English translator deliberately preserves literal word order or clunky cognates to create 'foreign friction,' the translation does not become more faithful to the original—it invents a stilted awkwardness that was never present in the source text.","True fidelity in literary translation is functional and musical, not literal. A poem's power resides in the interplay of sound, compression, and surprise; a comic novel's timing depends on the snap of idiomatic speech. When a translator substitutes a living English idiom for an untranslatable French pun, she is not erasing French culture—she is recreating the laughter or shock that a Parisian reader actually experienced on the page. By contrast, a hyper-literal rendering that leaves the reader squinting at an opaque phrase replaces an artistic experience with a philological puzzle.","None of this requires sanitizing cultural context or pretending that Cairo is Chicago. A skilled 'domesticating'—or better, *resonant*—translator preserves every historical detail, unfamiliar custom, and foreign worldview in the story, while rendering the prose itself with the supple, living energy of natural English. Readers do not pick up a novel in translation to be lectured on linguistic distance; they pick it up to inhabit another human consciousness from the inside. Fluency is not the enemy of authenticity—it is the bridge that makes deep cross-cultural empathy possible."]},{"id":4,"type":"Natural Science","title":"Chemosynthesis at the Abyssal Ridge: Energetics of Hydrothermal Vent Ecosystems","paragraphs":["Until 1977, marine biology rested on an apparently ironclad axiom: all complex life on Earth ultimately depended on sunlight. Even organisms dwelling miles beneath the ocean surface in the aphotic abyssal zone were assumed to subsist entirely on 'marine snow'—a sparse drizzle of dead plankton and organic detritus sinking from sunlit surface waters. That consensus shattered when the deep-sea submersible *Alvin* descended 2,500 meters along the Galápagos Rift and illuminated volcanic chimneys venting mineral-rich fluid at 350°C, surrounded by dense colonies of two-meter-long crimson tubeworms (*Riftia pachyptila*), blind shrimp, and ghostly white crabs thriving in pitch darkness.","What powers these abyssal oases is chemosynthesis rather than photosynthesis. At mid-ocean ridges, cold, oxygenated seawater percolates several kilometers down through fractured basaltic crust, where proximity to magma chambers heats it above 350°C under crushing hydrostatic pressure that prevents boiling. At those temperatures, seawater leaches iron, copper, zinc, and sulfur from the rock, reducing dissolved sulfate (SO₄²⁻) into hydrogen sulfide (H₂S) and generating molecular hydrogen (H₂) and methane (CH₄). When this superheated, chemically reduced fluid jets back into near-freezing (2°C), oxygen-rich bottom water, it creates an extraordinarily steep thermodynamic disequilibrium—a chemical battery waiting to be tapped.","Chemolithoautotrophic bacteria and archaea harvest that redox gradient directly. Using enzymes such as sulfide:quinone oxidoreductase, these microbes oxidize H₂S with dissolved O₂ from ambient seawater, releasing chemical free energy to drive carbon fixation—converting dissolved inorganic carbon (CO₂) into organic sugars via the Calvin-Benson or reductive tricarboxylic acid (rTCA) cycles. Whereas plants use photons to split water and fix carbon, vent microbes use geochemical oxidation reactions to accomplish the same biosynthetic end.","The most remarkable adaptation to this energy source occurs in *Riftia pachyptila*, the giant vent tubeworm, which lacks a mouth, stomach, or digestive tract altogether. Instead, up to half the worm's body cavity is occupied by a specialized organ called the trophosome, packed with billions of endosymbiotic sulfide-oxidizing bacteria. To keep its internal partners supplied without being poisoned—hydrogen sulfide normally shuts down aerobic respiration by binding to cytochrome c oxidase—the tubeworm synthesizes unique extracellular hemoglobins capable of binding both O₂ and H₂S simultaneously at separate molecular sites, transporting both safely through its crimson plume directly to the trophosome.","Yet hydrothermal vent communities are neither completely independent of the surface world nor permanent. Notice that the dominant vent symbioses still require dissolved molecular oxygen (O₂) as their terminal electron acceptor—and nearly all dissolved O₂ in the deep ocean originates from surface photosynthesis carried downward by thermohaline circulation. Strictly anaerobic methanogens at alkaline vents such as the Lost City field can operate without O₂ by reacting H₂ with CO₂, demonstrating that fully sunlight-independent microbial life is thermodynamically viable, though at far lower biomass yields than oxygen-respiring vent colonies.","Equally striking is the ephemerality of individual vents. Tectonic shifts or mineral clogging can extinguish a black smoker within decades, forcing vent larvae to disperse hundreds of kilometers along mid-ocean ridges in search of new plumes. Despite their fleeting lifespans, hydrothermal systems have reshaped astrobiology: because liquid oceans likely lie beneath kilometers of ice on Jupiter's moon Europa and Saturn's moon Enceladus, any seabed water-rock reactions generating H₂ and redox gradients could sustain chemosynthetic ecosystems far beyond the habitable reach of sunlight."]}],"questions":[{"id":1,"passageId":1,"category":"Key Ideas & Details","prompt":"In Paragraph 1, the statement that the workshop 'smelled of impatience' to Matteo primarily conveys his:","choices":["frustration that the vaporetto schedule frequently delayed Lorenzo's morning arrival.","eagerness to move beyond menial apprentice duties and work the molten glass himself.","anxiety that the brick crucible was overheating and might crack before dawn.","resentment toward his uncle for refusing to renovate the aging Murano workshop."],"correct":1,"teach":{"rule":"Connect figurative language ('smelled of impatience') to immediate contextual clues in the same paragraph and following paragraphs.","whyCorrect":"Paragraph 1 immediately follows 'smelled of impatience' with 'waiting at eleven hundred degrees for someone with steadier hands than his,' and Paragraph 3 explains that Matteo usually only 'fetched cold water and cleared away the cullet.'","traps":["The vaporetto is only a dawn time-marker; it does not delay Lorenzo.","Correct answer","1,100°C is the normal working temperature of the glass, not an overheating crisis.","Matteo shows no desire to renovate the workshop."],"walkthrough":"Link 'impatience' to 'after six winters as an apprentice... waiting... for someone with steadier hands than his' -> eagerness to advance from apprentice chores to working the glass."}},{"id":2,"passageId":1,"category":"Craft & Structure","prompt":"Lorenzo's reaction to the Milanese dealer's praise in Paragraph 2 mainly serves to characterize Lorenzo as someone who:","choices":["distrusts outsiders from mainland Italy because they underpay Venetian artisans.","enjoys mocking wealthy collectors to entertain his nephew.","doubts his own ability to produce museum-grade glasswork as he ages.","values exacting technical precision over romanticized artistic commentary."],"correct":3,"teach":{"rule":"Analyze character actions and contrasts ('art form' vs. 'stubborn mule'; 'lyricism' vs. 'half a millimeter off-center').","whyCorrect":"Lorenzo dismisses the dealer's airy praise of 'lyricism' and immediately checks the punt mark down to half a millimeter—showing he defines mastery through concrete technical precision, not poetic flattery.","traps":["Pricing or regional resentment is never mentioned.","He grunts and mutters matter-of-factly—not to entertain Matteo.","Lorenzo is supremely exacting, not insecure about his skill.","Correct answer"],"walkthrough":"Contrast 'lyricism' with 'punt mark was still half a millimeter off-center' -> technical precision over romantic praise."}},{"id":3,"passageId":1,"category":"Key Ideas & Details","prompt":"In Paragraph 4, the narrator's observation that 'Molten glass does not forgive courtesy' refers specifically to the fact that:","choices":["Matteo's brief hesitation allowed the glass to begin cooling and stiffening rapidly.","Lorenzo grew angry whenever apprentices spoke politely inside the hot workshop.","museum curators in Vienna rejected any chalice with visible tool marks.","sharing a single blowpipe between two glassblowers almost always ruins the symmetry."],"correct":0,"teach":{"rule":"Read the sentence immediately following an aphoristic line to see what it explains.","whyCorrect":"Paragraph 4 states 'Matteo hesitated a fraction of a second too long. Molten glass does not forgive courtesy; already the translucent bulb... was cooling from tangerine toward dull cherry, its viscosity stiffening with every heartbeat.'","traps":["Correct answer","Lorenzo's anger is not the point—the physical cooling of the glass is.","Vienna curators' inspection standards aren't discussed here.","Passing the blowpipe is explicitly what Lorenzo asks Matteo to do, and it succeeds."],"walkthrough":"Semicolon explanation right after the phrase: 'already the translucent bulb... was cooling... viscosity stiffening'."}},{"id":4,"passageId":1,"category":"Key Ideas & Details","prompt":"According to Paragraph 5, what marks a pivotal shift in Matteo's technique as he shapes the molten glass?","choices":["He stops relying on water-soaked cherrywood blocks and uses only steel jacks.","He intentionally slows his rotation of the blowpipe so gravity can lengthen the stem.","He shifts his attention from monitoring his own hand movements to reading the light within the glass.","He asks Lorenzo to adjust the temperature of the glory hole before flaring the rim."],"correct":2,"teach":{"rule":"Locate explicit turning-point markers ('For the first time...').","whyCorrect":"Paragraph 5 explicitly states: 'For the first time, he stopped watching his own hands and began watching the light inside the glass—the faint ripple where the wall thinned, the pale amber ring where the collar stayed too thick.'","traps":["He actively uses the water-soaked cherrywood block in Paragraph 5.","Paragraph 4 emphasizes 'never stopping, never letting gravity win'.","Correct answer","Neither Matteo nor Lorenzo adjusts the furnace temperature."],"walkthrough":"Scan Paragraph 5 for 'For the first time' -> stopped watching his hands, began watching the light inside the glass."}},{"id":5,"passageId":1,"category":"Craft & Structure","prompt":"As it is used in Paragraph 4, the phrase 'letting gravity win an argument it always preferred to start' is best understood as a metaphor for:","choices":["dropping the heavy iron blowpipe onto the stone floor from fatigue.","debating with Lorenzo over the proper weight of a Venetian chalice base.","allowing the molten glass to sag unevenly off-center if the pipe stops turning.","resisting the urge to rush the annealing process overnight."],"correct":2,"teach":{"rule":"Anchor metaphors in their physical context ('rotated it continuously between his palms... never stopping').","whyCorrect":"Continuous rotation counters gravity's constant pull on fluid molten glass; stopping lets gravity pull the glass out of symmetry.","traps":["The metaphor describes the glass on the pipe, not dropping the iron pipe.","No verbal debate with Lorenzo occurs.","Correct answer","Annealing isn't introduced until Paragraph 7."],"walkthrough":"Context: 'rotated it continuously... never stopping, never letting gravity win...' -> gravity constantly tries to pull molten glass downward/off-center."}},{"id":6,"passageId":1,"category":"Key Ideas & Details","prompt":"Why does Matteo smile to himself at the end of Paragraph 7 despite Lorenzo's criticism of the chalice's knop?","choices":["He knows the Viennese curator actually requested a heavier knop than Lorenzo remembers.","He realizes Lorenzo's remark about 'tomorrow' implicitly confirms he will now be trusted to blow full commissions.","He believes Lorenzo failed to notice a much larger crack along the flared rim.","He plans to leave Murano the next morning to open a rival studio in Milan."],"correct":1,"teach":{"rule":"Read the final sentence carefully for the narrator's explicit psychological insight.","whyCorrect":"Lorenzo says 'Tomorrow you'll pull it narrower'—taking for granted that Matteo will be pulling the next piece himself. As Matteo reflects, 'being criticized for tomorrow's piece was the closest thing to an apprenticeship's end he had ever heard.'","traps":["No such request from the curator exists.","Correct answer","The rim flared into a 'clean, unhurried curve' with no crack.","Nothing suggests Matteo intends to leave for Milan."],"walkthrough":"Notice the future promise tucked inside Lorenzo's flat critique: 'Tomorrow you'll pull it narrower' = Matteo has graduated to real work."}},{"id":7,"passageId":1,"category":"Craft & Structure","prompt":"Which of the following best describes the overall tone of the passage?","choices":["Nostalgic and elegiac, mourning the permanent disappearance of Murano glassmaking.","Bitterly satirical, mocking the pretension of European art museums.","Melodramatic and suspenseful, emphasizing the physical danger of furnace accidents.","Quietly restrained and observant, reflecting the disciplined craft it depicts."],"correct":3,"teach":{"rule":"Match the prose style and emotional register across the whole passage, avoiding extreme adjectives ('bitterly', 'melodramatic', 'mourning').","whyCorrect":"The passage uses understated sensory precision ('tangerines', 'gray lagoon light', 'flat tone he used for weather forecasts') and quiet earned triumph.","traps":["The craft is continuing into the next generation, not disappearing.","Only one brief detail mentions a Milanese dealer; the tone is not satirical.","There is focused craft tension, not melodramatic danger of accidents.","Correct answer"],"walkthrough":"Eliminate extreme/inaccurate tones (satirical, melodramatic, mourning) -> quietly restrained and observant."}},{"id":8,"passageId":1,"category":"Key Ideas & Details","prompt":"In Paragraph 6, Lorenzo's silence while Matteo works is most significant because it:","choices":["breaks his usual pattern of immediate verbal intervention, signaling quiet confidence in Matteo's handling.","indicates that Lorenzo has lost interest in the Viennese commission due to exhaustion.","proves that Lorenzo cannot hear over the roar of the glory hole.","causes Matteo to panic and shear the lip too quickly with the steel jacks."],"correct":0,"teach":{"rule":"Use the contrast between Matteo's expectation ('waited for the familiar sharp correction') and what actually occurs ('None came').","whyCorrect":"Matteo braces for Lorenzo's habitual tongue-click or takeover; Lorenzo's unbroken silence silently confirms Matteo is executing the piece competently.","traps":["Correct answer","Lorenzo is closely watching and inspects the stem carefully afterward—he isn't exhausted or indifferent.","He speaks audibly in Paragraphs 3 and 7.","Matteo flares the rim into a 'clean, unhurried curve', not in panic."],"walkthrough":"Contrast Matteo's expectation (sharp correction / handing back the pipe) with 'None came' -> tacit trust."}},{"id":9,"passageId":1,"category":"Integration of Knowledge & Ideas","prompt":"Based on the passage as a whole, Lorenzo's comment 'Too heavy at the knop... Tomorrow you'll pull it narrower' is best understood as:","choices":["a grudging apology for having delayed Matteo's promotion for six winters.","an indirect acknowledgment of Matteo's readiness, delivered in Lorenzo's characteristic unsentimental idiom.","a subtle warning that Matteo will be demoted back to clearing cullet if he errs again.","evidence that Lorenzo refuses to accept any stylistic innovation from younger glassblowers."],"correct":1,"teach":{"rule":"Synthesize characterization from Paragraph 2 (unsentimental, technically exacting) with the ending in Paragraph 7.","whyCorrect":"Because Lorenzo never gives flowery praise (Paragraph 2), treating Matteo as a peer subject to technical critique for 'tomorrow's piece' is his authentic, unsentimental way of recognizing Matteo's arrival.","traps":["There is no apology in Lorenzo's flat tone.","Correct answer","He explicitly says Matteo will pull tomorrow's piece, not return to clearing cullet.","The thick knop isn't an artistic innovation; it's a minor technical imperfection."],"walkthrough":"Combine P2 (Lorenzo hates flowery praise, focuses on millimeters) + P7 ('Tomorrow you'll pull it narrower') -> unsentimental recognition of readiness."}},{"id":10,"passageId":2,"category":"Key Ideas & Details","prompt":"According to Paragraph 2, why do large institutions rely on quantitative proxies in the first place?","choices":["Administrators are legally prohibited from using qualitative peer reviews.","Frontline employees prefer being judged by a single numerical score.","Quantitative proxies are inherently immune to manipulation when linked to promotions.","Broad institutional goals like well-being or rigor are difficult to measure directly at scale."],"correct":3,"teach":{"rule":"Locate the causal explanation directly stated in Paragraph 2.","whyCorrect":"Paragraph 2 explains that institutions 'pursue multifaceted goals such as \"patient well-being,\" \"intellectual rigor,\" or \"public safety\" that resist direct quantification. To manage at scale, administrators adopt quantitative proxies.'","traps":["No legal prohibition is mentioned.","Employee preference is never cited as the reason.","The passage argues the exact opposite—proxies become distorted once tied to rewards.","Correct answer"],"walkthrough":"Direct match in P2: multifaceted goals 'resist direct quantification' -> adopt proxies to manage at scale."}},{"id":11,"passageId":2,"category":"Key Ideas & Details","prompt":"In the cardiac-surgery report card study discussed in Paragraph 3, what unintended consequence did David Dranove and his colleagues uncover?","choices":["Hospitals stopped recording thirty-day mortality data for routine bypass procedures.","Top-ranked centers became less willing to operate on high-risk patients who could hurt their published mortality scores.","Surgeons began performing unnecessary bypass operations on healthy patients to inflate surgical volume.","Mortality rates for routine procedures rose sharply in New York and Pennsylvania."],"correct":1,"teach":{"rule":"Read the exact empirical finding in Paragraph 3, distinguishing what happened to routine vs. high-risk patients.","whyCorrect":"Dranove et al. found that 'high-risk patients—those with advanced heart failure or multiple comorbidities... became significantly less likely to receive bypass surgery at top-ranked centers.'","traps":["Hospitals continued reporting mortality rates.","Correct answer","The study highlighted declining high-risk patients, not operating on healthy ones.","Reported mortality for routine procedures actually edged downward, not upward."],"walkthrough":"P3 explicitly states high-risk patients became significantly less likely to receive bypass surgery at top-ranked centers."}},{"id":12,"passageId":2,"category":"Craft & Structure","prompt":"Why does the author include the examples of university admissions offices and development offices in Paragraph 4?","choices":["To prove that standardized testing should replace national university rankings.","To argue that higher education is far more corrupt than the healthcare industry.","To show that Goodhart's Law produces strategic gaming even when actors break no formal rules.","To suggest that alumni donations are unrelated to institutional quality."],"correct":2,"teach":{"rule":"Check the concluding analytical sentence of Paragraph 4 to see the point the examples prove.","whyCorrect":"Paragraph 4 concludes: 'None of these tactics violates a formal rule; each is an entirely predictable adaptation to an incentive structure that rewards the proxy over the substance.'","traps":["Standardized testing is mentioned only as an example of a proxy in P2, not proposed as a replacement.","The author explicitly frames these as rational adaptations, not corruption, and does not rank universities as worse than hospitals.","Correct answer","The focus is on gaming donor-count metrics via low-dollar drives, not dismissing all alumni support."],"walkthrough":"Look at the takeaway line of P4: 'None of these tactics violates a formal rule; each is an entirely predictable adaptation...'"}},{"id":13,"passageId":2,"category":"Craft & Structure","prompt":"What is the primary rhetorical function of Paragraph 5 within the passage as a whole?","choices":["It qualifies the critique by acknowledging why quantitative metrics remain necessary, setting up the reform principles in Paragraph 6.","It dismisses Goodhart's Law as outdated in the era of modern data analytics.","It introduces a third case study demonstrating metric gaming in municipal policing.","It argues that qualitative intuition is always more equitable than numerical benchmarks."],"correct":0,"teach":{"rule":"Identify how a transitional/concessive paragraph ('Defenders... rightly caution...') bridges a critique (P2–4) to solutions (P6).","whyCorrect":"Paragraph 5 concedes that abandoning metrics would hide systemic disparities ('rightly caution against swinging to the opposite extreme'), pivoting to the real question: 'how to design measurement architectures that resist gaming' (answered in P6).","traps":["Correct answer","It never dismisses Goodhart's Law.","Policing is only mentioned briefly in P2, not as a case study in P5.","P5 explicitly warns AGAINST relying solely on opaque intuition."],"walkthrough":"P2–4: problems with metrics -> P5: don't abandon metrics, fix their design -> P6: three design principles."}},{"id":14,"passageId":2,"category":"Key Ideas & Details","prompt":"According to Paragraph 6, which of the following policies best exemplifies the author's FIRST design principle for resisting metric gaming?","choices":["Allowing each department to invent its own unverified definition of patient recovery.","Replacing all numerical hospital dashboards with anonymous annual surveys.","Withholding public funding from any clinic whose score falls below the state median.","Publishing hospital mortality scores alongside the share of high-risk patients each hospital treats."],"correct":3,"teach":{"rule":"Match the specific numbered principle ('First, pairing competing metrics...') to its concrete example.","whyCorrect":"Paragraph 6 explicitly cites 'pairing competing metrics—such as tracking surgical mortality alongside the proportion of high-risk patients accepted—forces trade-offs into the open.'","traps":["Unverified self-definitions are not one of the three principles.","Replacing all metrics violates Paragraph 5.","Punitive penalties directly contradict the third principle.","Correct answer"],"walkthrough":"First principle = pairing competing metrics -> mortality + proportion of high-risk patients."}},{"id":15,"passageId":2,"category":"Craft & Structure","prompt":"In the final sentence of the passage, the metaphor 'a compass rather than a whip' reinforces the author's view that metrics are most effective when used to:","choices":["replace human judgment entirely in high-stakes clinical decisions.","enforce strict uniformity across geographically dispersed branches.","guide internal diagnosis and improvement rather than to dispense punitive sanctions.","rank competing organizations publicly so consumers can punish poor performers."],"correct":2,"teach":{"rule":"Link a closing metaphor directly to the preceding sentence ('separating diagnostic data from punitive rewards... allocate troubleshooting resources rather than to issue public penalties').","whyCorrect":"A compass guides direction (diagnostic troubleshooting); a whip punishes (public penalties/sanctions).","traps":["The author favors combining metrics with qualitative peer judgment, not replacing humans.","Enforcing uniformity is not the contrast here.","Correct answer","Public punishment is the 'whip' the author warns against."],"walkthrough":"Compass = diagnostic guidance; whip = punitive rewards/penalties."}},{"id":16,"passageId":2,"category":"Craft & Structure","prompt":"As used in Paragraph 4, the word 'legibility' most nearly means:","choices":["neatness of handwritten archival records.","ease of being read and summarized through standardized numbers.","legal compliance with federal education statutes.","emotional resonance with prospective college students."],"correct":1,"teach":{"rule":"For vocabulary-in-context on ACT Reading, look for the secondary, domain-specific meaning supported by surrounding sentences.","whyCorrect":"In social science (echoing James C. Scott), institutional 'legibility' means rendering complex reality easily readable/summarizable via simplified numbers like acceptance rates and donor counts.","traps":["Primary literal meaning ('neat handwriting') is a classic ACT trap.","Correct answer","Legal compliance is distinct from legibility.","Emotional resonance is unrelated to standardized metrics."],"walkthrough":"Sentence context: 'equate legibility with accountability' -> immediately followed by numerical university rankings -> easy readability via standardized numbers."}},{"id":17,"passageId":2,"category":"Integration of Knowledge & Ideas","prompt":"Which hypothetical scenario would most clearly illustrate the institutional drift described in the passage?","choices":["A call center evaluated solely on 'average call duration' finds representatives hanging up on complex customer issues to keep calls short.","A municipal library purchases more audiobooks after patron surveys show rising demand for audio formats.","A software engineer fixes a critical security bug discovered during an independent code audit.","A meteorological agency installs denser weather stations to improve hurricane track forecasts."],"correct":0,"teach":{"rule":"Apply the passage's abstract mechanism (optimizing a single rewarded proxy at the expense of the true mission) to a new scenario.","whyCorrect":"Short call duration is a proxy for efficiency; tying evaluation solely to it induces reps to dump hard problems—improving the metric while harming customer service.","traps":["Correct answer","Responding to patron demand aligns with the library's mission.","Fixing a bug found in a peer audit reflects Principle 2, not metric gaming.","Adding weather stations improves direct measurement without gaming a target."],"walkthrough":"Look for: single rewarded proxy -> perverse optimization that harms the underlying mission -> hanging up to shorten call duration."}},{"id":18,"passageId":2,"category":"Key Ideas & Details","prompt":"With which of the following statements about Charles Goodhart's 1975 observation would the author most likely agree?","choices":["It was disproven in the 1990s once cardiac report cards lowered routine mortality rates.","It applies only to central banks because private universities and hospitals do not track statistical indicators.","It proves that frontline workers are inherently dishonest unless monitored by automated software.","Although formulated in monetary economics, its underlying dynamic applies across any complex organization that attaches high stakes to proxy metrics."],"correct":3,"teach":{"rule":"Synthesize Paragraph 1 ('migrated far beyond economics') with Paragraphs 2–4.","whyCorrect":"The entire passage extends Goodhart's central-banking observation to healthcare, higher education, policing, and software—explicitly noting the drift is 'neither mysterious nor necessarily malicious.'","traps":["P3 uses cardiac report cards to CONFIRM Goodhart's Law, not disprove it.","Directly contradicted by P3 and P4.","P2 explicitly states the drift is 'not necessarily malicious'—it's rational adaptation to incentives.","Correct answer"],"walkthrough":"P1 ('migrated far beyond economics') + P2 ('rational actors') -> Choice A."}},{"id":19,"passageId":3,"category":"Key Ideas & Details","prompt":"According to Passage A, what is the primary flaw in praising a literary translation for reading 'as if originally written in English'?","choices":["It rewards smoothing away the distinctive linguistic and cultural cadences that give the source work its identity.","It encourages translators to add lengthy academic footnotes to bestselling novels.","It makes translated books too expensive for general Anglo-American readers to purchase.","It proves that English lacks the vocabulary needed to translate Russian or Chinese fiction."],"correct":0,"teach":{"rule":"Focus strictly on Passage A's central argument in Paragraph 1.","whyCorrect":"Passage A argues that the 'cult of seamless fluency' is 'a quiet form of cultural erasure' that polishes away unfamiliar cadences, idioms, and syntax, depriving readers of genuine difference.","traps":["Correct answer","Critics accuse foreignizing translations—not fluent ones—of turning literature into academic footnotes.","Book pricing is never mentioned.","Passage A says English can be stretched to accommodate new rhythms, not that it lacks vocabulary."],"walkthrough":"P1 of Passage A: seamless fluency = cultural erasure, polishing away unfamiliar cadence and syntactic inversion."}},{"id":20,"passageId":3,"category":"Craft & Structure","prompt":"In Passage A, the author mentions James Joyce, William Faulkner, and Toni Morrison primarily to:","choices":["demonstrate that modernist writers borrowed their sentence structures from classical Chinese poetry.","argue that American and Irish novelists are more difficult to translate than Russian authors.","counter the objection that stylistically demanding prose inevitably alienates general readers.","suggest that native-language readers no longer enjoy reading nineteenth-century fiction."],"correct":2,"teach":{"rule":"Identify the claim immediately preceding an example ('Critics often object that foreignizing prose alienates general readers... Yet difficulty is not the same as unreadability.').","whyCorrect":"The author cites Joyce, Faulkner, and Morrison to prove readers already accept stylistic strangeness in native English literature—so demanding newsprint-like smoothness from translations is a double standard.","traps":["No claim is made that they borrowed from classical Chinese poetry.","The point is about readers' tolerance for stylistic difficulty, not how hard it is to translate those three authors.","Correct answer","Nineteenth-century Russian fiction is praised, not said to be unpopular."],"walkthrough":"Read P3 of Passage A: Objection ('alienates readers') -> Rebuttal ('difficulty ≠ unreadability') -> Evidence (Joyce, Faulkner, Morrison)."}},{"id":21,"passageId":3,"category":"Key Ideas & Details","prompt":"In Passage B, the author's central criticism of 'foreignizing' translation is that it:","choices":["ignores historical context by changing foreign city names such as Cairo into American ones like Chicago.","distorts the original reading experience by introducing an artificial awkwardness that native readers of the source text never felt.","requires translators to be fluent in too many ancient languages simultaneously.","makes comic novels funnier in English than they were in the original French."],"correct":1,"teach":{"rule":"Locate the thesis of Passage B in its opening paragraph (Paragraph 4).","whyCorrect":"Passage B argues that Dostoevsky and Ferrante sounded 'urgent, idiomatic, and emotionally immediate' to their native readers, so deliberately preserving awkward literal syntax 'invents a stilted awkwardness that was never present in the source text.'","traps":["Passage B actually says a resonant/domesticating translator does NOT pretend Cairo is Chicago.","Correct answer","Ancient languages aren't mentioned in Passage B.","Passage B says literalism kills comic timing, not that it makes novels funnier."],"walkthrough":"P4 (first para of Passage B): foreignizing 'invents a stilted awkwardness that was never present in the source text'."}},{"id":22,"passageId":3,"category":"Craft & Structure","prompt":"In the final paragraph of Passage B, the author replaces the term 'domesticating' with 'resonant' most likely in order to:","choices":["emphasize that translators should only work on novels about music.","concede that foreignizing translation is superior for historical novels set in Cairo.","argue that poetry should never be translated into prose.","distance fluent translation from the negative connotation of erasing or sanitizing foreign culture."],"correct":3,"teach":{"rule":"Notice how an author reframes a loaded label ('domesticating' sounds like taming/erasing) to defend their position.","whyCorrect":"Right after saying fluent translation doesn't require 'sanitizing cultural context or pretending that Cairo is Chicago,' the author offers 'resonant' to frame fluency as faithful emotional/artistic equivalence rather than cultural erasure.","traps":["'Musical' is used metaphorically for literary rhythm, not novels about music.","The author does not concede superiority to foreignizing translation.","Translating poetry into prose is not discussed.","Correct answer"],"walkthrough":"'None of this requires sanitizing cultural context... A skilled \"domesticating\"—or better, resonant—translator...' -> reframing to avoid the stigma of 'domesticating'."}},{"id":23,"passageId":3,"category":"Integration of Knowledge & Ideas","prompt":"Which of the following points would the authors of BOTH Passage A and Passage B most likely agree on?","choices":["The highest compliment a translation can receive is that its prose feels completely indistinguishable from everyday newsprint.","Translators should preserve literal word-for-word syntax even when it obscures a comic punchline.","A literary translation should not erase the distinctive cultural realities and worldviews depicted in the source work.","Academic footnotes are the only reliable way to explain unfamiliar foreign customs to English readers."],"correct":2,"teach":{"rule":"On 'BOTH passages would agree' questions, find the shared ground that neither author disputes—eliminating any claim that takes one side of the debate.","whyCorrect":"Passage A defends cultural difference explicitly, and Passage B's final paragraph insists that a skilled translator 'preserves every historical detail, unfamiliar custom, and foreign worldview in the story.' They disagree over *syntactic fluency*, not over preserving cultural context.","traps":["Passage A explicitly rejects 'reads like newsprint' and 'invisible craftsmanship'.","Passage B strongly opposes literal syntax that ruins comic timing.","Correct answer","Neither passage endorses relying on academic footnotes."],"walkthrough":"Check Passage B's concession in P6: 'preserves every historical detail, unfamiliar custom, and foreign worldview.' Both authors agree on preserving cultural reality."}},{"id":24,"passageId":3,"category":"Integration of Knowledge & Ideas","prompt":"How would the author of Passage B most likely respond to Passage A's claim that retaining 'calculated grain and friction' honors the source author's artistry?","choices":["By arguing that artificial friction actually betrays the source author if the original text felt fluid and immediate to native readers.","By agreeing that Russian and Italian novels should always sound deliberately stiff in English.","By contending that readers are incapable of understanding novels written by Joyce or Faulkner.","By claiming that classical Chinese poetry has no recognizable literary artistry to honor."],"correct":0,"teach":{"rule":"Apply Passage B's core premise directly to Passage A's specific claim.","whyCorrect":"Passage B directly targets this argument in Paragraph 4: because Dostoevsky and Ferrante sounded urgent and idiomatic to native audiences, adding 'foreign friction' creates awkwardness absent from the original—betraying rather than honoring it.","traps":["Correct answer","Passage B argues the exact opposite.","Passage B never comments on Joyce or Faulkner.","Passage B never disparages classical Chinese poetry."],"walkthrough":"Passage A says friction honors the source -> Passage B says if the source was fluid to native readers, artificial friction distorts it."}},{"id":25,"passageId":3,"category":"Integration of Knowledge & Ideas","prompt":"Compared to Passage A, Passage B places noticeably greater emphasis on:","choices":["critiquing marketing blurbs printed on the back covers of bestselling translations.","stretching the grammatical boundaries of the English language through unfamiliar syntax.","analyzing how classical Chinese poetry omits personal pronouns and verb tenses.","reproducing the emotional and experiential effect a text had on its original native audience."],"correct":3,"teach":{"rule":"Contrast the defining priorities of Passage A vs. Passage B.","whyCorrect":"Passage B repeatedly defines fidelity as recreating the original audience's experience ('emotional immediacy', 'recreating the laughter or shock that a Parisian reader actually experienced', 'inhabit another human consciousness').","traps":["Back-cover blurbs appear only in Passage A.","Stretching English syntax is Passage A's argument.","Classical Chinese pronouns appear only in Passage A.","Correct answer"],"walkthrough":"B, C, and D are all unique to Passage A; only A captures Passage B's central emphasis."}},{"id":26,"passageId":3,"category":"Craft & Structure","prompt":"As used in Passage A (Paragraph 2), the word 'grain' most nearly refers to:","choices":["agricultural metaphors drawn from rural fiction.","distinctive stylistic texture and resistance.","minor typographical errors left by careless editors.","measured units of weight used in classical trade."],"correct":1,"teach":{"rule":"Use parallel pairing ('calculated grain and friction on the surface') to determine figurative meaning.","whyCorrect":"Paired with 'friction' and contrasted with 'polishes away' and 'glides', 'grain' refers to wood-like tactile texture/roughness—stylistic texture and resistance.","traps":["Literal agricultural meaning does not fit.","Correct answer","The author says 'calculated'—intentional artistry, not careless typos.","Literal weight unit does not fit."],"walkthrough":"Context: 'leaving calculated grain and friction on the surface—retaining an unconventional metaphor...' -> stylistic texture and resistance."}},{"id":27,"passageId":3,"category":"Integration of Knowledge & Ideas","prompt":"Suppose a translator renders a witty French pun into an equally clever English wordplay that uses completely different literal words. How would the authors of Passage A and Passage B likely view this choice?","choices":["Passage A's author would praise it for stretching English syntax, whereas Passage B's author would call it a clunky cognate.","Both authors would condemn it as a violation of basic philological ethics.","Passage B's author would applaud it as functional fidelity, whereas Passage A's author might worry that it smooths over the French original's linguistic specificity.","Neither author addresses how idioms or puns should be handled in literary translation."],"correct":2,"teach":{"rule":"Check Passage B's explicit example of a French pun (Paragraph 5) and contrast it with Passage A's preference for preserving source-language idioms.","whyCorrect":"Passage B literally uses this exact example ('When a translator substitutes a living English idiom for an untranslatable French pun, she is not erasing French culture—she is recreating the laughter or shock'), while Passage A warns against polishing away idiomatic detours.","traps":["Reverses the two authors' positions completely.","Passage B explicitly endorses this move.","Correct answer","Passage B directly discusses substituting an English idiom for a French pun."],"walkthrough":"Direct hit in Passage B P5 (French pun example) vs. Passage A P1–2 (retaining idiomatic detours)."}},{"id":28,"passageId":4,"category":"Key Ideas & Details","prompt":"Before the 1977 *Alvin* expedition along the Galápagos Rift, marine biologists generally believed that deep-sea organisms survived exclusively by:","choices":["absorbing geothermal heat directly through their cell membranes.","oxidizing hydrogen sulfide emitted from underwater volcanic chimneys.","harboring endosymbiotic bacteria inside specialized trophosome organs.","consuming organic debris that drifted down from sunlit surface waters."],"correct":3,"teach":{"rule":"Check the historical baseline stated in Paragraph 1.","whyCorrect":"Paragraph 1 states that prior to 1977, deep-sea organisms 'were assumed to subsist entirely on \"marine snow\"—a sparse drizzle of dead plankton and organic detritus sinking from sunlit surface waters.'","traps":["Geothermal heat absorption is not described as a food source.","Chemosynthesis via H₂S was what the 1977 discovery revealed AFTERWARD.","Trophosomes in *Riftia* were discovered only after *Alvin* found the vents.","Correct answer"],"walkthrough":"P1: 'assumed to subsist entirely on \"marine snow\"—a sparse drizzle of dead plankton and organic detritus sinking from sunlit surface waters.'"}},{"id":29,"passageId":4,"category":"Key Ideas & Details","prompt":"According to Paragraph 2, why does seawater heated above 350°C near mid-ocean ridge magma chambers NOT boil?","choices":["Immense hydrostatic pressure at abyssal depths suppresses boiling.","High concentrations of dissolved copper and zinc raise the freezing point.","Thermophilic bacteria coat the basalt fractures with an insulating biofilm.","Cold bottom water mixes inside the magma chamber before heating occurs."],"correct":0,"teach":{"rule":"Locate the exact physical cause stated in Paragraph 2.","whyCorrect":"Paragraph 2 explicitly notes that magma chambers heat the percolating seawater 'above 350°C under crushing hydrostatic pressure that prevents boiling.'","traps":["Correct answer","Dissolved metals are leached from rock, not cited as preventing boiling.","Biofilms are not mentioned as preventing boiling.","Mixing with 2°C bottom water happens AFTER the superheated fluid jets back out."],"walkthrough":"Direct match in P2: 'under crushing hydrostatic pressure that prevents boiling.'"}},{"id":30,"passageId":4,"category":"Key Ideas & Details","prompt":"According to Paragraph 4, what biochemical problem do *Riftia pachyptila*'s specialized extracellular hemoglobins solve?","choices":["They convert inorganic carbon dioxide directly into organic sugars inside the worm's digestive tract.","They transport both oxygen and toxic hydrogen sulfide simultaneously without letting sulfide poison the worm's aerobic respiration.","They prevent the worm's outer shell from dissolving in 350°C acidic vent fluid.","They allow the tubeworm to absorb faint bioluminescent light for photosynthesis."],"correct":1,"teach":{"rule":"Trace the parenthetical problem ('hydrogen sulfide normally shuts down aerobic respiration...') and its molecular solution in Paragraph 4.","whyCorrect":"The worm needs to deliver both O₂ and H₂S to its symbiotic bacteria without H₂S binding to cytochrome c oxidase and poisoning the worm; its specialized hemoglobins bind both gases at separate sites and transport them safely to the trophosome.","traps":["*Riftia* has NO digestive tract, and the bacteria—not hemoglobin—fix carbon.","Correct answer","The worms live in the mixing zone, not inside 350°C fluid, and hemoglobins transport gases rather than protecting shells.","Photosynthesis does not occur in *Riftia*."],"walkthrough":"P4: H₂S normally poisons cytochrome c oxidase -> specialized hemoglobins bind O₂ and H₂S at separate sites and deliver them safely."}},{"id":31,"passageId":4,"category":"Key Ideas & Details","prompt":"Why does Paragraph 5 qualify the common impression that hydrothermal vent ecosystems are completely independent of sunlight?","choices":["Black smoker chimneys cannot erupt without solar tidal heating of the basaltic crust.","Giant tubeworms migrate to the sunlit photic zone during their larval stage to feed on plankton.","The dominant vent symbioses still rely on dissolved O₂ that ultimately comes from surface photosynthesis.","The Calvin-Benson cycle requires ultraviolet photons even when driven by hydrogen sulfide."],"correct":2,"teach":{"rule":"Read Paragraph 5 carefully for the nuanced scientific qualification ('neither completely independent of the surface world nor permanent').","whyCorrect":"Paragraph 5 explains that 'the dominant vent symbioses still require dissolved molecular oxygen (O₂) as their terminal electron acceptor—and nearly all dissolved O₂ in the deep ocean originates from surface photosynthesis carried downward by thermohaline circulation.'","traps":["Tidal heating is not mentioned as driving Earth's black smokers.","Larvae disperse along mid-ocean ridges to new plumes, not to the sunlit surface to eat plankton.","Correct answer","Paragraph 3 explicitly contrasts photon-driven photosynthesis with geochemical oxidation."],"walkthrough":"P5: dominant symbioses require dissolved O₂ -> originates from surface photosynthesis."}},{"id":32,"passageId":4,"category":"Integration of Knowledge & Ideas","prompt":"Based on Paragraph 5, what distinguishes the anaerobic methanogens at the Lost City vent field from the sulfide-oxidizing symbioses of *Riftia* tubeworms?","choices":["Lost City methanogens can fix carbon without dissolved O₂ by reacting H₂ with CO₂, though they support much lower biomass.","Lost City methanogens produce far greater biomass because they harness both sunlight and methane.","Lost City methanogens live inside the stomachs of giant tubeworms rather than in alkaline rock chimneys.","Lost City methanogens depend on thermohaline circulation to supply their hydrogen sulfide."],"correct":0,"teach":{"rule":"Compare the two microbial systems contrasted in Paragraph 5.","whyCorrect":"Paragraph 5 notes that 'Strictly anaerobic methanogens at alkaline vents such as the Lost City field can operate without O₂ by reacting H₂ with CO₂, demonstrating that fully sunlight-independent microbial life is thermodynamically viable, though at far lower biomass yields than oxygen-respiring vent colonies.'","traps":["Correct answer","They produce FAR LOWER biomass, and do not use sunlight.","*Riftia* has no stomach, and methanogens are free-living at alkaline vents.","Thermohaline circulation supplies O₂, not H₂S."],"walkthrough":"Direct contrast in P5: Lost City methanogens = no O₂ needed (H₂ + CO₂), fully sunlight-independent, lower biomass yield."}},{"id":33,"passageId":4,"category":"Craft & Structure","prompt":"In Paragraph 2, the author refers to the mixing of superheated vent fluid and cold bottom water as 'a chemical battery waiting to be tapped' in order to:","choices":["contrast the low efficiency of chemosynthesis with the high efficiency of solar panels.","suggest that engineers can harvest electricity from deep-sea volcanoes to power submersibles like *Alvin*.","imply that hydrothermal vents contain naturally occurring lithium and cobalt plates.","illustrate how the sharp redox gradient between reduced vent fluid and oxygenated seawater stores usable chemical energy."],"correct":3,"teach":{"rule":"Translate a scientific analogy ('chemical battery') back into the exact thermodynamic concept it clarifies ('steep thermodynamic disequilibrium', 'redox gradient').","whyCorrect":"Just as a battery stores energy in a separation of reduced and oxidized terminals, the juxtaposition of reduced H₂S/H₂ vent fluid and O₂-rich seawater creates a redox disequilibrium that microbes tap for metabolic energy.","traps":["Solar panels are never mentioned.","The metaphor describes microbial energetics, not powering *Alvin*.","Lithium/cobalt plates are never mentioned.","Correct answer"],"walkthrough":"Preceding phrase: 'creates an extraordinarily steep thermodynamic disequilibrium—a chemical battery waiting to be tapped' -> stored redox energy for microbes."}},{"id":34,"passageId":4,"category":"Key Ideas & Details","prompt":"According to Paragraph 6, why has the discovery of hydrothermal vent ecosystems significantly expanded astrobiological interest in moons like Europa and Enceladus?","choices":["Space probes have already photographed giant crimson tubeworms beneath Enceladus's ice crust.","Subsurface oceans on those moons could host water-rock reactions that generate chemical energy for life without requiring sunlight.","Europa's surface receives enough intense sunlight to drive the Calvin-Benson cycle through kilometers of ice.","Tectonic shifts on Europa ensure that individual hydrothermal vents never become clogged or extinguished."],"correct":1,"teach":{"rule":"Locate the astrobiological inference in the final sentence of Paragraph 6.","whyCorrect":"Paragraph 6 concludes that because Europa and Enceladus likely harbor subsurface liquid oceans, 'any seabed water-rock reactions generating H₂ and redox gradients could sustain chemosynthetic ecosystems far beyond the habitable reach of sunlight.'","traps":["No tubeworms have been photographed on Enceladus.","Correct answer","Kilometers of ice block sunlight—that is precisely why chemosynthesis matters.","Nothing claims Europa's vents never extinguish."],"walkthrough":"Final sentence of P6: subsurface oceans + water-rock reactions generating H₂/redox gradients -> life without sunlight."}},{"id":35,"passageId":4,"category":"Craft & Structure","prompt":"As used in Paragraph 6, the word 'ephemerality' most nearly means:","choices":["ability to glow in pitch darkness.","extreme chemical toxicity.","short-lived, temporary nature.","geographic isolation near the equator."],"correct":2,"teach":{"rule":"Use the immediate explanation ('can extinguish a black smoker within decades', 'Despite their fleeting lifespans') to define 'ephemerality'.","whyCorrect":"Both 'extinguish... within decades' and 'fleeting lifespans' directly define 'ephemerality' as brief, temporary duration.","traps":["Glowing/bioluminescence is not discussed.","Toxicity is discussed in P4, not P6.","Correct answer","Equatorial isolation is unrelated."],"walkthrough":"Context clues in P6: 'extinguish... within decades' + 'fleeting lifespans' -> short-lived, temporary nature."}},{"id":36,"passageId":4,"category":"Integration of Knowledge & Ideas","prompt":"Which of the following statements best describes the logical progression of the passage from Paragraph 1 to Paragraph 6?","choices":["It introduces the paradigm-shifting 1977 discovery of vent ecosystems, explains their geochemical and biological energy pathways, qualifies their independence from the surface, and extends their significance to astrobiology.","It argues that marine snow is more important than chemosynthesis, then proposes banning deep-sea submersibles from approaching black smokers.","It compares the anatomy of blind shrimp and white crabs in detail before concluding that hydrothermal vents are unlikely to exist outside Earth.","It traces the biography of *Alvin*'s crew before debating whether photosynthesis or chemosynthesis evolved first on Mars."],"correct":0,"teach":{"rule":"Map each paragraph's role cleanly (P1 discovery -> P2–4 geochemistry, microbes, *Riftia* -> P5 O₂ qualification & Lost City -> P6 ephemerality & Europa/Enceladus).","whyCorrect":"Choice A accurately traces all four major structural movements of the passage without distortion.","traps":["Correct answer","No ban on submersibles is proposed, and marine snow is not argued to be more important at vents.","Shrimp/crab anatomy isn't compared in detail, and P6 suggests vents MAY exist on Europa/Enceladus.","*Alvin*'s crew biography and Mars are never discussed."],"walkthrough":"P1 (1977 discovery) -> P2–4 (geochemistry + chemosynthesis + *Riftia*) -> P5 (O₂ qualification) -> P6 (ephemerality + astrobiology) = Choice A."}}]};</script>
+<script>
+(function(){
+"use strict";
+var CFG = window.ACT_CFG, DATA = window.ACT_DATA;
+var PASSAGES = DATA.passages || [], QUESTIONS = DATA.questions;
+var N = QUESTIONS.length, SUBJECT = CFG.subject, LIMIT = CFG.minutes * 60;
+var L = ["A","B","C","D"];
+var STORAGE = CFG.storageKey || SUBJECT;
+var SCORE_KEY = "actPractice.score." + STORAGE;
+var PROGRESS_KEY = "actPractice.progress." + STORAGE;
+var LEARNED_KEY = "actPractice.learned." + STORAGE;
+var app = document.getElementById("app");
+
+/* ---------- storage ---------- */
+function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+/* ---------- theme ---------- */
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); var b = document.getElementById("themeBtn"); if (b) b.textContent = t === "dark" ? "☀ Light" : "☾ Dark"; }
+function initTheme(){ var t = null; try { t = localStorage.getItem("actPractice.theme"); } catch(e){} if (t !== "dark" && t !== "light") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; applyTheme(t); }
+function toggleTheme(){ var t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; try { localStorage.setItem("actPractice.theme", t); } catch(e){} applyTheme(t); }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return ""; } }
+function scale(raw){ var S = CFG.scale; if (Array.isArray(S) && typeof S[0] === "number") return S[raw]; var best = 1; for (var i=0;i<S.length;i++) if (raw >= S[i][0]) { best = S[i][1]; break; } return best; }
+function qIndexById(id){ for (var i=0;i<N;i++) if (QUESTIONS[i].id === id) return i; return -1; }
+function passageOf(pid){ for (var i=0;i<PASSAGES.length;i++) if (PASSAGES[i].id === pid) return PASSAGES[i]; return null; }
+function passageLabel(p){ return CFG.passagePrefix ? "Passage " + p.id : ""; }
+var toastTimer = null;
+function toast(msg){ var t = document.getElementById("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; document.body.appendChild(t); } t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1800); }
+
+/* ---------- state ---------- */
+function freshState(){
+  return { phase:"start", timed:true, cur:0, ans:Array(N).fill(null), elim:QUESTIONS.map(function(){return [false,false,false,false];}), flags:Array(N).fill(false),
+    left:LIMIT, elapsed:0, paused:false, hideTimer:false, nav:false, confirm:false, showCalc:false, showPad:false, pad:"",
+    pane:"passage", hlMode:false, highlights:{}, tab:"summary", coachIdx:0, reviewIdx:0, learned:Array(N).fill(false),
+    drillIdx:0, drillAns:{}, result:null, resumeOffer:null, autoSubmitted:false };
+}
+var S = freshState();
+var tick = null;
+
+function saveProgress(){
+  if (S.phase !== "test") return;
+  lsSet(PROGRESS_KEY, { v:1, timed:S.timed, cur:S.cur, ans:S.ans, elim:S.elim, flags:S.flags, left:S.left, elapsed:S.elapsed, pad:S.pad, highlights:S.highlights, savedAt:new Date().toISOString() });
+}
+function validProgress(p){ return p && p.v === 1 && Array.isArray(p.ans) && p.ans.length === N && Array.isArray(p.elim) && p.elim.length === N && Array.isArray(p.flags) && p.flags.length === N; }
+
+/* ---------- timer ---------- */
+function startTick(){ stopTick(); tick = setInterval(function(){
+  if (S.phase !== "test" || S.paused) return;
+  S.elapsed++;
+  if (S.timed) { S.left--; if (S.left <= 0) { S.left = 0; S.autoSubmitted = true; submit(true); return; } }
+  updateTimerDom();
+  if (S.elapsed % 5 === 0) saveProgress();
+}, 1000); }
+function stopTick(){ if (tick) { clearInterval(tick); tick = null; } }
+function timerText(){ if (S.hideTimer) return "––:––"; return S.timed ? fmt(S.left) : fmt(S.elapsed); }
+function updateTimerDom(){ var el = document.getElementById("timer"); if (!el) return; el.textContent = timerText(); el.classList.toggle("low", S.timed && !S.hideTimer && S.left <= 300); el.title = S.timed ? "Time remaining" : "Time elapsed (untimed)"; }
+
+/* ---------- rendering: passages & figures ---------- */
+function renderEnglishPassage(p, activeId, showKey){
+  var h = '<div class="passage"><div class="tiny">Passage ' + p.id + ' of ' + PASSAGES.length + '</div><h2>' + esc(p.title) + '</h2>';
+  p.paragraphs.forEach(function(par){
+    var re = /\{\{(\d+):(.*?)\}\}/g, last = 0, m, out = "";
+    while ((m = re.exec(par)) !== null) {
+      out += esc(par.slice(last, m.index));
+      var id = parseInt(m[1], 10), qi = qIndexById(id), qq = qi >= 0 ? QUESTIONS[qi] : null;
+      var text = m[2];
+      if (showKey && qq) text = qq.choices[qq.correct] === "NO CHANGE" ? m[2] : qq.choices[qq.correct];
+      out += '<span class="seg' + (id === activeId ? " active" : "") + (showKey ? " key" : "") + '" data-seg="' + id + '" title="Question ' + id + '"><sup>' + id + '</sup>' + esc(text) + '</span>';
+      last = m.index + m[0].length;
+    }
+    out += esc(par.slice(last));
+    h += '<p>' + out + '</p>';
+  });
+  if (showKey) h += '<div class="tiny" style="font-family:sans-serif">The passage shows the correct choice in each underlined part.</div>';
+  return h + '</div>';
+}
+function renderReadingPassage(p, interactive){
+  var hl = S.highlights[p.id] || [];
+  var h = '<div class="passage' + (interactive && S.hlMode ? " hlmode" : "") + '"><div class="tiny" style="font-family:sans-serif">Passage ' + p.id + ' of ' + PASSAGES.length + ' · ' + esc(p.type) + '</div><h2>' + esc(p.title) + '</h2>';
+  p.paragraphs.forEach(function(par, pi){
+    var body = par, sub = "";
+    var pm = /^PASSAGE ([AB]) — /.exec(par);
+    if (pm) { sub = '<div class="subhead">Passage ' + pm[1] + '</div>'; body = par.slice(pm[0].length); }
+    h += sub + '<p class="para' + (hl[pi] ? " hl" : "") + '"' + (interactive ? ' data-para="' + pi + '" data-pid="' + p.id + '"' : "") + '><sup class="pnum">' + (pi + 1) + '</sup>' + esc(body) + '</p>';
+  });
+  return h + '</div>';
+}
+function niceMax(rawMax){ var step = Math.pow(10, Math.floor(Math.log10(rawMax))); return Math.ceil(rawMax / step * 1.05 / 0.5) * 0.5 * step || 1; }
+function renderChart(chart){
+  var W = 480, H = 270, Lp = 50, R = 14, T = 14, B = 46;
+  var all = []; chart.series.forEach(function(s){ all = all.concat(s.values); });
+  var yMax = niceMax(Math.max.apply(null, all.concat([1])));
+  var pw = W - Lp - R, ph = H - T - B, n = chart.x.length, ticks = 5;
+  var cols = ["var(--s1)","var(--s2)","var(--s3)"];
+  var yOf = function(v){ return T + ph - (v / yMax) * ph; };
+  var isCol = chart.type === "columns";
+  var xOf = function(i){ return isCol ? Lp + (pw / n) * i + pw / n / 2 : Lp + (n === 1 ? pw / 2 : (pw * i) / (n - 1) * 0.94 + pw * 0.03); };
+  var g = "";
+  for (var i = 0; i <= ticks; i++) { var v = (yMax / ticks) * i; g += '<line x1="' + Lp + '" x2="' + (W - R) + '" y1="' + yOf(v) + '" y2="' + yOf(v) + '" stroke="var(--border)"/>' + '<text x="' + (Lp - 6) + '" y="' + (yOf(v) + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + Number(v.toFixed(2)) + '</text>'; }
+  g += '<line x1="' + Lp + '" x2="' + Lp + '" y1="' + T + '" y2="' + (T + ph) + '" stroke="var(--border2)"/><line x1="' + Lp + '" x2="' + (W - R) + '" y1="' + T + ph + '" y2="' + (T + ph) + '" stroke="var(--border2)"/>';
+  chart.x.forEach(function(xv, i){ g += '<text x="' + xOf(i) + '" y="' + (T + ph + 16) + '" text-anchor="middle" font-size="11" fill="var(--muted)">' + esc(xv) + '</text>'; });
+  g += '<text x="' + (Lp + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="12" fill="var(--text)">' + esc(chart.xLabel) + '</text>';
+  g += '<text transform="translate(14,' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text)">' + esc(chart.yLabel) + '</text>';
+  if (isCol) {
+    var gw = pw / n, k = chart.series.length, bw = Math.min(40, (gw * 0.7) / k);
+    chart.series.forEach(function(s, si){ s.values.forEach(function(v, i){ var cx = Lp + gw * i + gw / 2 + (si - (k - 1) / 2) * bw; g += '<rect x="' + (cx - bw / 2) + '" y="' + yOf(v) + '" width="' + (bw - 2) + '" height="' + (T + ph - yOf(v)) + '" fill="' + cols[si % 3] + '" rx="2"/>'; }); });
+  } else {
+    chart.series.forEach(function(s, si){
+      g += '<polyline fill="none" stroke="' + cols[si % 3] + '" stroke-width="2.5" points="' + s.values.map(function(v, i){ return xOf(i) + "," + yOf(v); }).join(" ") + '"/>';
+      s.values.forEach(function(v, i){ g += '<circle cx="' + xOf(i) + '" cy="' + yOf(v) + '" r="4" fill="' + cols[si % 3] + '" stroke="var(--panel)" stroke-width="1.5"/>'; });
+    });
+  }
+  var legend = "";
+  if (chart.series.length > 1) { legend = '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px" class="muted">' + chart.series.map(function(s, si){ return '<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:' + cols[si % 3] + ';display:inline-block"></span>' + esc(s.name) + '</span>'; }).join("") + '</div>'; }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-width:520px;height:auto;display:block" role="img" aria-label="' + esc(chart.yLabel + " vs " + chart.xLabel) + '" font-family="-apple-system,Segoe UI,Roboto,sans-serif">' + g + '</svg>' + legend;
+}
+function renderDataTable(cols, rows){
+  return '<div class="tblwrap"><table class="data"><thead><tr>' + cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+}
+function renderSciencePassage(p){
+  var h = '<div class="passage" style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:15px"><div class="tiny">Passage ' + p.id + ' of ' + PASSAGES.length + ' · ' + esc(p.type) + '</div><h2 style="font-size:20px">' + esc(p.title) + '</h2>';
+  p.blocks.forEach(function(b){
+    if (b.kind === "text") h += '<div style="margin-bottom:12px">' + (b.heading ? '<div style="font-weight:600;font-style:italic;margin-bottom:4px">' + esc(b.heading) + '</div>' : "") + '<p style="line-height:1.6">' + esc(b.text) + '</p></div>';
+    else if (b.kind === "viewpoint") h += '<div class="viewpoint"><b>' + esc(b.name) + '</b><p style="line-height:1.6">' + esc(b.text) + '</p></div>';
+    else if (b.kind === "table") h += '<div style="margin-bottom:12px"><div class="cap">' + esc(b.title) + '</div>' + renderDataTable(b.columns, b.rows) + '</div>';
+    else if (b.kind === "chart") h += '<div style="margin-bottom:12px"><div class="cap">' + esc(b.title) + '</div>' + renderChart(b.chart) + '</div>';
+  });
+  return h + '</div>';
+}
+function renderFigure(f){
+  var st = 'stroke="var(--text)"', tx = 'fill="var(--text)" font-size="13" font-family="-apple-system,Segoe UI,Roboto,sans-serif"';
+  var body = "";
+  if (f.kind === "rightTriangle") body = '<g><polygon points="40,150 200,150 40,40" fill="none" ' + st + ' stroke-width="2"/><polyline points="40,135 55,135 55,150" fill="none" ' + st + '/><text x="14" y="100" ' + tx + '>' + esc(f.legs && f.legs[0]) + '</text><text x="112" y="170" ' + tx + '>' + esc(f.legs && f.legs[1]) + '</text><text x="128" y="88" ' + tx + '>' + esc(f.hyp) + '</text></g>';
+  else if (f.kind === "circle") body = '<g><circle cx="120" cy="95" r="70" fill="none" ' + st + ' stroke-width="2"/><line x1="120" y1="95" x2="190" y2="95" ' + st + '/><circle cx="120" cy="95" r="3" fill="var(--text)"/><text x="140" y="88" ' + tx + '>' + esc(f.label) + '</text></g>';
+  else if (f.kind === "triangleAngles") body = '<g><polygon points="30,160 220,160 120,30" fill="none" ' + st + ' stroke-width="2"/><text x="44" y="152" ' + tx + '>' + esc(f.angles && f.angles[0]) + '</text><text x="176" y="152" ' + tx + '>' + esc(f.angles && f.angles[1]) + '</text><text x="114" y="58" ' + tx + '>' + esc(f.angles && f.angles[2]) + '</text></g>';
+  else if (f.kind === "similar") body = '<g><polygon points="20,150 90,150 20,100" fill="none" ' + st + ' stroke-width="2"/><text x="48" y="168" ' + tx + '>' + esc(f.small && f.small[0]) + '</text><text x="2" y="130" ' + tx + '>' + esc(f.small && f.small[1]) + '</text><polygon points="120,160 240,160 120,40" fill="none" ' + st + ' stroke-width="2"/><text x="172" y="178" ' + tx + '>' + esc(f.large && f.large[0]) + '</text><text x="100" y="105" ' + tx + '>' + esc(f.large && f.large[1]) + '</text></g>';
+  else if (f.kind === "sector") body = '<g><circle cx="120" cy="100" r="75" fill="none" ' + st + ' stroke-width="2"/><line x1="120" y1="100" x2="195" y2="100" ' + st + '/><line x1="120" y1="100" x2="157" y2="35" ' + st + '/><text x="132" y="80" ' + tx + '>' + esc(f.angle) + '</text><text x="150" y="116" ' + tx + '>r = ' + esc(f.r) + '</text></g>';
+  else if (f.kind === "coord") {
+    var pts = f.points || [], X = function(x){ return 30 + x * 28; }, Y = function(y){ return 200 - y * 24; }, i;
+    for (i = 0; i <= 7; i++) { body += '<line x1="' + X(i) + '" y1="' + Y(0) + '" x2="' + X(i) + '" y2="' + Y(7) + '" stroke="var(--text)" stroke-opacity="0.2"/>'; body += '<line x1="' + X(0) + '" y1="' + Y(i) + '" x2="' + X(7) + '" y2="' + Y(i) + '" stroke="var(--text)" stroke-opacity="0.2"/>'; }
+    body += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(7.3) + '" y2="' + Y(0) + '" ' + st + '/><line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(7.3) + '" ' + st + '/>';
+    if (pts.length >= 2) body += '<line x1="' + X(pts[0][0]) + '" y1="' + Y(pts[0][1]) + '" x2="' + X(pts[1][0]) + '" y2="' + Y(pts[1][1]) + '" ' + st + ' stroke-dasharray="4 3"/>';
+    pts.forEach(function(p){ body += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4" fill="var(--text)"/><text x="' + (X(p[0]) + 7) + '" y="' + (Y(p[1]) - 6) + '" ' + tx + '>(' + p[0] + ', ' + p[1] + ')</text>'; });
+  }
+  return '<div class="figbox"><svg viewBox="0 0 250 200" width="250" height="200" role="img" aria-label="Diagram" style="max-width:100%">' + body + '</svg></div>';
+}
+function renderQuestionExtras(q){
+  var h = "";
+  if (q.table) h += renderDataTable(q.table.headers, q.table.rows);
+  if (q.figure) h += renderFigure(q.figure);
+  return h;
+}
+function renderContext(q, showKey, open){
+  if (!PASSAGES.length) return "";
+  var p = passageOf(q.passageId); if (!p) return "";
+  var inner = SUBJECT === "english" ? renderEnglishPassage(p, q.id, showKey) : SUBJECT === "reading" ? renderReadingPassage(p, false) : renderSciencePassage(p);
+  return '<details class="ctx"' + (open ? " open" : "") + '><summary>Show passage: ' + esc(p.title) + '</summary><div style="margin-top:10px">' + inner + '</div></details>';
+}
+function passageForCurrent(){ var q = QUESTIONS[S.cur]; return passageOf(q.passageId); }
+
+/* ---------- choices ---------- */
+function choicesHtml(qi, opts){
+  // opts: {selected, elim, reveal, drillPick}
+  var q = QUESTIONS[qi], h = '<div class="choices">';
+  q.choices.forEach(function(c, j){
+    var cls = "choice";
+    if (opts.reveal) { if (j === q.correct) cls += " ok"; else if (j === opts.selected) cls += " bad"; }
+    else { if (j === opts.selected) cls += " sel"; if (opts.elim && opts.elim[j]) cls += " out"; }
+    h += '<div class="' + cls + '"><button type="button" class="pick" data-act="' + (opts.drill ? "drillpick" : "pick") + '" data-j="' + j + '"' + (opts.reveal ? " disabled" : "") + ' aria-pressed="' + (j === opts.selected) + '"><span class="letter">' + L[j] + '</span><span class="ctext">' + esc(c) + '</span></button>';
+    if (!opts.reveal && !opts.drill) h += '<button type="button" class="elim' + (opts.elim && opts.elim[j] ? " on" : "") + '" data-act="elim" data-j="' + j + '" title="Cross out choice ' + L[j] + '" aria-label="Cross out choice ' + L[j] + '">' + L[j] + '</button>';
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+
+/* ---------- top bars ---------- */
+function themeBtnHtml(){ return '<button type="button" class="btn small" id="themeBtn" data-act="theme">☾ Dark</button>'; }
+function hubLink(cls){ return '<a class="btn small ' + (cls || "") + '" href="./index.html">← Doc Adams’ ACT Test Support</a>'; }
+
+/* ---------- start screen ---------- */
+function renderStart(){
+  var last = lsGet(SCORE_KEY);
+  var prog = S.resumeOffer;
+  var h = '<div class="topbar"><div class="inner">' + hubLink() + '<div class="spacer"></div>' + themeBtnHtml() + '</div></div>';
+  h += '<div class="start"><div class="tiny" style="text-transform:uppercase;letter-spacing:.08em">Doc Adams’ ACT Test Support · ' + esc(CFG.setLabel || "Practice Test") + '</div><h1>' + esc(CFG.title) + '</h1>';
+  h += '<p class="muted">' + esc(CFG.blurb) + '</p>';
+  if (prog) {
+    var answered = prog.ans.filter(function(a){ return a !== null; }).length;
+    h += '<div class="panel" style="padding:16px;margin:14px 0;border-color:var(--accent)"><b>You have an unfinished attempt</b><div class="small muted">' + answered + ' of ' + N + ' answered · ' + (prog.timed ? fmt(prog.left) + " remaining" : "untimed, " + fmt(prog.elapsed) + " elapsed") + ' · saved ' + esc(fmtDate(prog.savedAt)) + '</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" data-act="resume">Resume test</button><button class="btn" data-act="discard">Discard saved attempt</button></div></div>';
+  }
+  h += '<div class="panel" style="padding:18px;margin:14px 0"><div style="font-weight:600">What\'s on this test</div><ul class="clean small">' + CFG.about.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+  h += '<div class="panel" style="padding:18px;margin:14px 0"><div style="font-weight:600">Test tools</div><ul class="clean small">' + CFG.tools.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '<li>After you submit: estimated 1–36 score, reporting-category breakdown, the <b>Missed Questions Coach</b>, a <b>Retry Missed Questions</b> drill, and a review of all ' + N + ' questions.</li></ul></div>';
+  h += '<div style="font-weight:600;margin-top:18px">Choose a mode</div><div class="mode"><button type="button" data-act="mode" data-v="timed" class="' + (S.timed ? "on" : "") + '"><b>⏱ Timed</b><span>' + CFG.minutes + ' minutes, like the real ACT. The test submits automatically when time runs out.</span></button><button type="button" data-act="mode" data-v="untimed" class="' + (!S.timed ? "on" : "") + '"><b>∞ Untimed</b><span>No time limit. A stopwatch tracks how long you take.</span></button></div>';
+  h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn primary" data-act="begin" style="padding:11px 22px;font-size:16px">Start ' + (S.timed ? "Timed" : "Untimed") + ' Test</button>' + hubLink() + '</div>';
+  if (last) h += '<div class="panel" style="padding:14px 18px;margin-top:18px"><span class="muted small">Your latest saved score:</span> <b style="font-size:20px;color:var(--accent)">' + last.scale + '</b> <span class="small muted">(' + last.raw + '/' + last.total + ' correct · ' + (last.timed ? "timed" : "untimed") + ' · ' + esc(fmtDate(last.finishedAt)) + ')</span></div>';
+  h += '<p class="tiny" style="margin-top:24px">Unofficial practice material. Not affiliated with or endorsed by ACT, Inc.</p></div>';
+  return h;
+}
+
+/* ---------- test screen ---------- */
+function navigatorHtml(mode){
+  var h = '<div class="navigator">';
+  QUESTIONS.forEach(function(q, i){
+    var cls = "";
+    if (mode === "test") { if (S.ans[i] !== null) cls += " answered"; if (i === S.cur) cls += " cur"; }
+    h += '<button type="button" class="' + cls + '" data-act="goto" data-i="' + i + '" aria-label="Go to question ' + q.id + '">' + q.id + (S.flags[i] ? '<span class="flag">🚩</span>' : "") + '</button>';
+  });
+  return h + '</div>';
+}
+function renderTest(){
+  var q = QUESTIONS[S.cur];
+  var answered = S.ans.filter(function(a){ return a !== null; }).length;
+  var split = PASSAGES.length > 0;
+  var h = '<div class="topbar testbar"><div class="inner">' + hubLink() + '<div class="brand"><span class="logo">ACT</span><span class="hide-m">' + esc(CFG.short) + ' · ' + (S.timed ? "Timed" : "Untimed") + '</span></div><div class="spacer"></div>';
+  h += '<div class="timer' + (S.timed && !S.hideTimer && S.left <= 300 ? " low" : "") + '" id="timer" aria-live="off">' + timerText() + '</div>';
+  h += '<button class="btn small" data-act="hideTimer">' + (S.hideTimer ? "Show timer" : "Hide timer") + '</button><button class="btn small" data-act="pause">Pause</button>';
+  if (CFG.calculator) h += '<button class="btn small' + (S.showCalc ? " on" : "") + '" data-act="calc">Calculator</button><button class="btn small' + (S.showPad ? " on" : "") + '" data-act="pad">Scratchpad</button>';
+  h += '<button class="btn small' + (S.nav ? " on" : "") + '" data-act="nav">Navigator</button>' + themeBtnHtml() + '<button class="btn small primary" data-act="askSubmit">Submit</button></div></div>';
+  if (S.nav) {
+    h += '<div class="panel navpanel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>Question Navigator</b><span class="small muted">' + answered + ' of ' + N + ' answered</span></div>' + navigatorHtml("test") + '<div class="legend"><span><i style="background:var(--accent-soft);border-color:var(--accent)"></i>Answered</span><span><i></i>Unanswered</span><span>🚩 Flagged for review</span></div></div>';
+  }
+  if (split) h += '<div class="mobiletabs"><button class="btn small' + (S.pane === "passage" ? " on" : "") + '" data-act="pane" data-v="passage">Passage</button><button class="btn small' + (S.pane === "question" ? " on" : "") + '" data-act="pane" data-v="question">Question ' + q.id + '</button></div>';
+  var tools = CFG.calculator && (S.showCalc || S.showPad);
+  h += '<div class="layout ' + (split ? "split" : "tools" + (tools ? "" : " notools")) + '">';
+  if (split) {
+    var p = passageForCurrent();
+    var ph = "";
+    if (SUBJECT === "english") ph = renderEnglishPassage(p, q.id, false);
+    else if (SUBJECT === "reading") {
+      ph = '<div style="display:flex;justify-content:flex-end;margin-bottom:6px"><button class="btn small' + (S.hlMode ? " on" : "") + '" data-act="hlmode">🖍 Highlight mode: ' + (S.hlMode ? "On" : "Off") + '</button></div>' + (S.hlMode ? '<div class="tiny" style="margin-bottom:6px">Click a paragraph to highlight or un-highlight it.</div>' : "") + renderReadingPassage(p, true);
+    } else ph = renderSciencePassage(p);
+    h += '<section class="pane scrollpane' + (S.pane === "question" ? " hide-m" : "") + '" id="passagePane" aria-label="Passage">' + ph + '</section>';
+  }
+  // question pane
+  h += '<section class="pane' + (split && S.pane === "passage" ? " hide-m" : "") + '" aria-label="Question">';
+  h += '<div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">of ' + N + (q.passageId ? ' · Passage ' + q.passageId : "") + ' · ' + esc(q.category) + '</span></div><button class="btn small' + (S.flags[S.cur] ? " on" : "") + '" data-act="flag">' + (S.flags[S.cur] ? "🚩 Flagged" : "⚐ Flag for review") + '</button></div>';
+  if (SUBJECT === "english" && q.underlinedText) h += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h += choicesHtml(S.cur, { selected: S.ans[S.cur], elim: S.elim[S.cur] });
+  h += '<div class="tiny" style="margin-top:8px">Click a selected answer again to clear it. Use the crossed-out letter buttons to eliminate choices. Keyboard: A–D or 1–4 to answer, ← → to move.</div>';
+  h += '<div class="navrow"><button class="btn" data-act="prev"' + (S.cur === 0 ? " disabled" : "") + '>← Previous</button><div style="display:flex;gap:8px">' + (S.cur < N - 1 ? '<button class="btn primary" data-act="next">Next →</button>' : '<button class="btn primary" data-act="askSubmit">Submit Test</button>') + '</div></div>';
+  h += '</section>';
+  if (tools) {
+    h += '<aside class="tools-col">';
+    if (S.showCalc) h += calculatorHtml();
+    if (S.showPad) h += '<div class="panel pad" style="padding:12px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>Scratchpad</b><button class="btn small" data-act="padclear">Clear</button></div><textarea id="padArea" rows="10" aria-label="Scratchpad" placeholder="Work out problems here...">' + esc(S.pad) + '</textarea></div>';
+    h += '</aside>';
+  }
+  h += '</div>';
+  if (S.confirm) {
+    var un = N - answered, fl = S.flags.filter(Boolean).length;
+    h += '<div class="dialog-bg" data-act="cancelSubmit"><div class="dialog" role="dialog" aria-modal="true"><h2 style="font-size:20px">Submit your test?</h2><p>You have answered <b>' + answered + ' of ' + N + '</b> questions.' + (un ? ' <b>' + un + '</b> unanswered question' + (un > 1 ? "s" : "") + ' will be scored as incorrect.' : "") + (fl ? ' ' + fl + ' flagged for review.' : "") + '</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-act="cancelSubmit">Keep working</button><button class="btn primary" data-act="submit">Submit Test</button></div></div></div>';
+  }
+  if (S.paused) h += '<div class="overlay"><div class="panel"><h2>Test paused</h2><p class="muted">The timer is stopped and your questions are hidden.</p><button class="btn primary" data-act="pause">Resume test</button></div></div>';
+  return h;
+}
+
+/* ---------- calculator ---------- */
+var calcExpr = "", calcOut = "", calcDeg = true;
+function calculatorHtml(){
+  var keys = ["7","8","9","/","sin(","4","5","6","*","cos(","1","2","3","-","tan(","0",".","(",")","sqrt(","+","^","pi","e","log(","ln("];
+  var h = '<div class="panel calc" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Calculator</b><button class="btn small" data-act="calcdeg" id="calcDeg">' + (calcDeg ? "DEG" : "RAD") + '</button></div>';
+  h += '<input class="disp" id="calcExpr" value="' + esc(calcExpr) + '" aria-label="Calculator expression" placeholder="e.g. 3+4*2 or sqrt(2)" autocomplete="off">';
+  h += '<div class="out" id="calcOut">' + (calcOut === "" ? "&nbsp;" : "= " + esc(calcOut)) + '</div><div class="keys">';
+  keys.forEach(function(k){ h += '<button type="button" data-act="calckey" data-k="' + esc(k) + '">' + esc(k) + '</button>'; });
+  h += '<button type="button" data-act="calcclear">C</button><button type="button" data-act="calcback">⌫</button><button type="button" data-act="calceq" style="grid-column:span 3;background:var(--accent);color:var(--accent-ink)">=</button></div></div>';
+  return h;
+}
+function calcEvaluate(){
+  try {
+    var s = calcExpr.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/\^/g, "**").replace(/π/g, "(Math.PI)").replace(/pi/g, "(Math.PI)").replace(/(^|[^a-z])e(?![a-z])/g, "$1(Math.E)");
+    var k = calcDeg ? "(Math.PI/180)*" : "";
+    s = s.replace(/sin\(/g, "Math.sin(" + k).replace(/cos\(/g, "Math.cos(" + k).replace(/tan\(/g, "Math.tan(" + k).replace(/sqrt\(/g, "Math.sqrt(").replace(/log\(/g, "Math.log10(").replace(/ln\(/g, "Math.log(");
+    if (!/^[0-9+\-*\/().,\sA-Za-z]*$/.test(s) || !s.trim()) throw new Error("bad");
+    var v = Function('"use strict"; return (' + s + ");")();
+    calcOut = typeof v === "number" && isFinite(v) ? String(Math.round(v * 1e10) / 1e10) : "Error";
+  } catch (e) { calcOut = "Error"; }
+  var o = document.getElementById("calcOut"); if (o) o.textContent = "= " + calcOut;
+}
+function calcSync(){ var i = document.getElementById("calcExpr"); if (i) i.value = calcExpr; }
+
+/* ---------- results ---------- */
+function missedIdx(){ var m = []; for (var i = 0; i < N; i++) if (S.ans[i] !== QUESTIONS[i].correct) m.push(i); return m; }
+function submit(auto){
+  stopTick();
+  var raw = 0; for (var i = 0; i < N; i++) if (S.ans[i] === QUESTIONS[i].correct) raw++;
+  S.result = { raw: raw, scale: scale(raw), skipped: S.ans.filter(function(a){ return a === null; }).length, used: S.timed ? LIMIT - S.left : S.elapsed, timed: S.timed, auto: !!auto };
+  S.phase = "results"; S.confirm = false; S.paused = false; S.nav = false; S.tab = "summary"; S.coachIdx = 0; S.reviewIdx = 0; S.drillIdx = 0; S.drillAns = {};
+  var learned = lsGet(LEARNED_KEY); S.learned = Array.isArray(learned) && learned.length === N ? learned : Array(N).fill(false);
+  lsSet(SCORE_KEY, { subject: STORAGE, scale: S.result.scale, raw: raw, total: N, timed: S.timed, usedSeconds: S.result.used, finishedAt: new Date().toISOString() });
+  lsDel(PROGRESS_KEY);
+  render(); window.scrollTo(0, 0);
+}
+function resultsHeader(){
+  return '<div class="topbar"><div class="inner">' + hubLink() + '<div class="brand"><span class="logo">ACT</span><span>' + esc(CFG.short) + ' · Results</span></div><div class="spacer"></div>' + themeBtnHtml() + '</div></div>';
+}
+function renderSummary(){
+  var r = S.result, missed = missedIdx();
+  var h = '<div class="panel" style="padding:20px"><h1 style="font-size:28px">' + esc(CFG.short) + ' Results</h1>';
+  if (r.auto) h += '<div class="ex-block ex-trap"><b>Time expired.</b> Your test was submitted automatically.</div>';
+  h += '<p>You answered <b>' + r.raw + ' of ' + N + '</b> correctly (' + Math.round(r.raw / N * 100) + '%). Your estimated ' + esc(CFG.short) + ' scale score is <b>' + r.scale + '</b> out of 36.</p>';
+  h += '<div class="results-grid"><div class="big hero-score"><div class="v">' + r.scale + '</div><div class="l">Estimated scale score (1–36)</div></div><div class="big"><div class="v">' + r.raw + '/' + N + '</div><div class="l">Raw score</div></div><div class="big"><div class="v">' + Math.round(r.raw / N * 100) + '%</div><div class="l">Accuracy</div></div><div class="big"><div class="v">' + fmt(r.used) + '</div><div class="l">' + (r.timed ? "Time used of " + fmt(LIMIT) : "Time used (untimed)") + '</div></div><div class="big"><div class="v">' + r.skipped + '</div><div class="l">Skipped</div></div></div>';
+  h += '<h2 style="font-size:18px;margin-top:22px">By reporting category</h2><div class="bars">';
+  CFG.categories.forEach(function(c){
+    var idx = []; for (var i = 0; i < N; i++) if (QUESTIONS[i].category === c) idx.push(i);
+    var ok = idx.filter(function(i){ return S.ans[i] === QUESTIONS[i].correct; }).length;
+    var pct = idx.length ? Math.round(ok / idx.length * 100) : 0;
+    h += '<div class="bar"><div class="lab"><span>' + esc(c) + '</span><span><b>' + ok + '/' + idx.length + '</b> · ' + pct + '%</span></div><div class="track"><div class="fill" style="width:' + pct + '%"></div></div></div>';
+  });
+  h += '</div><p class="tiny" style="margin-top:16px">The scale score is an estimate from an approximate conversion and is not an official ACT score. It has been saved and will appear on the Test Hub.</p>';
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">';
+  if (missed.length) h += '<button class="btn primary" data-act="tab" data-v="coach">Open Missed Questions Coach (' + missed.length + ')</button><button class="btn" data-act="tab" data-v="drill">Retry Missed Questions</button>';
+  else h += '<p style="color:var(--ok);font-weight:600">Perfect score — nothing missed! You can still review all ' + N + ' questions.</p>';
+  h += '<button class="btn" data-act="tab" data-v="all">Review All ' + N + '</button><a class="btn" href="./index.html">View composite score on Test Hub →</a></div></div>';
+  return h;
+}
+function choiceLabel(q, j){ return j === null || j === undefined ? "Skipped" : L[j] + ". " + q.choices[j]; }
+function explainHtml(i, opts){
+  var q = QUESTIONS[i], a = S.ans[i], ok = a === q.correct;
+  var h = '<div class="panel explain"><div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">' + (q.passageId ? 'Passage ' + q.passageId + ' · ' : "") + esc(q.category) + '</span></div>' + (ok ? '<span class="tag" style="background:var(--ok-soft);color:var(--ok)">✓ Correct</span>' : '<span class="tag" style="background:var(--bad-soft);color:var(--bad)">' + (a === null ? "Skipped" : "✗ Incorrect") + '</span>') + '</div>';
+  if (SUBJECT === "english" && q.underlinedText) h += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h += choicesHtml(i, { selected: a, reveal: true });
+  h += '<div class="ansline"><span class="' + (ok ? "a-ok" : "a-bad") + '">Your answer: ' + esc(choiceLabel(q, a)) + '</span><span class="a-ok">Correct answer: ' + esc(choiceLabel(q, q.correct)) + '</span></div>';
+  h += renderContext(q, SUBJECT === "english", !ok);
+  var t = q.teach;
+  h += '<div class="ex-block ex-rule"><h4>' + (SUBJECT === "math" ? "Key formula / concept" : "Core rule") + '</h4>' + esc(t.rule || t.formula) + '</div>';
+  h += '<div class="ex-block ex-why"><h4>Why ' + L[q.correct] + ' is correct</h4>' + esc(t.whyCorrect) + '</div>';
+  if (!ok) {
+    var trap = a === null ? "This question was left blank. Work through it below, then try it again in the retry drill." : t.traps[a];
+    h += '<div class="ex-block ex-trap"><h4>' + (a === null ? "Why it was missed" : "Why " + L[a] + " was a trap") + '</h4>' + esc(trap) + '</div>';
+  }
+  h += '<div class="ex-block ex-walk"><h4>Step-by-step walkthrough</h4>' + esc(t.walkthrough) + '</div>';
+  h += '<details class="ctx"><summary>See why each choice is right or wrong</summary><ul class="traps">';
+  q.choices.forEach(function(c, j){
+    var cls = j === q.correct ? "right" : (j === a ? "yours" : "");
+    h += '<li class="' + cls + '"><b>' + L[j] + '.</b> ' + esc(c) + ' — ' + esc(j === q.correct ? "Correct answer. " + t.whyCorrect : t.traps[j]) + (j === a && j !== q.correct ? ' <b>(your answer)</b>' : "") + '</li>';
+  });
+  h += '</ul></details></div>';
+  return h;
+}
+function renderCoach(){
+  var missed = missedIdx();
+  if (!missed.length) return '<div class="panel explain"><p style="color:var(--ok);font-weight:600">You didn\'t miss any questions. Great work!</p><button class="btn" data-act="tab" data-v="all">Review All ' + N + '</button></div>';
+  if (S.coachIdx >= missed.length) S.coachIdx = missed.length - 1;
+  var i = missed[S.coachIdx], learnedCount = missed.filter(function(k){ return S.learned[k]; }).length;
+  var h = '<div class="panel" style="padding:16px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center"><div><b>Missed Questions Coach</b><div class="small muted">Missed question ' + (S.coachIdx + 1) + ' of ' + missed.length + ' · ' + learnedCount + ' marked as learned</div></div><button class="btn small" data-act="tab" data-v="drill">Retry Missed Questions →</button></div>';
+  h += '<div class="navigator" style="margin-top:10px">' + missed.map(function(k, n){ return '<button type="button" class="' + (n === S.coachIdx ? "cur " : "") + (S.learned[k] ? "ok" : "bad") + '" data-act="coachgo" data-i="' + n + '">' + (S.learned[k] ? "✓ " : "") + QUESTIONS[k].id + '</button>'; }).join("") + '</div></div>';
+  h += explainHtml(i);
+  h += '<div class="navrow"><button class="btn" data-act="coachprev"' + (S.coachIdx === 0 ? " disabled" : "") + '>← Previous</button><button class="btn ' + (S.learned[i] ? "ok" : "") + '" data-act="learned">' + (S.learned[i] ? "✓ Learned" : "Mark as Learned") + '</button><button class="btn primary" data-act="coachnext"' + (S.coachIdx === missed.length - 1 ? " disabled" : "") + '>Next →</button></div>';
+  return h;
+}
+function renderDrill(){
+  var missed = missedIdx();
+  if (!missed.length) return '<div class="panel explain"><p style="color:var(--ok);font-weight:600">Nothing to retry — you got every question right!</p></div>';
+  var attempted = missed.filter(function(k){ return S.drillAns[k] !== undefined; }).length;
+  var right = missed.filter(function(k){ return S.drillAns[k] === QUESTIONS[k].correct; }).length;
+  if (S.drillIdx >= missed.length) {
+    var still = missed.filter(function(k){ return S.drillAns[k] !== QUESTIONS[k].correct; });
+    var h = '<div class="panel explain" style="text-align:center"><h2>Retry drill complete</h2><div class="results-grid"><div class="big hero-score"><div class="v">' + right + '/' + missed.length + '</div><div class="l">Correct on retry</div></div><div class="big"><div class="v">' + still.length + '</div><div class="l">Still need practice</div></div></div>';
+    h += '<div class="navigator" style="margin-top:16px">' + missed.map(function(k, n){ return '<button type="button" class="' + (S.drillAns[k] === QUESTIONS[k].correct ? "ok" : "bad") + '" data-act="drillgo" data-i="' + n + '">' + QUESTIONS[k].id + '</button>'; }).join("") + '</div>';
+    h += '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px"><button class="btn primary" data-act="drillrestart">Retry again</button><button class="btn" data-act="tab" data-v="coach">Back to Missed Questions Coach</button><a class="btn" href="./index.html">← Back to Test Hub</a></div></div>';
+    return h;
+  }
+  var i = missed[S.drillIdx], q = QUESTIONS[i], pick = S.drillAns[i], done = pick !== undefined;
+  var h2 = '<div class="panel" style="padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b>Retry Missed Questions</b><div class="small muted">Question ' + (S.drillIdx + 1) + ' of ' + missed.length + '</div></div><div class="small muted">Drill score: ' + right + ' correct of ' + attempted + ' attempted</div></div>';
+  h2 += '<div class="panel explain"><div class="qhead"><div style="display:flex;align-items:center;gap:10px"><span class="qnum">' + q.id + '</span><span class="small muted">' + (q.passageId ? 'Passage ' + q.passageId + ' · ' : "") + esc(q.category) + '</span></div></div>';
+  if (SUBJECT === "english") h2 += '<div class="small" style="margin-bottom:6px"><span class="seg" style="cursor:default"><sup>' + q.id + '</sup>' + esc(q.underlinedText) + '</span></div>';
+  h2 += '<div class="prompt">' + esc(q.prompt) + '</div>' + renderQuestionExtras(q);
+  h2 += choicesHtml(i, { selected: done ? pick : null, reveal: done, drill: true });
+  h2 += renderContext(q, false, true);
+  if (done) {
+    var ok = pick === q.correct;
+    h2 += '<div class="ex-block ' + (ok ? "ex-why" : "ex-trap") + '"><h4>' + (ok ? "Correct!" : "Not quite — you chose " + L[pick]) + '</h4>' + esc(ok ? q.teach.whyCorrect : q.teach.traps[pick]) + '</div>';
+    if (!ok) h2 += '<div class="ex-block ex-why"><h4>Correct answer: ' + L[q.correct] + '</h4>' + esc(q.teach.whyCorrect) + '</div><div class="ex-block ex-walk"><h4>Step-by-step walkthrough</h4>' + esc(q.teach.walkthrough) + '</div>';
+  }
+  h2 += '</div><div class="navrow"><button class="btn" data-act="drillprev"' + (S.drillIdx === 0 ? " disabled" : "") + '>← Previous</button>' + (done ? '<button class="btn" data-act="drillretryone">Try this one again</button>' : "") + '<button class="btn primary" data-act="drillnext"' + (!done ? " disabled" : "") + '>' + (S.drillIdx === missed.length - 1 ? "See drill results" : "Next →") + '</button></div>';
+  return h2;
+}
+function renderAll(){
+  var i = S.reviewIdx, h = '<div class="panel" style="padding:16px;margin-bottom:14px"><b>Review All ' + N + ' Questions</b><div class="navigator" style="margin-top:10px">';
+  QUESTIONS.forEach(function(q, k){ h += '<button type="button" class="' + (k === i ? "cur " : "") + (S.ans[k] === q.correct ? "ok" : "bad") + '" data-act="reviewgo" data-i="' + k + '">' + q.id + '</button>'; });
+  h += '</div><div class="legend"><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>Correct</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>Incorrect or skipped</span></div></div>';
+  h += explainHtml(i);
+  h += '<div class="navrow"><button class="btn" data-act="reviewprev"' + (i === 0 ? " disabled" : "") + '>← Previous</button><button class="btn primary" data-act="reviewnext"' + (i === N - 1 ? " disabled" : "") + '>Next →</button></div>';
+  return h;
+}
+function renderResults(){
+  var missed = missedIdx();
+  var h = resultsHeader() + '<div class="results"><div class="tabs">';
+  [["summary","Score Summary"],["coach","Missed Questions Coach" + (missed.length ? " (" + missed.length + ")" : "")],["drill","Retry Missed Questions"],["all","Review All " + N]].forEach(function(t){ h += '<button type="button" data-act="tab" data-v="' + t[0] + '" class="' + (S.tab === t[0] ? "on" : "") + '">' + t[1] + '</button>'; });
+  h += '</div>';
+  if (S.tab === "summary") h += renderSummary();
+  else if (S.tab === "coach") h += renderCoach();
+  else if (S.tab === "drill") h += renderDrill();
+  else h += renderAll();
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><button class="btn" data-act="retake">Retake this test</button>' + hubLink() + '</div><p class="tiny" style="margin-top:20px">Unofficial practice material. Not affiliated with or endorsed by ACT, Inc.</p></div>';
+  return h;
+}
+
+/* ---------- render ---------- */
+function render(){
+  var y = window.scrollY;
+  var pp = document.getElementById("passagePane"); var ppScroll = pp ? pp.scrollTop : null;
+  var prevPassage = app.getAttribute("data-passage");
+  app.innerHTML = S.phase === "start" ? renderStart() : S.phase === "test" ? renderTest() : renderResults();
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+  var q = QUESTIONS[S.cur];
+  app.setAttribute("data-passage", String(q.passageId || ""));
+  pp = document.getElementById("passagePane");
+  if (pp && S.phase === "test") {
+    if (ppScroll !== null && prevPassage === String(q.passageId || "")) pp.scrollTop = ppScroll;
+    if (SUBJECT === "english") { var seg = pp.querySelector('.seg.active'); if (seg && seg.scrollIntoView) { try { seg.scrollIntoView({ block: "center", behavior: "auto" }); } catch(e){} } }
+  }
+  if (S.phase === "test") window.scrollTo(0, y);
+}
+
+/* ---------- actions ---------- */
+function begin(timed){ var t = S.timed; S = freshState(); S.timed = timed === undefined ? t : timed; S.phase = "test"; startTick(); saveProgress(); render(); window.scrollTo(0,0); }
+function resume(){ var p = S.resumeOffer; if (!validProgress(p)) return; var keep = S.timed; S = freshState(); S.timed = !!p.timed; S.cur = Math.min(Math.max(0, p.cur | 0), N - 1); S.ans = p.ans.map(function(a){ return a === null ? null : a; }); S.elim = p.elim; S.flags = p.flags.map(Boolean); S.left = typeof p.left === "number" ? p.left : LIMIT; S.elapsed = p.elapsed | 0; S.pad = p.pad || ""; S.highlights = p.highlights || {}; S.phase = "test"; if (S.timed && S.left <= 0) { submit(true); return; } startTick(); render(); }
+function goto(i){ S.cur = Math.min(Math.max(0, i), N - 1); S.nav = false; if (window.innerWidth <= 900 && PASSAGES.length) S.pane = "question"; saveProgress(); render(); }
+
+app.addEventListener("click", function(e){
+  var el = e.target.closest("[data-act]");
+  var seg = e.target.closest("[data-seg]");
+  if (seg && S.phase === "test") { var qi = qIndexById(parseInt(seg.getAttribute("data-seg"), 10)); if (qi >= 0) { S.pane = "question"; goto(qi); } return; }
+  var para = e.target.closest("[data-para]");
+  if (para && S.phase === "test" && S.hlMode) { var pid = para.getAttribute("data-pid"), pi = parseInt(para.getAttribute("data-para"), 10); var arr = S.highlights[pid] || []; arr[pi] = !arr[pi]; S.highlights[pid] = arr; saveProgress(); render(); return; }
+  if (!el) return;
+  var act = el.getAttribute("data-act"), j = parseInt(el.getAttribute("data-j"), 10), i = parseInt(el.getAttribute("data-i"), 10);
+  if (act === "cancelSubmit" && e.target !== el && el.classList.contains("dialog-bg")) { /* clicking backdrop */ }
+  switch (act) {
+    case "theme": toggleTheme(); return;
+    case "mode": S.timed = el.getAttribute("data-v") === "timed"; render(); return;
+    case "begin": begin(S.timed); return;
+    case "resume": resume(); return;
+    case "discard": lsDel(PROGRESS_KEY); S.resumeOffer = null; render(); return;
+    case "pick": if (S.elim[S.cur][j]) { S.elim[S.cur][j] = false; } S.ans[S.cur] = S.ans[S.cur] === j ? null : j; saveProgress(); render(); return;
+    case "elim": S.elim[S.cur][j] = !S.elim[S.cur][j]; if (S.elim[S.cur][j] && S.ans[S.cur] === j) S.ans[S.cur] = null; saveProgress(); render(); return;
+    case "flag": S.flags[S.cur] = !S.flags[S.cur]; saveProgress(); render(); return;
+    case "prev": goto(S.cur - 1); return;
+    case "next": goto(S.cur + 1); return;
+    case "goto": goto(i); return;
+    case "nav": S.nav = !S.nav; render(); return;
+    case "hideTimer": S.hideTimer = !S.hideTimer; render(); return;
+    case "pause": S.paused = !S.paused; saveProgress(); render(); return;
+    case "pane": S.pane = el.getAttribute("data-v"); render(); return;
+    case "hlmode": S.hlMode = !S.hlMode; render(); return;
+    case "calc": S.showCalc = !S.showCalc; render(); return;
+    case "pad": S.showPad = !S.showPad; render(); return;
+    case "padclear": S.pad = ""; saveProgress(); render(); return;
+    case "calckey": calcExpr += el.getAttribute("data-k"); calcSync(); return;
+    case "calcclear": calcExpr = ""; calcOut = ""; calcSync(); { var o = document.getElementById("calcOut"); if (o) o.innerHTML = "&nbsp;"; } return;
+    case "calcback": calcExpr = calcExpr.slice(0, -1); calcSync(); return;
+    case "calceq": calcEvaluate(); return;
+    case "calcdeg": calcDeg = !calcDeg; el.textContent = calcDeg ? "DEG" : "RAD"; return;
+    case "askSubmit": S.confirm = true; render(); return;
+    case "cancelSubmit": if (el.classList.contains("dialog-bg") && e.target !== el) return; S.confirm = false; render(); return;
+    case "submit": submit(false); return;
+    case "tab": S.tab = el.getAttribute("data-v"); render(); window.scrollTo(0, 0); return;
+    case "coachgo": S.coachIdx = i; render(); return;
+    case "coachprev": S.coachIdx = Math.max(0, S.coachIdx - 1); render(); window.scrollTo(0,0); return;
+    case "coachnext": S.coachIdx = Math.min(missedIdx().length - 1, S.coachIdx + 1); render(); window.scrollTo(0,0); return;
+    case "learned": { var mi = missedIdx()[S.coachIdx]; S.learned[mi] = !S.learned[mi]; lsSet(LEARNED_KEY, S.learned); render(); toast(S.learned[mi] ? "Marked as learned" : "Unmarked"); return; }
+    case "drillpick": { var m = missedIdx(), di = m[S.drillIdx]; if (di === undefined || S.drillAns[di] !== undefined) return; S.drillAns[di] = j; render(); return; }
+    case "drillgo": S.drillIdx = i; render(); return;
+    case "drillprev": S.drillIdx = Math.max(0, S.drillIdx - 1); render(); window.scrollTo(0,0); return;
+    case "drillnext": S.drillIdx = Math.min(missedIdx().length, S.drillIdx + 1); render(); window.scrollTo(0,0); return;
+    case "drillretryone": { var m2 = missedIdx(); delete S.drillAns[m2[S.drillIdx]]; render(); return; }
+    case "drillrestart": S.drillAns = {}; S.drillIdx = 0; render(); window.scrollTo(0,0); return;
+    case "reviewgo": S.reviewIdx = i; render(); return;
+    case "reviewprev": S.reviewIdx = Math.max(0, S.reviewIdx - 1); render(); window.scrollTo(0,0); return;
+    case "reviewnext": S.reviewIdx = Math.min(N - 1, S.reviewIdx + 1); render(); window.scrollTo(0,0); return;
+    case "retake": stopTick(); lsDel(PROGRESS_KEY); S = freshState(); render(); window.scrollTo(0,0); return;
+  }
+});
+app.addEventListener("input", function(e){
+  if (e.target.id === "calcExpr") calcExpr = e.target.value;
+  if (e.target.id === "padArea") { S.pad = e.target.value; saveProgress(); }
+});
+app.addEventListener("keydown", function(e){
+  if (e.target.id === "calcExpr" && e.key === "Enter") { e.preventDefault(); calcEvaluate(); }
+});
+document.addEventListener("keydown", function(e){
+  if (S.phase !== "test" || S.paused || S.confirm) return;
+  var tag = (e.target && e.target.tagName) || ""; if (tag === "INPUT" || tag === "TEXTAREA") return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var k = e.key.toUpperCase(), idx = -1;
+  if (["A","B","C","D"].indexOf(k) >= 0) idx = ["A","B","C","D"].indexOf(k);
+  else if (["1","2","3","4"].indexOf(k) >= 0) idx = parseInt(k, 10) - 1;
+  if (idx >= 0) { if (!S.elim[S.cur][idx]) { S.ans[S.cur] = S.ans[S.cur] === idx ? null : idx; saveProgress(); render(); } return; }
+  if (e.key === "ArrowRight" && S.cur < N - 1) goto(S.cur + 1);
+  if (e.key === "ArrowLeft" && S.cur > 0) goto(S.cur - 1);
+});
+window.addEventListener("beforeunload", function(){ saveProgress(); });
+document.addEventListener("visibilitychange", function(){ if (document.hidden) saveProgress(); });
+
+initTheme();
+var saved = lsGet(PROGRESS_KEY);
+if (validProgress(saved)) S.resumeOffer = saved;
+render();
+window.__ACT_TEST__ = { state: function(){ return S; }, submit: submit, count: N };
+})();
+</script>
+</body>
+</html>

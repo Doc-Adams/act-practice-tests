@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Eight full-length Enhanced ACT practice tests across two complete sets, with live timers, score estimates, and the Missed Questions Coach.">
+<meta name="description" content="Twelve full-length Enhanced ACT practice tests across three complete sets—Foundation, Full ACT Difficulty, and Expert Level—with live timers, score estimates, and the Missed Questions Coach.">
 <title>Doc Adams’ ACT Test Support</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%232457d6%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20font-family%3D%22Arial%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EACT%3C%2Ftext%3E%3C%2Fsvg%3E">
 <script>(function(){try{var t=localStorage.getItem("actPractice.theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
@@ -185,13 +185,14 @@ details.ctx summary{cursor:pointer;font-weight:600}
 @media print{.topbar,.btn{display:none}}
 
 
-/* Doc Adams ACT Test Support — 8-test hub & paired-passage additions */
+/* Doc Adams ACT Test Support — 12-test hub & paired-passage additions */
 .set-section{margin-top:28px}
 .set-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .set-head h2{margin:0;font-size:21px;letter-spacing:-.01em}
 .set-sub{font-size:13px;color:var(--muted);margin-top:3px}
 .set-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
 .set-badge.hard{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.set-badge.expert{background:var(--warn-soft);color:var(--warn);border-color:transparent}
 .comp-bar{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .comp-scores{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
 .comp-main{display:inline-flex;align-items:baseline;gap:8px}
@@ -209,7 +210,7 @@ details.ctx summary{cursor:pointer;font-weight:600}
 <main class="wrap">
   <section class="hero" style="padding:26px 0 12px">
     <h1 style="margin:0 0 8px;font-size:32px;letter-spacing:-.02em">Doc Adams’ ACT Test Support</h1>
-    <p style="margin:0;max-width:680px;color:var(--muted);font-size:15px;line-height:1.55">Eight full-length Enhanced ACT practice tests organized into two complete sets. Every test includes a live timer, online ACT tools, an estimated 1–36 score, and the Missed Questions Coach.</p>
+    <p style="margin:0;max-width:680px;color:var(--muted);font-size:15px;line-height:1.55">Twelve full-length Enhanced ACT practice tests organized into three complete sets. Every test includes a live timer, online ACT tools, an estimated 1–36 score, and the Missed Questions Coach.</p>
   </section>
 
   <section class="set-section" aria-labelledby="set1Title">
@@ -234,6 +235,18 @@ details.ctx summary{cursor:pointer;font-weight:600}
     </div>
     <div id="cards-set2" class="grid4" aria-label="Practice Test 2 — Full ACT Difficulty"></div>
     <div id="comp-set2" class="comp-bar" aria-live="polite"></div>
+  </section>
+
+  <section class="set-section" aria-labelledby="set3Title">
+    <div class="set-head">
+      <div>
+        <h2 id="set3Title">Practice Test 3 — Expert Level</h2>
+        <div class="set-sub">Our hardest set yet (33–36 ceiling): high-ceiling Math, nuanced paired Humanities &amp; dense Science, and subtle English traps.</div>
+      </div>
+      <span class="set-badge expert">Set 3 · Expert Level</span>
+    </div>
+    <div id="cards-set3" class="grid4" aria-label="Practice Test 3 — Expert Level"></div>
+    <div id="comp-set3" class="comp-bar" aria-live="polite"></div>
   </section>
 
   <footer class="hub-foot">
@@ -271,6 +284,15 @@ var SETS = [
       { key: "math2",    name: "Math",    file: "./math-2.html",    meta: "45 Qs · 50 min" },
       { key: "reading2", name: "Reading", file: "./reading-2.html", meta: "36 Qs · 40 min" },
       { key: "science2", name: "Science", file: "./science-2.html", meta: "40 Qs · 40 min", opt: true }
+    ]
+  },
+  {
+    id: "set3", label: "Practice Test 3",
+    tests: [
+      { key: "english3", name: "English", file: "./english-3.html", meta: "50 Qs · 35 min" },
+      { key: "math3",    name: "Math",    file: "./math-3.html",    meta: "45 Qs · 50 min" },
+      { key: "reading3", name: "Reading", file: "./reading-3.html", meta: "36 Qs · 40 min" },
+      { key: "science3", name: "Science", file: "./science-3.html", meta: "40 Qs · 40 min", opt: true }
     ]
   }
 ];
@@ -321,7 +343,7 @@ function renderSet(set){
 function renderAll(){ SETS.forEach(renderSet); }
 
 document.getElementById("clearAllScores").addEventListener("click", function(){
-  if (!confirm("Clear all saved scores and in-progress attempts for all 8 tests?")) return;
+  if (!confirm("Clear all saved scores and in-progress attempts for all 12 tests?")) return;
   SETS.forEach(function(set){
     set.tests.forEach(function(t){
       lsDel("actPractice.score." + t.key);
